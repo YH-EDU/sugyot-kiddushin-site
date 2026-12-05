@@ -1,0 +1,75 @@
+{
+  "sugya": "i",
+  "title": "באיזו יד מניחים תפילין · חלק א",
+  "daf": "לו ע״ב–לז ע״א",
+  "refs": [
+    "Menachot.36b",
+    "Menachot.37a"
+  ],
+  "tokens": [
+    {
+      "surface": "תָּנוּ רַבָּנַן",
+      "prefix": "",
+      "lemmaId": "רבננ",
+      "ctxGloss": "שנו חכמים",
+      "confidence": 1,
+      "row": 0,
+      "occurrence": 0,
+      "base": "רבננ",
+      "prefixGloss": "",
+      "prefixNote": "",
+      "explain": "",
+      "source": "hand",
+      "start": 0,
+      "end": 15
+    },
+    {
+      "surface": "וְאִידַּךְ",
+      "prefix": "ו",
+      "lemmaId": "אידכ",
+      "ctxGloss": "והתנא האחר",
+      "confidence": 1,
+      "row": 3,
+      "occurrence": 0,
+      "base": "אידכ",
+      "prefixGloss": "ו",
+      "prefixNote": "",
+      "explain": "",
+      "source": "hand",
+      "start": 0,
+      "end": 10
+    },
+    {
+      "surface": "אִיקְּרִי",
+      "prefix": "",
+      "lemmaId": "איקרי",
+      "ctxGloss": "נקרא",
+      "confidence": 1,
+      "row": 3,
+      "occurrence": 0,
+      "base": "איקרי",
+      "prefixGloss": "",
+      "prefixNote": "",
+      "explain": "",
+      "source": "hand",
+      "start": 28,
+      "end": 37
+    },
+    {
+      "surface": "סְתָמָא לָא אִיקְּרִי",
+      "prefix": "",
+      "lemmaId": "איקרי",
+      "ctxGloss": "סתם אינה נקראת",
+      "confidence": 1,
+      "row": 3,
+      "occurrence": 0,
+      "base": "איקרי",
+      "prefixGloss": "",
+      "prefixNote": "",
+      "explain": "",
+      "source": "hand",
+      "start": 45,
+      "end": 66
+    }
+  ]
+}

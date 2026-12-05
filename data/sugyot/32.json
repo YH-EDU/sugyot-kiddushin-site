@@ -1,0 +1,42 @@
+{
+  "sugya": "32",
+  "title": "האם רכוב נחשב כמהלך?",
+  "daf": "לג ע״ב",
+  "refs": [
+    "Kiddushin.33b"
+  ],
+  "tokens": [
+    {
+      "surface": "לְהוּ",
+      "prefix": "",
+      "lemmaId": "להו",
+      "ctxGloss": "להם",
+      "confidence": 1,
+      "row": 0,
+      "occurrence": 0,
+      "base": "להו",
+      "prefixGloss": "",
+      "prefixNote": "",
+      "explain": "",
+      "source": "hand",
+      "start": 12,
+      "end": 17
+    },
+    {
+      "surface": "לָא",
+      "prefix": "",
+      "lemmaId": "לא",
+      "ctxGloss": "לא",
+      "confidence": 1,
+      "row": 0,
+      "occurrence": 0,
+      "base": "לא",
+      "prefixGloss": "",
+      "prefixNote": "",
+      "explain": "",
+      "source": "hand",
+      "start": 51,
+      "end": 54
+    }
+  ]
+}

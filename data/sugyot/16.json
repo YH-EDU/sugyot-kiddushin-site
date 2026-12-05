@@ -1,0 +1,58 @@
+{
+  "sugya": "16",
+  "title": "מצוות כיבוד הורים מקדשת את שם ה' בעולם",
+  "daf": "לא ע״א",
+  "refs": [
+    "Kiddushin.31a"
+  ],
+  "tokens": [
+    {
+      "surface": "מַאי",
+      "prefix": "",
+      "lemmaId": "מאי",
+      "ctxGloss": "מה",
+      "confidence": 1,
+      "row": 0,
+      "occurrence": 0,
+      "base": "מאי",
+      "prefixGloss": "",
+      "prefixNote": "",
+      "explain": "",
+      "source": "hand",
+      "start": 53,
+      "end": 57
+    },
+    {
+      "surface": "דִּכְתִיב",
+      "prefix": "ד",
+      "lemmaId": "כתיב",
+      "ctxGloss": "שנאמר",
+      "confidence": 1,
+      "row": 0,
+      "occurrence": 0,
+      "base": "כתיב",
+      "prefixGloss": "ש",
+      "prefixNote": "דִּ = ש + כתיב = נאמר",
+      "explain": "",
+      "source": "hand",
+      "start": 58,
+      "end": 67
+    },
+    {
+      "surface": "״אִמְרֵי",
+      "prefix": "",
+      "lemmaId": "אמרי",
+      "ctxGloss": "אומרים",
+      "confidence": 1,
+      "row": 0,
+      "occurrence": 0,
+      "base": "אמרי",
+      "prefixGloss": "",
+      "prefixNote": "",
+      "explain": "",
+      "source": "hand",
+      "start": 169,
+      "end": 177
+    }
+  ]
+}

@@ -1,0 +1,1648 @@
+{
+  "license": "CC-BY-NC",
+  "credit": "ביאור שטיינזלץ, תלמוד מהדורת ויליאם דוידסון, ספריא. ערכים ידניים גוברים.",
+  "generated": "2026-12-05T18:26:04.346Z",
+  "lemmas": [
+    {
+      "id": "אביי",
+      "lemma": "אַבַּיִּי",
+      "root": "",
+      "gloss_he": "",
+      "phrases": [
+        {
+          "ar": "אמראביי",
+          "gloss_he": "אמר אביי",
+          "sources": [
+            "hand"
+          ]
+        }
+      ],
+      "sources": [
+        "hand",
+        "jastrow"
+      ],
+      "jastrow": {
+        "headword": "אַבַּיִּי",
+        "language": ""
+      }
+    },
+    {
+      "id": "אדהכי",
+      "lemma": "אַדְּהָכִי",
+      "root": "",
+      "gloss_he": "בינתיים",
+      "phrases": [],
+      "sources": [
+        "hand",
+        "jastrow"
+      ],
+      "jastrow": {
+        "headword": "אַדְּהָכִי",
+        "language": ""
+      }
+    },
+    {
+      "id": "אורתא",
+      "lemma": "אוּרְתָּא",
+      "root": "אורת",
+      "gloss_he": "",
+      "phrases": [
+        {
+          "ar": "מצלובהובאורתא",
+          "gloss_he": "היו מתפללים בהם בערב",
+          "sources": [
+            "hand"
+          ]
+        }
+      ],
+      "sources": [
+        "hand",
+        "jastrow"
+      ],
+      "jastrow": {
+        "headword": "אוּרְתָּא",
+        "language": ""
+      }
+    },
+    {
+      "id": "אי",
+      "lemma": "אִי",
+      "root": "",
+      "gloss_he": "אם",
+      "phrases": [],
+      "sources": [
+        "hand",
+        "jastrow"
+      ],
+      "jastrow": {
+        "headword": "אִי IV",
+        "language": ""
+      }
+    },
+    {
+      "id": "אידכ",
+      "lemma": "אידכ",
+      "root": "",
+      "gloss_he": "האחר",
+      "phrases": [
+        {
+          "ar": "תניאאידכ",
+          "gloss_he": "נשנתה ברייתא אחרת",
+          "sources": [
+            "hand"
+          ]
+        }
+      ],
+      "sources": [
+        "hand"
+      ]
+    },
+    {
+      "id": "איכא",
+      "lemma": "אִיכָּא",
+      "root": "אית",
+      "gloss_he": "שיש",
+      "phrases": [],
+      "sources": [
+        "hand",
+        "jastrow"
+      ],
+      "jastrow": {
+        "headword": "אִיכָּא",
+        "language": ""
+      }
+    },
+    {
+      "id": "אימא",
+      "lemma": "אִימָּא",
+      "root": "",
+      "gloss_he": "שמא תאמר",
+      "phrases": [],
+      "sources": [
+        "hand",
+        "jastrow"
+      ],
+      "jastrow": {
+        "headword": "אִימָּא II",
+        "language": "ch."
+      }
+    },
+    {
+      "id": "אינ",
+      "lemma": "אינ",
+      "root": "",
+      "gloss_he": "כן",
+      "phrases": [],
+      "sources": [
+        "hand"
+      ]
+    },
+    {
+      "id": "איני",
+      "lemma": "אֵינִי",
+      "root": "אין",
+      "gloss_he": "האם כך",
+      "phrases": [],
+      "sources": [
+        "hand",
+        "jastrow"
+      ],
+      "jastrow": {
+        "headword": "אֵינִי",
+        "language": ""
+      }
+    },
+    {
+      "id": "איקרי",
+      "lemma": "איקרי",
+      "root": "קרא",
+      "gloss_he": "נקרא",
+      "phrases": [
+        {
+          "ar": "סתמאלאאיקרי",
+          "gloss_he": "סתם אינה נקראת",
+          "sources": [
+            "hand"
+          ]
+        }
+      ],
+      "sources": [
+        "hand",
+        "jastrow"
+      ],
+      "jastrow": {
+        "headword": "קְרֵי II",
+        "language": "ch."
+      }
+    },
+    {
+      "id": "אית",
+      "lemma": "אִית",
+      "root": "",
+      "gloss_he": "יש",
+      "phrases": [],
+      "sources": [
+        "hand",
+        "jastrow"
+      ],
+      "jastrow": {
+        "headword": "אִית",
+        "language": "(h."
+      }
+    },
+    {
+      "id": "איתמר",
+      "lemma": "אִיתָמָר",
+      "root": "אמר",
+      "gloss_he": "נאמר",
+      "phrases": [
+        {
+          "ar": "בערבשבתאיתמר",
+          "gloss_he": "בערב שבת נאמר",
+          "sources": [
+            "hand"
+          ]
+        }
+      ],
+      "sources": [
+        "hand",
+        "jastrow"
+      ],
+      "jastrow": {
+        "headword": "אִיתָמָר",
+        "language": "x-pn"
+      }
+    },
+    {
+      "id": "אמר",
+      "lemma": "אֲמַר",
+      "root": "אמר",
+      "gloss_he": "שאמר",
+      "phrases": [],
+      "sources": [
+        "hand",
+        "jastrow"
+      ],
+      "jastrow": {
+        "headword": "אֲמַר",
+        "language": "arc"
+      }
+    },
+    {
+      "id": "אמרי",
+      "lemma": "אִמְרִי",
+      "root": "אמר",
+      "gloss_he": "אומרים",
+      "phrases": [
+        {
+          "ar": "איכאדאמרי",
+          "gloss_he": "יש אומרים",
+          "sources": [
+            "hand"
+          ]
+        }
+      ],
+      "sources": [
+        "hand",
+        "jastrow"
+      ],
+      "jastrow": {
+        "headword": "אִמְרִי",
+        "language": "x-pn"
+      }
+    },
+    {
+      "id": "אפוקי",
+      "lemma": "אֲפוּקֵי",
+      "root": "נפק",
+      "gloss_he": "להוציא",
+      "phrases": [],
+      "sources": [
+        "hand",
+        "jastrow"
+      ],
+      "jastrow": {
+        "headword": "אֲפוּקֵי",
+        "language": ""
+      }
+    },
+    {
+      "id": "אריכא",
+      "lemma": "אָרֵיכָא",
+      "root": "",
+      "gloss_he": "הארוך",
+      "phrases": [],
+      "sources": [
+        "hand",
+        "jastrow"
+      ],
+      "jastrow": {
+        "headword": "אָרֵיכָא",
+        "language": ""
+      }
+    },
+    {
+      "id": "אתא",
+      "lemma": "אֲתָא",
+      "root": "אתי",
+      "gloss_he": "בא",
+      "phrases": [
+        {
+          "ar": "אדהכיאתא",
+          "gloss_he": "בינתיים בא",
+          "sources": [
+            "hand"
+          ]
+        }
+      ],
+      "sources": [
+        "hand",
+        "jastrow"
+      ],
+      "jastrow": {
+        "headword": "אֲתָא",
+        "language": "ch."
+      }
+    },
+    {
+      "id": "בידיה",
+      "lemma": "בידיה",
+      "root": "",
+      "gloss_he": "בידו",
+      "phrases": [
+        {
+          "ar": "הוהציריאבידיה",
+          "gloss_he": "היה קרע בשרוול",
+          "sources": [
+            "hand"
+          ]
+        }
+      ],
+      "sources": [
+        "hand"
+      ]
+    },
+    {
+      "id": "בעי",
+      "lemma": "בְּעֵי",
+      "root": "בעי",
+      "gloss_he": "רוצה",
+      "phrases": [],
+      "sources": [
+        "hand",
+        "jastrow"
+      ],
+      "jastrow": {
+        "headword": "בְּעֵי I",
+        "language": "ch."
+      }
+    },
+    {
+      "id": "בעינא",
+      "lemma": "בעינא",
+      "root": "בעי",
+      "gloss_he": "אני צריך",
+      "phrases": [],
+      "sources": [
+        "hand",
+        "jastrow"
+      ],
+      "jastrow": {
+        "headword": "בְּעָא",
+        "language": "arc"
+      }
+    },
+    {
+      "id": "בר",
+      "lemma": "בַּר",
+      "root": "",
+      "gloss_he": "בן",
+      "phrases": [],
+      "sources": [
+        "hand",
+        "jastrow"
+      ],
+      "jastrow": {
+        "headword": "בַּר II",
+        "language": "ch."
+      }
+    },
+    {
+      "id": "בריה",
+      "lemma": "בְּרִיָּה",
+      "root": "בר",
+      "gloss_he": "בנו",
+      "phrases": [],
+      "sources": [
+        "hand",
+        "jastrow"
+      ],
+      "jastrow": {
+        "headword": "בְּרִיָּה",
+        "language": "PBH"
+      }
+    },
+    {
+      "id": "בשלמא",
+      "lemma": "בִּשְׁלָמָא",
+      "root": "שלם",
+      "gloss_he": "נניח",
+      "phrases": [],
+      "sources": [
+        "hand",
+        "jastrow"
+      ],
+      "jastrow": {
+        "headword": "בִּשְׁלָמָא",
+        "language": ""
+      }
+    },
+    {
+      "id": "גברא",
+      "lemma": "גִּבָּרָא",
+      "root": "גבר",
+      "gloss_he": "אדם",
+      "phrases": [
+        {
+          "ar": "ההואגברא",
+          "gloss_he": "אדם אחד",
+          "sources": [
+            "hand"
+          ]
+        }
+      ],
+      "sources": [
+        "hand",
+        "jastrow"
+      ],
+      "jastrow": {
+        "headword": "גִּבָּרָא",
+        "language": ""
+      }
+    },
+    {
+      "id": "גלי",
+      "lemma": "גְּלֵי",
+      "root": "גלי",
+      "gloss_he": "גלה",
+      "phrases": [
+        {
+          "ar": "קומגלי",
+          "gloss_he": "צא לגלות",
+          "sources": [
+            "hand"
+          ]
+        }
+      ],
+      "sources": [
+        "hand",
+        "jastrow"
+      ],
+      "jastrow": {
+        "headword": "גְּלֵי",
+        "language": "ch."
+      }
+    },
+    {
+      "id": "דאמימר",
+      "lemma": "דאמימר",
+      "root": "",
+      "gloss_he": "של אמימר",
+      "phrases": [],
+      "sources": [
+        "hand"
+      ]
+    },
+    {
+      "id": "דבגולגולת",
+      "lemma": "דבגולגולת",
+      "root": "",
+      "gloss_he": "בגלגולת",
+      "phrases": [],
+      "sources": [
+        "hand"
+      ]
+    },
+    {
+      "id": "דבי",
+      "lemma": "דְּבִי",
+      "root": "",
+      "gloss_he": "של בית",
+      "phrases": [
+        {
+          "ar": "אמרידבי",
+          "gloss_he": "אומרים בבית מדרשו",
+          "sources": [
+            "hand"
+          ]
+        },
+        {
+          "ar": "תנאדבי",
+          "gloss_he": "שנו בבית מדרשו",
+          "sources": [
+            "hand"
+          ]
+        }
+      ],
+      "sources": [
+        "hand",
+        "jastrow"
+      ],
+      "jastrow": {
+        "headword": "*דְּבִי",
+        "language": ""
+      }
+    },
+    {
+      "id": "דבשמאל",
+      "lemma": "דבשמאל",
+      "root": "",
+      "gloss_he": "שבשמאל",
+      "phrases": [],
+      "sources": [
+        "hand"
+      ]
+    },
+    {
+      "id": "דעשה",
+      "lemma": "דעשה",
+      "root": "",
+      "gloss_he": "של עשה",
+      "phrases": [],
+      "sources": [
+        "hand"
+      ]
+    },
+    {
+      "id": "דעתיה",
+      "lemma": "דעתיה",
+      "root": "ידע",
+      "gloss_he": "",
+      "phrases": [
+        {
+          "ar": "וחזיתיהלדעתיה",
+          "gloss_he": "ראיתי את דעתו",
+          "sources": [
+            "hand"
+          ]
+        }
+      ],
+      "sources": [
+        "hand"
+      ]
+    },
+    {
+      "id": "דקשירה",
+      "lemma": "דקשירה",
+      "root": "",
+      "gloss_he": "שהקשירה",
+      "phrases": [],
+      "sources": [
+        "hand",
+        "jastrow"
+      ],
+      "jastrow": {
+        "headword": "קְשִׁירָה",
+        "language": ""
+      }
+    },
+    {
+      "id": "דרב",
+      "lemma": "דרב",
+      "root": "",
+      "gloss_he": "של רב",
+      "phrases": [
+        {
+          "ar": "בריהדרב",
+          "gloss_he": "בנו של רב",
+          "sources": [
+            "hand"
+          ]
+        }
+      ],
+      "sources": [
+        "hand",
+        "jastrow"
+      ],
+      "jastrow": {
+        "headword": "דרב",
+        "language": ""
+      }
+    },
+    {
+      "id": "דרבי",
+      "lemma": "דֶּרְבִּי",
+      "root": "",
+      "gloss_he": "של רבי",
+      "phrases": [],
+      "sources": [
+        "hand",
+        "jastrow"
+      ],
+      "jastrow": {
+        "headword": "דֶּרְבִּי",
+        "language": "FW"
+      }
+    },
+    {
+      "id": "הא",
+      "lemma": "הֵא",
+      "root": "",
+      "gloss_he": "הרי",
+      "phrases": [],
+      "sources": [
+        "hand",
+        "jastrow"
+      ],
+      "jastrow": {
+        "headword": "הֵא",
+        "language": "arc"
+      }
+    },
+    {
+      "id": "הדר",
+      "lemma": "הֲדַר",
+      "root": "הדר",
+      "gloss_he": "ואחר כך",
+      "phrases": [],
+      "sources": [
+        "hand",
+        "jastrow"
+      ],
+      "jastrow": {
+        "headword": "הֲדַר",
+        "language": "arc"
+      }
+    },
+    {
+      "id": "ההוא",
+      "lemma": "הַהוּא",
+      "root": "הוא",
+      "gloss_he": "אותו",
+      "phrases": [],
+      "sources": [
+        "hand",
+        "jastrow"
+      ],
+      "jastrow": {
+        "headword": "הַהוּא",
+        "language": ""
+      }
+    },
+    {
+      "id": "ההיא",
+      "lemma": "ההיא",
+      "root": "היא",
+      "gloss_he": "",
+      "phrases": [
+        {
+          "ar": "כיתניאההיא",
+          "gloss_he": "כשנשנתה הברייתא הזו",
+          "sources": [
+            "hand"
+          ]
+        }
+      ],
+      "sources": [
+        "hand",
+        "jastrow"
+      ],
+      "jastrow": {
+        "headword": "הוּא",
+        "language": "arc"
+      }
+    },
+    {
+      "id": "הוה",
+      "lemma": "הֹוָה",
+      "root": "הוי",
+      "gloss_he": "היה",
+      "phrases": [],
+      "sources": [
+        "hand",
+        "jastrow"
+      ],
+      "jastrow": {
+        "headword": "הֹוָה",
+        "language": "heb"
+      }
+    },
+    {
+      "id": "היכא",
+      "lemma": "הֵיכָא",
+      "root": "היכ",
+      "gloss_he": "היכן",
+      "phrases": [],
+      "sources": [
+        "hand",
+        "jastrow"
+      ],
+      "jastrow": {
+        "headword": "הֵיכָא",
+        "language": ""
+      }
+    },
+    {
+      "id": "הכא",
+      "lemma": "הָכָא",
+      "root": "הכא",
+      "gloss_he": "כאן",
+      "phrases": [
+        {
+          "ar": "שאניהכא",
+          "gloss_he": "שונה כאן",
+          "sources": [
+            "hand"
+          ]
+        }
+      ],
+      "sources": [
+        "hand",
+        "jastrow"
+      ],
+      "jastrow": {
+        "headword": "הָכָא",
+        "language": ""
+      }
+    },
+    {
+      "id": "הכי",
+      "lemma": "הָכִי",
+      "root": "הכי",
+      "gloss_he": "כך",
+      "phrases": [],
+      "sources": [
+        "hand",
+        "jastrow"
+      ],
+      "jastrow": {
+        "headword": "הָכִי",
+        "language": ""
+      }
+    },
+    {
+      "id": "התמ",
+      "lemma": "התמ",
+      "root": "",
+      "gloss_he": "שם",
+      "phrases": [],
+      "sources": [
+        "hand"
+      ]
+    },
+    {
+      "id": "התני",
+      "lemma": "התני",
+      "root": "",
+      "gloss_he": "והרי שנה",
+      "phrases": [],
+      "sources": [
+        "hand"
+      ]
+    },
+    {
+      "id": "התניא",
+      "lemma": "התניא",
+      "root": "",
+      "gloss_he": "והרי שנויה ברייתא",
+      "phrases": [],
+      "sources": [
+        "hand"
+      ]
+    },
+    {
+      "id": "והא",
+      "lemma": "והא",
+      "root": "",
+      "gloss_he": "והרי",
+      "phrases": [],
+      "sources": [
+        "hand"
+      ]
+    },
+    {
+      "id": "וקא",
+      "lemma": "וקא",
+      "root": "",
+      "gloss_he": "והרי",
+      "phrases": [],
+      "sources": [
+        "hand"
+      ]
+    },
+    {
+      "id": "ינוקא",
+      "lemma": "יָנוּקָא",
+      "root": "ינוק",
+      "gloss_he": "תינוק",
+      "phrases": [],
+      "sources": [
+        "hand",
+        "jastrow"
+      ],
+      "jastrow": {
+        "headword": "יָנוּקָא I",
+        "language": ""
+      }
+    },
+    {
+      "id": "יתיב",
+      "lemma": "יְתֵיב",
+      "root": "יתב",
+      "gloss_he": "יושב",
+      "phrases": [],
+      "sources": [
+        "hand",
+        "jastrow"
+      ],
+      "jastrow": {
+        "headword": "יְתֵיב",
+        "language": ""
+      }
+    },
+    {
+      "id": "כולי",
+      "lemma": "כולי",
+      "root": "כל",
+      "gloss_he": "כל",
+      "phrases": [],
+      "sources": [
+        "hand",
+        "jastrow"
+      ],
+      "jastrow": {
+        "headword": "כולי",
+        "language": ""
+      }
+    },
+    {
+      "id": "כיונ",
+      "lemma": "כיונ",
+      "root": "",
+      "gloss_he": "והואיל",
+      "phrases": [],
+      "sources": [
+        "hand"
+      ]
+    },
+    {
+      "id": "כתיב",
+      "lemma": "כְּתִיב",
+      "root": "כתב",
+      "gloss_he": "שנאמר",
+      "phrases": [
+        {
+          "ar": "מיכתיב",
+          "gloss_he": "האם כתוב",
+          "sources": [
+            "hand"
+          ]
+        }
+      ],
+      "sources": [
+        "hand",
+        "jastrow"
+      ],
+      "jastrow": {
+        "headword": "כְּתִיב",
+        "language": ""
+      }
+    },
+    {
+      "id": "כתנאי",
+      "lemma": "כתנאי",
+      "root": "",
+      "gloss_he": "כמחלוקת תנאים",
+      "phrases": [],
+      "sources": [
+        "hand"
+      ]
+    },
+    {
+      "id": "לא",
+      "lemma": "לָא",
+      "root": "",
+      "gloss_he": "לא",
+      "phrases": [],
+      "sources": [
+        "hand",
+        "jastrow"
+      ],
+      "jastrow": {
+        "headword": "לָא",
+        "language": "arc"
+      }
+    },
+    {
+      "id": "לאו",
+      "lemma": "לַאו",
+      "root": "",
+      "gloss_he": "של לאו",
+      "phrases": [],
+      "sources": [
+        "hand",
+        "jastrow"
+      ],
+      "jastrow": {
+        "headword": "לַאו",
+        "language": "h."
+      }
+    },
+    {
+      "id": "לה",
+      "lemma": "לָהּ",
+      "root": "",
+      "gloss_he": "לה",
+      "phrases": [
+        {
+          "ar": "ואמרילה",
+          "gloss_he": "ויש אומרים",
+          "sources": [
+            "hand"
+          ]
+        }
+      ],
+      "sources": [
+        "hand",
+        "jastrow"
+      ],
+      "jastrow": {
+        "headword": "לָהּ",
+        "language": ""
+      }
+    },
+    {
+      "id": "להו",
+      "lemma": "להו",
+      "root": "להו",
+      "gloss_he": "להם",
+      "phrases": [
+        {
+          "ar": "דכוליעלמאאיתלהו",
+          "gloss_he": "שכולם סוברים",
+          "sources": [
+            "hand"
+          ]
+        }
+      ],
+      "sources": [
+        "hand"
+      ]
+    },
+    {
+      "id": "לי",
+      "lemma": "לִי",
+      "root": "",
+      "gloss_he": "",
+      "phrases": [
+        {
+          "ar": "אסבראלי",
+          "gloss_he": "הסביר לי",
+          "sources": [
+            "hand"
+          ]
+        },
+        {
+          "ar": "איתילידלי",
+          "gloss_he": "נולד לי",
+          "sources": [
+            "hand"
+          ]
+        },
+        {
+          "ar": "ואמרלי",
+          "gloss_he": "ואמר לי",
+          "sources": [
+            "hand"
+          ]
+        }
+      ],
+      "sources": [
+        "hand",
+        "jastrow"
+      ],
+      "jastrow": {
+        "headword": "לִי",
+        "language": ""
+      }
+    },
+    {
+      "id": "ליביה",
+      "lemma": "ליביה",
+      "root": "",
+      "gloss_he": "לבו",
+      "phrases": [
+        {
+          "ar": "ומנחליהלהדיליביה",
+          "gloss_he": "מניח אותו מול הלב",
+          "sources": [
+            "hand"
+          ]
+        }
+      ],
+      "sources": [
+        "hand"
+      ]
+    },
+    {
+      "id": "ליה",
+      "lemma": "לֹיָה",
+      "root": "ליה",
+      "gloss_he": "לו",
+      "phrases": [
+        {
+          "ar": "נפקאליה",
+          "gloss_he": "יוצא לו",
+          "sources": [
+            "hand"
+          ]
+        },
+        {
+          "ar": "אמרליה",
+          "gloss_he": "אמר לו",
+          "sources": [
+            "hand"
+          ]
+        },
+        {
+          "ar": "נפקאליהמהיכאדנפקאליה",
+          "gloss_he": "יוצא לו מאותו מקום",
+          "sources": [
+            "hand"
+          ]
+        },
+        {
+          "ar": "ואמריליה",
+          "gloss_he": "ואמרתי לו",
+          "sources": [
+            "hand"
+          ]
+        },
+        {
+          "ar": "דאיתליה",
+          "gloss_he": "שיש לו",
+          "sources": [
+            "hand"
+          ]
+        },
+        {
+          "ar": "מנאליה",
+          "gloss_he": "מניין לו",
+          "sources": [
+            "hand"
+          ]
+        },
+        {
+          "ar": "תנאליה",
+          "gloss_he": "שנה לו",
+          "sources": [
+            "hand"
+          ]
+        }
+      ],
+      "sources": [
+        "hand",
+        "jastrow"
+      ],
+      "jastrow": {
+        "headword": "לֹיָה I",
+        "language": ""
+      }
+    },
+    {
+      "id": "לימא",
+      "lemma": "לֵימָא",
+      "root": "אמר",
+      "gloss_he": "האם נאמר",
+      "phrases": [],
+      "sources": [
+        "hand",
+        "jastrow"
+      ],
+      "jastrow": {
+        "headword": "לֵימָא",
+        "language": ""
+      }
+    },
+    {
+      "id": "למיתב",
+      "lemma": "למיתב",
+      "root": "יהב",
+      "gloss_he": "לתת",
+      "phrases": [
+        {
+          "ar": "כמהבעינאלמיתב",
+          "gloss_he": "כמה עליי לתת",
+          "sources": [
+            "hand"
+          ]
+        }
+      ],
+      "sources": [
+        "hand"
+      ]
+    },
+    {
+      "id": "מאי",
+      "lemma": "מַאי",
+      "root": "",
+      "gloss_he": "מה",
+      "phrases": [],
+      "sources": [
+        "hand",
+        "jastrow"
+      ],
+      "jastrow": {
+        "headword": "מַאי",
+        "language": ""
+      }
+    },
+    {
+      "id": "מהיכא",
+      "lemma": "מֵהֵיכָא",
+      "root": "",
+      "gloss_he": "שמאותו מקום",
+      "phrases": [],
+      "sources": [
+        "hand",
+        "jastrow"
+      ],
+      "jastrow": {
+        "headword": "מֵהֵיכָא",
+        "language": ""
+      }
+    },
+    {
+      "id": "מיניה",
+      "lemma": "מיניה",
+      "root": "",
+      "gloss_he": "",
+      "phrases": [
+        {
+          "ar": "בעאמיניה",
+          "gloss_he": "שאל אותו",
+          "sources": [
+            "hand"
+          ]
+        }
+      ],
+      "sources": [
+        "hand",
+        "jastrow"
+      ],
+      "jastrow": {
+        "headword": "מִן ²",
+        "language": "ch."
+      }
+    },
+    {
+      "id": "מיפלגי",
+      "lemma": "מיפלגי",
+      "root": "פלג",
+      "gloss_he": "",
+      "phrases": [
+        {
+          "ar": "והכאבהאקאמיפלגי",
+          "gloss_he": "וכאן חולקים בזה",
+          "sources": [
+            "hand"
+          ]
+        },
+        {
+          "ar": "קאמיפלגי",
+          "gloss_he": "חולקים",
+          "sources": [
+            "hand"
+          ]
+        }
+      ],
+      "sources": [
+        "hand"
+      ]
+    },
+    {
+      "id": "ממעטא",
+      "lemma": "ממעטא",
+      "root": "מעט",
+      "gloss_he": "שמתמעטת",
+      "phrases": [],
+      "sources": [
+        "hand"
+      ]
+    },
+    {
+      "id": "ממעטי",
+      "lemma": "ממעטי",
+      "root": "מעט",
+      "gloss_he": "מתמעטים",
+      "phrases": [],
+      "sources": [
+        "hand"
+      ]
+    },
+    {
+      "id": "מנלנ",
+      "lemma": "מנלנ",
+      "root": "",
+      "gloss_he": "מניין לנו",
+      "phrases": [],
+      "sources": [
+        "hand"
+      ]
+    },
+    {
+      "id": "מר",
+      "lemma": "מַר",
+      "root": "",
+      "gloss_he": "החכם",
+      "phrases": [
+        {
+          "ar": "קאבעילהומר",
+          "gloss_he": "רוצה אותם אדוני",
+          "sources": [
+            "hand"
+          ]
+        },
+        {
+          "ar": "לאסברלהמר",
+          "gloss_he": "אינך סובר כך",
+          "sources": [
+            "hand"
+          ]
+        }
+      ],
+      "sources": [
+        "hand",
+        "jastrow"
+      ],
+      "jastrow": {
+        "headword": "מַר IV",
+        "language": ""
+      }
+    },
+    {
+      "id": "מרבי",
+      "lemma": "מֵרַבִּי",
+      "root": "",
+      "gloss_he": "את רבי",
+      "phrases": [],
+      "sources": [
+        "hand",
+        "jastrow"
+      ],
+      "jastrow": {
+        "headword": "מֵרַבִּי",
+        "language": "NH"
+      }
+    },
+    {
+      "id": "משמיה",
+      "lemma": "משמיה",
+      "root": "שמע",
+      "gloss_he": "משמו",
+      "phrases": [],
+      "sources": [
+        "hand",
+        "jastrow"
+      ],
+      "jastrow": {
+        "headword": "שֵׁם",
+        "language": "ch."
+      }
+    },
+    {
+      "id": "מתחזיינ",
+      "lemma": "מתחזיינ",
+      "root": "",
+      "gloss_he": "נראים",
+      "phrases": [
+        {
+          "ar": "וקאמתחזיינ",
+          "gloss_he": "ונראו",
+          "sources": [
+            "hand"
+          ]
+        }
+      ],
+      "sources": [
+        "hand"
+      ]
+    },
+    {
+      "id": "נמי",
+      "lemma": "נַמִּי",
+      "root": "נמי",
+      "gloss_he": "גם",
+      "phrases": [],
+      "sources": [
+        "hand",
+        "jastrow"
+      ],
+      "jastrow": {
+        "headword": "נַמִּי",
+        "language": ""
+      }
+    },
+    {
+      "id": "סבא",
+      "lemma": "סְבָא",
+      "root": "",
+      "gloss_he": "זקן",
+      "phrases": [
+        {
+          "ar": "ההואסבא",
+          "gloss_he": "זקן אחד",
+          "sources": [
+            "hand"
+          ]
+        }
+      ],
+      "sources": [
+        "hand",
+        "jastrow"
+      ],
+      "jastrow": {
+        "headword": "סְבָא",
+        "language": "ch."
+      }
+    },
+    {
+      "id": "סבר",
+      "lemma": "סְבַר",
+      "root": "סבר",
+      "gloss_he": "סובר",
+      "phrases": [
+        {
+          "ar": "ומרסבר",
+          "gloss_he": "וזה סובר",
+          "sources": [
+            "hand"
+          ]
+        },
+        {
+          "ar": "מרסבר",
+          "gloss_he": "זה סובר",
+          "sources": [
+            "hand"
+          ]
+        }
+      ],
+      "sources": [
+        "hand",
+        "jastrow"
+      ],
+      "jastrow": {
+        "headword": "סְבַר",
+        "language": "ch."
+      }
+    },
+    {
+      "id": "עלכ",
+      "lemma": "עלכ",
+      "root": "",
+      "gloss_he": "עליך",
+      "phrases": [
+        {
+          "ar": "קבלעלכ",
+          "gloss_he": "קבל על עצמך",
+          "sources": [
+            "hand"
+          ]
+        }
+      ],
+      "sources": [
+        "hand"
+      ]
+    },
+    {
+      "id": "עלמא",
+      "lemma": "עֻלֵּמָא",
+      "root": "עלם",
+      "gloss_he": "עולם",
+      "phrases": [],
+      "sources": [
+        "hand",
+        "jastrow"
+      ],
+      "jastrow": {
+        "headword": "עֻלֵּמָא",
+        "language": ""
+      }
+    },
+    {
+      "id": "פליגא",
+      "lemma": "פְּלִיגָא",
+      "root": "פלג",
+      "gloss_he": "חולק",
+      "phrases": [
+        {
+          "ar": "ההואפליגא",
+          "gloss_he": "הוא חולק",
+          "sources": [
+            "hand"
+          ]
+        }
+      ],
+      "sources": [
+        "hand",
+        "jastrow"
+      ],
+      "jastrow": {
+        "headword": "פְּלִיגָא I",
+        "language": ""
+      }
+    },
+    {
+      "id": "קא",
+      "lemma": "קָא",
+      "root": "",
+      "gloss_he": "הרי",
+      "phrases": [],
+      "sources": [
+        "hand",
+        "jastrow"
+      ],
+      "jastrow": {
+        "headword": "קָא",
+        "language": ""
+      }
+    },
+    {
+      "id": "קומ",
+      "lemma": "קומ־",
+      "root": "",
+      "gloss_he": "עמוד",
+      "phrases": [],
+      "sources": [
+        "hand",
+        "jastrow"
+      ],
+      "jastrow": {
+        "headword": "קומ־",
+        "language": ""
+      }
+    },
+    {
+      "id": "קמיה",
+      "lemma": "קמיה",
+      "root": "קדם",
+      "gloss_he": "לפניו",
+      "phrases": [
+        {
+          "ar": "הוהיתיבקמיה",
+          "gloss_he": "היה יושב לפניו",
+          "sources": [
+            "hand"
+          ]
+        },
+        {
+          "ar": "הוהיתיבנאקמיה",
+          "gloss_he": "הייתי יושב לפניו",
+          "sources": [
+            "hand"
+          ]
+        }
+      ],
+      "sources": [
+        "hand"
+      ]
+    },
+    {
+      "id": "קסבר",
+      "lemma": "קסבר",
+      "root": "סבר",
+      "gloss_he": "סובר",
+      "phrases": [
+        {
+          "ar": "מאיקסבר",
+          "gloss_he": "מה הוא סובר",
+          "sources": [
+            "hand"
+          ]
+        },
+        {
+          "ar": "איקסבר",
+          "gloss_he": "אם הוא סובר",
+          "sources": [
+            "hand"
+          ]
+        }
+      ],
+      "sources": [
+        "hand",
+        "jastrow"
+      ],
+      "jastrow": {
+        "headword": "סְבַר",
+        "language": "ch."
+      }
+    },
+    {
+      "id": "קרא",
+      "lemma": "קְרָא",
+      "root": "",
+      "gloss_he": "הכתוב",
+      "phrases": [
+        {
+          "ar": "אמרקרא",
+          "gloss_he": "הפסוק אומר",
+          "sources": [
+            "hand"
+          ]
+        }
+      ],
+      "sources": [
+        "hand",
+        "jastrow"
+      ],
+      "jastrow": {
+        "headword": "קְרָא",
+        "language": "arc"
+      }
+    },
+    {
+      "id": "רבננ",
+      "lemma": "רבננ",
+      "root": "",
+      "gloss_he": "",
+      "phrases": [
+        {
+          "ar": "דתנורבננ",
+          "gloss_he": "ששנו חכמים",
+          "sources": [
+            "hand"
+          ]
+        },
+        {
+          "ar": "תנורבננ",
+          "gloss_he": "שנו חכמים",
+          "sources": [
+            "hand"
+          ]
+        }
+      ],
+      "sources": [
+        "hand"
+      ]
+    },
+    {
+      "id": "רחמנא",
+      "lemma": "רַחֲמָנָא",
+      "root": "רחם",
+      "gloss_he": "הרחמן",
+      "phrases": [
+        {
+          "ar": "תלארחמנא",
+          "gloss_he": "התורה תלתה",
+          "sources": [
+            "hand"
+          ]
+        }
+      ],
+      "sources": [
+        "hand",
+        "jastrow"
+      ],
+      "jastrow": {
+        "headword": "רַחֲמָנָא",
+        "language": "PBH"
+      }
+    },
+    {
+      "id": "רישי",
+      "lemma": "רישי",
+      "root": "ראש",
+      "gloss_he": "ראשים",
+      "phrases": [
+        {
+          "ar": "תרירישי",
+          "gloss_he": "שני ראשים",
+          "sources": [
+            "hand"
+          ]
+        }
+      ],
+      "sources": [
+        "hand"
+      ]
+    },
+    {
+      "id": "שאני",
+      "lemma": "שָׁאנִי",
+      "root": "שני",
+      "gloss_he": "שונה",
+      "phrases": [],
+      "sources": [
+        "hand",
+        "jastrow"
+      ],
+      "jastrow": {
+        "headword": "שָׁאנִי",
+        "language": ""
+      }
+    },
+    {
+      "id": "שמתא",
+      "lemma": "שַׁמְתָּא",
+      "root": "שמת",
+      "gloss_he": "נידוי",
+      "phrases": [],
+      "sources": [
+        "hand",
+        "jastrow"
+      ],
+      "jastrow": {
+        "headword": "שַׁמְתָּא",
+        "language": ""
+      }
+    },
+    {
+      "id": "תנא",
+      "lemma": "תַּנָּא",
+      "root": "תני",
+      "gloss_he": "שנה",
+      "phrases": [],
+      "sources": [
+        "hand",
+        "jastrow"
+      ],
+      "jastrow": {
+        "headword": "תַּנָּא",
+        "language": ""
+      }
+    },
+    {
+      "id": "תניא",
+      "lemma": "תַּנְיָא",
+      "root": "תני",
+      "gloss_he": "ששנינו בברייתא",
+      "phrases": [],
+      "sources": [
+        "hand",
+        "jastrow"
+      ],
+      "jastrow": {
+        "headword": "תַּנְיָא",
+        "language": "PBH"
+      }
+    },
+    {
+      "id": "תרוייהו",
+      "lemma": "תרוייהו",
+      "root": "תרי",
+      "gloss_he": "",
+      "phrases": [
+        {
+          "ar": "דאמריתרוייהו",
+          "gloss_he": "שאמרו שניהם",
+          "sources": [
+            "hand"
+          ]
+        }
+      ],
+      "sources": [
+        "hand"
+      ]
+    }
+  ]
+}

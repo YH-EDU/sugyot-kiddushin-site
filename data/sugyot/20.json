@@ -1,0 +1,58 @@
+{
+  "sugya": "20",
+  "title": "כיבוד הורים ומוראם בחייהם ולאחר מיתתם",
+  "daf": "לא ע״ב",
+  "refs": [
+    "Kiddushin.31b"
+  ],
+  "tokens": [
+    {
+      "surface": "הָא",
+      "prefix": "",
+      "lemmaId": "הא",
+      "ctxGloss": "הרי",
+      "confidence": 1,
+      "row": 2,
+      "occurrence": 0,
+      "base": "הא",
+      "prefixGloss": "",
+      "prefixNote": "",
+      "explain": "",
+      "source": "hand",
+      "start": 158,
+      "end": 161
+    },
+    {
+      "surface": "הֲוָה",
+      "prefix": "",
+      "lemmaId": "הוה",
+      "ctxGloss": "היה",
+      "confidence": 1,
+      "row": 2,
+      "occurrence": 0,
+      "base": "הוה",
+      "prefixGloss": "",
+      "prefixNote": "",
+      "explain": "",
+      "source": "hand",
+      "start": 190,
+      "end": 195
+    },
+    {
+      "surface": "הָכִי",
+      "prefix": "",
+      "lemmaId": "הכי",
+      "ctxGloss": "כך",
+      "confidence": 1,
+      "row": 2,
+      "occurrence": 0,
+      "base": "הכי",
+      "prefixGloss": "",
+      "prefixNote": "",
+      "explain": "",
+      "source": "hand",
+      "start": 266,
+      "end": 271
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "sugya": "11",
+  "title": "שיטת הלימוד הרצויה",
+  "daf": "ל ע״א – ל ע״ב",
+  "refs": [
+    "Kiddushin.30a",
+    "Kiddushin.30b"
+  ],
+  "tokens": [
+    {
+      "surface": "מַאי",
+      "prefix": "",
+      "lemmaId": "מאי",
+      "ctxGloss": "מה",
+      "confidence": 1,
+      "row": 1,
+      "occurrence": 0,
+      "base": "מאי",
+      "prefixGloss": "",
+      "prefixNote": "",
+      "explain": "",
+      "source": "hand",
+      "start": 0,
+      "end": 4
+    }
+  ]
+}

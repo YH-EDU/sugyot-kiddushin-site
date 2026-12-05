@@ -1,0 +1,74 @@
+{
+  "sugya": "d",
+  "title": "זמן הנחת תפילין",
+  "daf": "לו ע״א",
+  "refs": [
+    "Menachot.36a"
+  ],
+  "tokens": [
+    {
+      "surface": "תָּנוּ רַבָּנַן",
+      "prefix": "",
+      "lemmaId": "רבננ",
+      "ctxGloss": "שנו חכמים",
+      "confidence": 1,
+      "row": 0,
+      "occurrence": 0,
+      "base": "רבננ",
+      "prefixGloss": "",
+      "prefixNote": "",
+      "explain": "",
+      "source": "hand",
+      "start": 0,
+      "end": 15
+    },
+    {
+      "surface": "בַּר",
+      "prefix": "",
+      "lemmaId": "בר",
+      "ctxGloss": "בן",
+      "confidence": 1,
+      "row": 4,
+      "occurrence": 0,
+      "base": "בר",
+      "prefixGloss": "",
+      "prefixNote": "",
+      "explain": "",
+      "source": "hand",
+      "start": 68,
+      "end": 72
+    },
+    {
+      "surface": "מְצַלּוּ בְּהוּ בְּאוּרְתָּא",
+      "prefix": "",
+      "lemmaId": "אורתא",
+      "ctxGloss": "היו מתפללים בהם בערב",
+      "confidence": 1,
+      "row": 4,
+      "occurrence": 0,
+      "base": "אורתא",
+      "prefixGloss": "",
+      "prefixNote": "",
+      "explain": "",
+      "source": "hand",
+      "start": 84,
+      "end": 112
+    },
+    {
+      "surface": "אִיכָּא דְּאָמְרִי",
+      "prefix": "",
+      "lemmaId": "אמרי",
+      "ctxGloss": "יש אומרים",
+      "confidence": 1,
+      "row": 4,
+      "occurrence": 0,
+      "base": "אמרי",
+      "prefixGloss": "",
+      "prefixNote": "",
+      "explain": "",
+      "source": "hand",
+      "start": 116,
+      "end": 134
+    }
+  ]
+}

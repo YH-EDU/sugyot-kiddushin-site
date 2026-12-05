@@ -1,0 +1,58 @@
+{
+  "sugya": "17",
+  "title": "א. עד היכן כיבוד אב ואם?; ב. גדול המצווה ועושה ממי שאינו מצווה ועושה",
+  "daf": "לא ע״א",
+  "refs": [
+    "Kiddushin.31a"
+  ],
+  "tokens": [
+    {
+      "surface": "דְּאָמַר",
+      "prefix": "ד",
+      "lemmaId": "אמר",
+      "ctxGloss": "שאמר",
+      "confidence": 1,
+      "row": 1,
+      "occurrence": 0,
+      "base": "אמר",
+      "prefixGloss": "ש",
+      "prefixNote": "דְּ = ש + אמר = אמר",
+      "explain": "",
+      "source": "hand",
+      "start": 586,
+      "end": 594
+    },
+    {
+      "surface": "הֲוָה",
+      "prefix": "",
+      "lemmaId": "הוה",
+      "ctxGloss": "היה",
+      "confidence": 1,
+      "row": 1,
+      "occurrence": 0,
+      "base": "הוה",
+      "prefixGloss": "",
+      "prefixNote": "",
+      "explain": "",
+      "source": "hand",
+      "start": 704,
+      "end": 709
+    },
+    {
+      "surface": "דְּאָמַר",
+      "prefix": "ד",
+      "lemmaId": "אמר",
+      "ctxGloss": "שאמר",
+      "confidence": 1,
+      "row": 1,
+      "occurrence": 1,
+      "base": "אמר",
+      "prefixGloss": "ש",
+      "prefixNote": "דְּ = ש + אמר = אמר",
+      "explain": "",
+      "source": "hand",
+      "start": 771,
+      "end": 779
+    }
+  ]
+}

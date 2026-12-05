@@ -1,0 +1,74 @@
+{
+  "sugya": "13",
+  "title": "נושא א: בירור הביטוי במשנה «כל מצוות האב על הבן»",
+  "daf": "ל ע״ב",
+  "refs": [
+    "Kiddushin.30b"
+  ],
+  "tokens": [
+    {
+      "surface": "מַאי",
+      "prefix": "",
+      "lemmaId": "מאי",
+      "ctxGloss": "מה",
+      "confidence": 1,
+      "row": 0,
+      "occurrence": 0,
+      "base": "מאי",
+      "prefixGloss": "",
+      "prefixNote": "",
+      "explain": "",
+      "source": "hand",
+      "start": 38,
+      "end": 42
+    },
+    {
+      "surface": "וְהָתַנְיָא",
+      "prefix": "ו",
+      "lemmaId": "התניא",
+      "ctxGloss": "והרי שנויה ברייתא",
+      "confidence": 1,
+      "row": 2,
+      "occurrence": 0,
+      "base": "התניא",
+      "prefixGloss": "ו",
+      "prefixNote": "",
+      "explain": "",
+      "source": "hand",
+      "start": 0,
+      "end": 11
+    },
+    {
+      "surface": "הָכִי",
+      "prefix": "",
+      "lemmaId": "הכי",
+      "ctxGloss": "כך",
+      "confidence": 1,
+      "row": 3,
+      "occurrence": 0,
+      "base": "הכי",
+      "prefixGloss": "",
+      "prefixNote": "",
+      "explain": "",
+      "source": "hand",
+      "start": 0,
+      "end": 5
+    },
+    {
+      "surface": "דְּתָנוּ רַבָּנַן",
+      "prefix": "ד",
+      "lemmaId": "רבננ",
+      "ctxGloss": "ששנו חכמים",
+      "confidence": 1,
+      "row": 4,
+      "occurrence": 0,
+      "base": "רבננ",
+      "prefixGloss": "ש",
+      "prefixNote": "",
+      "explain": "",
+      "source": "hand",
+      "start": 16,
+      "end": 33
+    }
+  ]
+}

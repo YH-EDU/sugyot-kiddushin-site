@@ -1,0 +1,58 @@
+{
+  "sugya": "15",
+  "title": "אב ואם - כבוד מי קודם?",
+  "daf": "לא ע״א",
+  "refs": [
+    "Kiddushin.31a"
+  ],
+  "tokens": [
+    {
+      "surface": "וְאִימָּא",
+      "prefix": "ו",
+      "lemmaId": "אימא",
+      "ctxGloss": "שמא תאמר",
+      "confidence": 1,
+      "row": 0,
+      "occurrence": 0,
+      "base": "אימא",
+      "prefixGloss": "ו",
+      "prefixNote": "",
+      "explain": "",
+      "source": "hand",
+      "start": 86,
+      "end": 95
+    },
+    {
+      "surface": "אֲמַר לֵיהּ",
+      "prefix": "",
+      "lemmaId": "ליה",
+      "ctxGloss": "אמר לו",
+      "confidence": 1,
+      "row": 0,
+      "occurrence": 0,
+      "base": "ליה",
+      "prefixGloss": "",
+      "prefixNote": "",
+      "explain": "",
+      "source": "hand",
+      "start": 148,
+      "end": 159
+    },
+    {
+      "surface": "אֲמַר לֵיהּ",
+      "prefix": "",
+      "lemmaId": "ליה",
+      "ctxGloss": "אמר לו",
+      "confidence": 1,
+      "row": 0,
+      "occurrence": 1,
+      "base": "ליה",
+      "prefixGloss": "",
+      "prefixNote": "",
+      "explain": "",
+      "source": "hand",
+      "start": 349,
+      "end": 360
+    }
+  ]
+}

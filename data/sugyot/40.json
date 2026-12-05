@@ -1,0 +1,75 @@
+{
+  "sugya": "40",
+  "title": "משנה",
+  "daf": "מ ע״ב – מא ע״א",
+  "refs": [
+    "Kiddushin.40b",
+    "Kiddushin.41a"
+  ],
+  "tokens": [
+    {
+      "surface": "תַּנְיָא",
+      "prefix": "",
+      "lemmaId": "תניא",
+      "ctxGloss": "שנויה",
+      "confidence": 1,
+      "row": 1,
+      "occurrence": 0,
+      "base": "תניא",
+      "prefixGloss": "",
+      "prefixNote": "",
+      "explain": "",
+      "source": "hand",
+      "start": 0,
+      "end": 8
+    },
+    {
+      "surface": "קָסָבַר",
+      "prefix": "",
+      "lemmaId": "קסבר",
+      "ctxGloss": "סובר",
+      "confidence": 1,
+      "row": 1,
+      "occurrence": 0,
+      "base": "קסבר",
+      "prefixGloss": "",
+      "prefixNote": "",
+      "explain": "",
+      "source": "hand",
+      "start": 246,
+      "end": 253
+    },
+    {
+      "surface": "דְּאָמַר",
+      "prefix": "ד",
+      "lemmaId": "אמר",
+      "ctxGloss": "שאמר",
+      "confidence": 1,
+      "row": 1,
+      "occurrence": 0,
+      "base": "אמר",
+      "prefixGloss": "ש",
+      "prefixNote": "דְּ = ש + אמר = אמר",
+      "explain": "",
+      "source": "hand",
+      "start": 389,
+      "end": 397
+    },
+    {
+      "surface": "עֲלָךְ",
+      "prefix": "",
+      "lemmaId": "עלכ",
+      "ctxGloss": "עליך",
+      "confidence": 1,
+      "row": 2,
+      "occurrence": 0,
+      "base": "עלכ",
+      "prefixGloss": "",
+      "prefixNote": "",
+      "explain": "",
+      "source": "hand",
+      "start": 466,
+      "end": 472
+    }
+  ]
+}

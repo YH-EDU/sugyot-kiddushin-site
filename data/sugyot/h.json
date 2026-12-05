@@ -1,0 +1,26 @@
+{
+  "sugya": "h",
+  "title": "הסחת דעת מן התפילין",
+  "daf": "לו ע״ב",
+  "refs": [
+    "Menachot.36b"
+  ],
+  "tokens": [
+    {
+      "surface": "בַּר",
+      "prefix": "",
+      "lemmaId": "בר",
+      "ctxGloss": "בן",
+      "confidence": 1,
+      "row": 0,
+      "occurrence": 0,
+      "base": "בר",
+      "prefixGloss": "",
+      "prefixNote": "",
+      "explain": "",
+      "source": "hand",
+      "start": 13,
+      "end": 17
+    }
+  ]
+}

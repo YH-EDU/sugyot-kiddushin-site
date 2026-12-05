@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+pdfs/
+preview/
+mivchan/
+_*.py
+_*.js
+_*.png
+_*.txt
+_*.json
+_backup.html
+data/cache/
+_raw_dump.txt
+_mefarshim_draft.js

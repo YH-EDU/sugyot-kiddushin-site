@@ -1,0 +1,91 @@
+{
+  "sugya": "14",
+  "title": "חשיבות מצוות כיבוד הורים",
+  "daf": "ל ע״ב – לא ע״א",
+  "refs": [
+    "Kiddushin.30b",
+    "Kiddushin.31a"
+  ],
+  "tokens": [
+    {
+      "surface": "אִי",
+      "prefix": "",
+      "lemmaId": "אי",
+      "ctxGloss": "אם",
+      "confidence": 1,
+      "row": 0,
+      "occurrence": 0,
+      "base": "אי",
+      "prefixGloss": "",
+      "prefixNote": "",
+      "explain": "",
+      "source": "hand",
+      "start": 521,
+      "end": 524
+    },
+    {
+      "surface": "תַּנְיָא",
+      "prefix": "",
+      "lemmaId": "תניא",
+      "ctxGloss": "שנויה",
+      "confidence": 1,
+      "row": 2,
+      "occurrence": 0,
+      "base": "תניא",
+      "prefixGloss": "",
+      "prefixNote": "",
+      "explain": "",
+      "source": "hand",
+      "start": 0,
+      "end": 8
+    },
+    {
+      "surface": "קַמֵּיהּ",
+      "prefix": "",
+      "lemmaId": "קמיה",
+      "ctxGloss": "לפניו",
+      "confidence": 1,
+      "row": 2,
+      "occurrence": 0,
+      "base": "קמיה",
+      "prefixGloss": "",
+      "prefixNote": "",
+      "explain": "",
+      "source": "hand",
+      "start": 467,
+      "end": 475
+    },
+    {
+      "surface": "בְּרֵיהּ",
+      "prefix": "",
+      "lemmaId": "בריה",
+      "ctxGloss": "בנו",
+      "confidence": 1,
+      "row": 3,
+      "occurrence": 0,
+      "base": "בריה",
+      "prefixGloss": "",
+      "prefixNote": "",
+      "explain": "",
+      "source": "hand",
+      "start": 232,
+      "end": 240
+    },
+    {
+      "surface": "לָא",
+      "prefix": "",
+      "lemmaId": "לא",
+      "ctxGloss": "לא",
+      "confidence": 1,
+      "row": 3,
+      "occurrence": 0,
+      "base": "לא",
+      "prefixGloss": "",
+      "prefixNote": "",
+      "explain": "",
+      "source": "hand",
+      "start": 259,
+      "end": 262
+    }
+  ]
+}
