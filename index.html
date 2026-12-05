@@ -143,12 +143,12 @@
     .viewport::-webkit-scrollbar { display: none; }
     .stage {
       min-height: 100%;
-      min-width: 100%;
-      width: max-content;
+      width: 100%;
       display: flex;
       justify-content: center;
       align-items: flex-start;
-      padding: 0;
+      padding: 10px 12px 16px;
+      box-sizing: border-box;
     }
     .page {
       position: relative;
@@ -2837,7 +2837,8 @@
   <script src="notes.js?v=20261111c"></script>
   <script src="accounts.js"></script>
   <script src="store.js"></script>
-  <script src="data/kiddushin-sugyot.js?v=20261205"></script>
+  <script src="data/kiddushin-sugyot.js?v=20261205b"></script>
+  <script src="data/kiddushin-words.js?v=20261205b"></script>
   <script>
 const STORE_KEY_BASE = "kiddushin-daf-zones-v5";
 const CONTENT_KEY_BASE = "kiddushin-content-v1";
@@ -3208,6 +3209,11 @@ let ARAMAIC = {
     { ar: "דְּאִיכָּא", he: "שיש" }
   ]
 };
+if (window.KIDDUSHIN_WORDS) {
+  Object.keys(window.KIDDUSHIN_WORDS).forEach(function (id) {
+    ARAMAIC[id] = window.KIDDUSHIN_WORDS[id];
+  });
+}
 const LITERAL = [
   { ar: "וְאָמְרִי לַהּ", he: "ויש אומרים" },
   { ar: "דְּאָמְרִי תַּרְוַיְיהוּ", he: "שאמרו שניהם" },
@@ -5435,7 +5441,13 @@ function saveZones() {
   })));
 }
 
-const SUGYA_ORDER = Object.keys(SUGYOT);
+const SUGYA_ORDER = Object.keys(SUGYOT).sort(function (a, b) {
+  const na = parseInt(a, 10);
+  const nb = parseInt(b, 10);
+  if (!isNaN(na) && !isNaN(nb) && String(na) !== a && String(nb) !== b) return na - nb;
+  if (!isNaN(na) && !isNaN(nb)) return na - nb;
+  return a < b ? -1 : a > b ? 1 : 0;
+});
 function isUnnumberedSugya(s) {
   return !!(s && (s.unnumbered || !s.num));
 }
@@ -7554,6 +7566,11 @@ function aramaicRounds(id) {
     return { ar: w.ar, he: w.he, tag: "חדש" };
   });
   const prev = [];
+  ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "mid", "m"].forEach(function (sid) {
+    (ARAMAIC[sid] || []).forEach(function (w) {
+      if (w.ar && w.he) prev.push(w);
+    });
+  });
   const idx = SUGYA_ORDER.indexOf(id);
   for (let i = 0; i < idx; i++) {
     (ARAMAIC[SUGYA_ORDER[i]] || []).forEach(function (w) {
@@ -10212,21 +10229,32 @@ function applyZoomLayout() {
 }
 function fitDafSize() {
   const img = document.getElementById("talmudImage");
-  const header = document.querySelector(".app-header");
   const fs = isFullscreenView();
   document.body.classList.toggle("is-fs", fs);
   document.documentElement.style.setProperty("--header-h", "0px");
-  const availW = Math.max(1, viewport.offsetWidth);
-  const availH = Math.max(1, viewport.clientHeight);
-  const natW = img.naturalWidth || 2282;
-  const natH = img.naturalHeight || 2752;
+  const padX = 24;
+  const padY = 16;
+  const availW = Math.max(1, viewport.clientWidth - padX * 2);
+  const availH = Math.max(1, viewport.clientHeight - padY * 2);
+  const natW = img.naturalWidth || 1755;
+  const natH = img.naturalHeight || 2482;
   if (!img.naturalWidth && !img.complete) return;
-  const scale = Math.max(availW / natW, availH / natH);
+  // Fill the width, like the tefillin daf, but keep about half the page on
+  // screen so the Gemara column is visible on a desktop and on a projector.
+  const cover = availW / natW;
+  const halfPage = availH / (natH * 0.52);
+  const wholePage = availH / natH;
+  const scale = Math.min(cover, Math.max(halfPage, wholePage));
   img.style.maxWidth = "none";
   img.style.maxHeight = "none";
   img.style.width = Math.ceil(natW * scale) + "px";
   img.style.height = Math.ceil(natH * scale) + "px";
   applyZoomLayout();
+  requestAnimationFrame(function () {
+    const extraW = page.offsetWidth * zoom - viewport.clientWidth;
+    viewport.scrollLeft = Math.max(0, extraW / 2);
+    viewport.scrollTop = 0;
+  });
 }
 function setZoom(next, keepScroll) {
   const prev = zoom;
