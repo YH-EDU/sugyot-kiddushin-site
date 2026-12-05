@@ -1,5 +1,5 @@
 (function (global) {
-  var GH = { owner: "YH-EDU", repo: "sugyot-kiddushin", branch: "main" };
+  var GH = { owner: "YH-EDU", repo: "sugyot-kiddushin-site", branch: "main" };
   var SUGYA_LETTERS = {
     a: "א", b: "ב", c: "ג", d: "ד", e: "ה", f: "ו", g: "ז",
     h: "ח", i: "ט", j: "י", k: "יא", l: "יב", m: "יג"
