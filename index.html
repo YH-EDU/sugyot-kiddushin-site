@@ -137,27 +137,26 @@
       direction: ltr;
       -webkit-overflow-scrolling: touch;
       touch-action: pan-x pan-y;
-      background: #fff;
+      background: #efe6d4;
       scrollbar-width: none;
     }
     .viewport::-webkit-scrollbar { display: none; }
     .stage {
-      width: 100%;
-      height: 100%;
       min-height: 100%;
+      width: 100%;
       display: flex;
       justify-content: center;
-      align-items: center;
-      padding: 0;
+      align-items: flex-start;
+      padding: 10px 12px 16px;
+      box-sizing: border-box;
     }
     .page {
       position: relative;
-      display: block;
-      flex: 0 0 auto;
+      display: inline-block;
       border-radius: 0;
       overflow: hidden;
       box-shadow: none;
-      background: #fff;
+      background: #efe6d4;
       user-select: none;
       transform-origin: top center;
       cursor: grab;
@@ -171,39 +170,6 @@
       max-height: none;
       pointer-events: none;
     }
-    .daf-controls {
-      position: fixed;
-      z-index: 40;
-      bottom: 18px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      gap: 8px;
-    }
-    .daf-controls button {
-      appearance: none;
-      font-family: inherit;
-      font-weight: 800;
-      font-size: 1.02rem;
-      line-height: 1.2;
-      padding: 10px 18px;
-      border-radius: 999px;
-      border: 2px solid #1c140c;
-      background: #fff8e8;
-      color: #1c140c;
-      cursor: pointer;
-      box-shadow: 0 8px 22px rgba(28, 20, 12, 0.28);
-    }
-    .daf-controls button.is-on,
-    .daf-controls button[aria-pressed="true"] {
-      background: #1c140c;
-      color: #fff8e8;
-    }
-    body.is-fs .rights-badge,
-    body.is-fs .legend,
-    body.is-fs .measure-panel,
-    body.is-fs .app-header,
-    body.is-fs .header-hotzone { display: none !important; }
     .rights-badge {
       position: fixed;
       left: 12px;
@@ -2628,10 +2594,6 @@
     </div>
   </header>
   <button class="fs-exit-chip" id="fsExitChip" type="button">יציאה ממסך מלא</button>
-  <div class="daf-controls" id="dafControls">
-    <button type="button" id="sugyaZoomBtn" aria-pressed="false">הגדל את הסוגיא</button>
-    <button type="button" id="fsFloatBtn" aria-pressed="false">מסך מלא</button>
-  </div>
   <div class="viewport" id="viewport">
     <aside class="rights-badge" aria-hidden="true">
       <img src="vagshal_logo.png" alt="" />
@@ -5566,8 +5528,6 @@ function ensureGemaraPageZones() {
 ensureGemaraPageZones();
 let pageIndex = 0;
 let zoom = 1;
-let sugyaZoom = null;
-let focusSugyaId = null;
 let measureOn = false;
 let editOn = false;
 let editSugyaId = SUGYA_ORDER[0];
@@ -6039,7 +5999,6 @@ function applySugyaHead() {
 }
 function openSugya(id, tab, dh) {
   const s = SUGYOT[id];
-  if (s) focusSugyaId = id;
   quizSugya = id;
   openLayer = (tab === "rashi" || tab === "tosafot") ? tab : "gemara";
   if (openLayer === "rashi" || openLayer === "tosafot") {
@@ -10261,186 +10220,41 @@ function isFullscreenView() {
 function applyZoomLayout() {
   page.style.transform = "scale(" + zoom + ")";
   document.getElementById("zoomReadout").textContent = Math.round(zoom * 100) + "%";
-  const extraW = page.offsetWidth * (zoom - 1);
-  const extraH = page.offsetHeight * (zoom - 1);
+  const img = document.getElementById("talmudImage");
+  const extraW = img.clientWidth * (zoom - 1);
+  const extraH = img.clientHeight * (zoom - 1);
   page.style.marginBottom = Math.max(0, extraH) + "px";
   page.style.marginLeft = Math.max(0, extraW / 2) + "px";
   page.style.marginRight = Math.max(0, extraW / 2) + "px";
-}
-const SUGYA_LINES = {
-  "01": [['29a', 1, 21]],
-  "02": [['29a', 21, 33]],
-  "03": [['29a', 33, 42]],
-  "04": [['29a', 42, 49]],
-  "05": [['29a', 50, 54], ['29b', 1, 22]],
-  "06": [['29b', 21, 31]],
-  "07": [['29b', 31, 39]],
-  "08": [['29b', 39, 54], ['30a', 1, 8]],
-  "09": [['30a', 8, 37]],
-  "10": [['30a', 37, 51]],
-  "11": [['30a', 51, 54], ['30b', 1, 13]],
-  "12": [['30b', 13, 33]],
-  "13": [['30b', 41, 46]],
-  "14": [['30b', 46, 54], ['31a', 1, 16]],
-  "15": [['31a', 16, 24]],
-  "16": [['31a', 24, 33]],
-  "17": [['31a', 33, 49]],
-  "18": [['31a', 49, 54], ['31b', 1, 23]],
-  "19": [['31b', 24, 36]],
-  "20": [['31b', 36, 48]],
-  "21": [['31b', 48, 54], ['32a', 1, 26]],
-  "22": [['32a', 26, 49]],
-  "23": [['32a', 49, 54], ['32b', 1, 11]],
-  "24": [['32b', 11, 36]],
-  "25": [['32b', 36, 54], ['33a', 1, 2]],
-  "26": [['33a', 2, 19]],
-  "27": [['33a', 20, 29]],
-  "28": [['33a', 29, 36]],
-  "29": [['33a', 36, 45]],
-  "30": [['33a', 45, 54], ['33b', 1, 16]],
-  "31": [['33b', 16, 29]],
-  "32": [['33b', 29, 32]],
-  "33": [['33b', 32, 44]],
-  "34": [['39b', 3, 25]],
-  "35": [['39b', 26, 50]],
-  "36": [['39b', 50, 54], ['40a', 1, 16]],
-  "37": [['40a', 16, 30]],
-  "38": [['40a', 30, 45]],
-  "39": [['40a', 45, 54], ['40b', 1, 21]],
-  "40": [['40b', 22, 54], ['41a', 1, 6]],
-  "41": [['41a', 8, 8]],
-  "42": [['80b', 8, 37]],
-  "43": [['80b', 38, 54], ['81a', 1, 12]],
-  "44": [['81a', 12, 46]],
-};
-
-// Printed area inside the 1755×2482 scans, without the blank border.
-function dafContentBox(natW, natH) {
-  const sx = natW / 1755;
-  const sy = natH / 2482;
-  const left = Math.round(94 * sx);
-  const top = Math.round(36 * sy);
-  const right = Math.round(1311 * sx);
-  const bottom = Math.round(1768 * sy);
-  return {
-    left: left,
-    top: top,
-    width: Math.max(1, right - left),
-    height: Math.max(1, bottom - top)
-  };
-}
-// Gemara-column lines on these scans: about 25.5px apart, line 1 near y=105.
-function sugyaLineRect(natW, natH, fromLine, toLine) {
-  const sx = natW / 1755;
-  const sy = natH / 2482;
-  const box = dafContentBox(natW, natH);
-  const from = Math.max(1, Math.min(fromLine, toLine));
-  const to = Math.max(from, toLine);
-  const pitch = 25.5 * sy;
-  const top = 105 * sy + (from - 1) * pitch - pitch * 0.45;
-  const bottom = 105 * sy + to * pitch + pitch * 0.45;
-  const left = Math.max(box.left, Math.round(470 * sx));
-  const right = Math.min(box.left + box.width, Math.round(1180 * sx));
-  const t = Math.max(box.top, top);
-  const b = Math.min(box.top + box.height, bottom);
-  return {
-    left: left,
-    top: t,
-    width: Math.max(1, right - left),
-    height: Math.max(pitch, b - t)
-  };
 }
 function fitDafSize() {
   const img = document.getElementById("talmudImage");
   const fs = isFullscreenView();
   document.body.classList.toggle("is-fs", fs);
   document.documentElement.style.setProperty("--header-h", "0px");
+  const padX = 24;
+  const padY = 16;
+  const availW = Math.max(1, viewport.clientWidth - padX * 2);
+  const availH = Math.max(1, viewport.clientHeight - padY * 2);
   const natW = img.naturalWidth || 1755;
   const natH = img.naturalHeight || 2482;
   if (!img.naturalWidth && !img.complete) return;
-  const box = dafContentBox(natW, natH);
-  let focus = box;
-  if (sugyaZoom) {
-    const parts = sugyaParts(sugyaZoom.id);
-    const part = parts[sugyaZoom.part] || parts[0];
-    if (part && part[0] === currentPage().id) {
-      focus = sugyaLineRect(natW, natH, part[1], part[2]);
-    }
-  }
-  const availW = Math.max(1, viewport.clientWidth);
-  const availH = Math.max(1, viewport.clientHeight);
-  const scale = Math.min(availW / focus.width, availH / focus.height);
+  // Fill the width, like the tefillin daf, but keep about half the page on
+  // screen so the Gemara column is visible on a desktop and on a projector.
+  const cover = availW / natW;
+  const halfPage = availH / (natH * 0.52);
+  const wholePage = availH / natH;
+  const scale = Math.min(cover, Math.max(halfPage, wholePage));
   img.style.maxWidth = "none";
   img.style.maxHeight = "none";
   img.style.width = Math.ceil(natW * scale) + "px";
   img.style.height = Math.ceil(natH * scale) + "px";
-  img.style.marginLeft = Math.round(-box.left * scale) + "px";
-  img.style.marginTop = Math.round(-box.top * scale) + "px";
-  page.style.width = Math.ceil(box.width * scale) + "px";
-  page.style.height = Math.ceil(box.height * scale) + "px";
-  const stage = document.querySelector(".stage");
-  const fits = box.width * scale <= availW + 1 && box.height * scale <= availH + 1;
-  stage.style.alignItems = fits ? "center" : "flex-start";
-  stage.style.justifyContent = fits ? "center" : "flex-start";
   applyZoomLayout();
-  const focusLeft = (focus.left - box.left) * scale;
-  const focusTop = (focus.top - box.top) * scale;
-  const focusW = focus.width * scale;
-  const focusH = focus.height * scale;
   requestAnimationFrame(function () {
-    const pageRect = page.getBoundingClientRect();
-    const viewRect = viewport.getBoundingClientRect();
-    const cx = pageRect.left + (focusLeft + focusW / 2) * zoom;
-    const cy = pageRect.top + (focusTop + focusH / 2) * zoom;
-    viewport.scrollLeft += cx - (viewRect.left + viewRect.width / 2);
-    viewport.scrollTop += cy - (viewRect.top + viewRect.height / 2);
+    const extraW = page.offsetWidth * zoom - viewport.clientWidth;
+    viewport.scrollLeft = Math.max(0, extraW / 2);
+    viewport.scrollTop = 0;
   });
-}
-function sugyaParts(id) {
-  const key = String(id || "");
-  const padded = key.length === 1 ? "0" + key : key;
-  return (typeof SUGYA_LINES !== "undefined" && (SUGYA_LINES[key] || SUGYA_LINES[padded])) || [];
-}
-function sugyaForZoom() {
-  const pageId = currentPage().id;
-  if (focusSugyaId && pagesOfSugya(focusSugyaId).indexOf(pageId) >= 0) return focusSugyaId;
-  const onPage = SUGYA_ORDER.filter(function (sid) {
-    return pagesOfSugya(sid).indexOf(pageId) >= 0;
-  });
-  return onPage[0] || focusSugyaId || SUGYA_ORDER[0];
-}
-function updateSugyaZoomBtn() {
-  const btn = document.getElementById("sugyaZoomBtn");
-  if (!btn) return;
-  if (!sugyaZoom) {
-    btn.textContent = "הגדל את הסוגיא";
-    btn.setAttribute("aria-pressed", "false");
-    return;
-  }
-  const parts = sugyaParts(sugyaZoom.id);
-  btn.setAttribute("aria-pressed", "true");
-  btn.textContent = sugyaZoom.part < parts.length - 1 ? "העמוד הבא של הסוגיא" : "כל העמוד";
-}
-function toggleSugyaZoom() {
-  const id = sugyaZoom ? sugyaZoom.id : sugyaForZoom();
-  const parts = sugyaParts(id);
-  if (!parts.length) return;
-  zoom = 1;
-  if (!sugyaZoom) {
-    const here = parts.findIndex(function (part) { return part[0] === currentPage().id; });
-    sugyaZoom = { id: id, part: here >= 0 ? here : 0 };
-  } else if (sugyaZoom.part < parts.length - 1) {
-    sugyaZoom = { id: id, part: sugyaZoom.part + 1 };
-  } else {
-    sugyaZoom = null;
-  }
-  updateSugyaZoomBtn();
-  const part = sugyaZoom ? parts[sugyaZoom.part] : null;
-  if (part && currentPage().id !== part[0]) {
-    const index = PAGES.findIndex(function (p) { return p.id === part[0]; });
-    if (index >= 0) { goToPage(index); return; }
-  }
-  fitDafSize();
 }
 function setZoom(next, keepScroll) {
   const prev = zoom;
@@ -10454,14 +10268,6 @@ function setZoom(next, keepScroll) {
 
 function goToPage(index) {
   if (index < 0 || index >= PAGES.length) return;
-  if (sugyaZoom) {
-    const parts = sugyaParts(sugyaZoom.id);
-    const part = parts[sugyaZoom.part];
-    if (!part || PAGES[index].id !== part[0]) {
-      sugyaZoom = null;
-      updateSugyaZoomBtn();
-    }
-  }
   pageIndex = index;
   const p = currentPage();
   document.getElementById("pageLabel").textContent = p.label;
@@ -10631,7 +10437,7 @@ function exitPageFullscreen() {
 function syncFullscreenUi() {
   const on = isFullscreenView();
   document.body.classList.toggle("is-fs", on);
-  ["fsBtn", "sugyaFsBtn", "aidFsBtn", "fsFloatBtn"].forEach(function (id) {
+  ["fsBtn", "sugyaFsBtn", "aidFsBtn"].forEach(function (id) {
     const btn = document.getElementById(id);
     if (btn) btn.setAttribute("aria-pressed", String(on));
   });
@@ -10849,11 +10655,6 @@ document.getElementById("fsBtn").addEventListener("click", function () {
   const on = !(document.fullscreenElement || document.body.classList.contains("fs-fallback"));
   setFullscreen(on);
 });
-document.getElementById("fsFloatBtn").addEventListener("click", function () {
-  const on = !(document.fullscreenElement || document.webkitFullscreenElement || document.body.classList.contains("fs-fallback"));
-  setFullscreen(on);
-});
-document.getElementById("sugyaZoomBtn").addEventListener("click", toggleSugyaZoom);
 document.getElementById("sugyaFsBtn").addEventListener("click", function () {
   const on = !(document.fullscreenElement || document.body.classList.contains("fs-fallback"));
   setFullscreen(on);
@@ -10882,17 +10683,6 @@ document.addEventListener("keydown", function (event) {
   if (event.target && /^(INPUT|TEXTAREA|SELECT)$/.test(event.target.tagName)) return;
   if (event.key === "ArrowLeft") goToPage(pageIndex + 1);
   if (event.key === "ArrowRight") goToPage(pageIndex - 1);
-  const overlayOpen = document.getElementById("sugyaOverlay") && document.getElementById("sugyaOverlay").classList.contains("is-open");
-  if (!overlayOpen && !event.metaKey && !event.ctrlKey && !event.altKey) {
-    if (event.key === "z" || event.key === "Z" || event.key === "ז") {
-      event.preventDefault();
-      toggleSugyaZoom();
-    } else if (event.key === "f" || event.key === "F" || event.key === "פ") {
-      event.preventDefault();
-      const on = !(document.fullscreenElement || document.webkitFullscreenElement || document.body.classList.contains("fs-fallback"));
-      setFullscreen(on);
-    }
-  }
 });
 
 document.getElementById("talmudImage").addEventListener("load", fitDafSize);
