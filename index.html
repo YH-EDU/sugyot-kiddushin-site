@@ -137,26 +137,27 @@
       direction: ltr;
       -webkit-overflow-scrolling: touch;
       touch-action: pan-x pan-y;
-      background: #efe6d4;
+      background: #fff;
       scrollbar-width: none;
     }
     .viewport::-webkit-scrollbar { display: none; }
     .stage {
-      min-height: 100%;
       width: 100%;
+      height: 100%;
+      min-height: 100%;
       display: flex;
-      justify-content: center;
-      align-items: flex-start;
-      padding: 10px 12px 16px;
-      box-sizing: border-box;
+      justify-content: safe center;
+      align-items: safe center;
+      padding: 0;
     }
     .page {
       position: relative;
-      display: inline-block;
+      display: block;
+      flex: 0 0 auto;
       border-radius: 0;
       overflow: hidden;
       box-shadow: none;
-      background: #efe6d4;
+      background: #fff;
       user-select: none;
       transform-origin: top center;
       cursor: grab;
@@ -10220,40 +10221,62 @@ function isFullscreenView() {
 function applyZoomLayout() {
   page.style.transform = "scale(" + zoom + ")";
   document.getElementById("zoomReadout").textContent = Math.round(zoom * 100) + "%";
-  const img = document.getElementById("talmudImage");
-  const extraW = img.clientWidth * (zoom - 1);
-  const extraH = img.clientHeight * (zoom - 1);
+  const extraW = page.offsetWidth * (zoom - 1);
+  const extraH = page.offsetHeight * (zoom - 1);
   page.style.marginBottom = Math.max(0, extraH) + "px";
   page.style.marginLeft = Math.max(0, extraW / 2) + "px";
   page.style.marginRight = Math.max(0, extraW / 2) + "px";
+}
+// Printed area inside the 1755×2482 scans. The files include a large blank
+// border; fitting that border made the columns small and left empty bands.
+function dafContentBox(natW, natH) {
+  const sx = natW / 1755;
+  const sy = natH / 2482;
+  const left = Math.round(94 * sx);
+  const top = Math.round(36 * sy);
+  const right = Math.round(1311 * sx);
+  const bottom = Math.round(1768 * sy);
+  return {
+    left: left,
+    top: top,
+    width: Math.max(1, right - left),
+    height: Math.max(1, bottom - top)
+  };
 }
 function fitDafSize() {
   const img = document.getElementById("talmudImage");
   const fs = isFullscreenView();
   document.body.classList.toggle("is-fs", fs);
   document.documentElement.style.setProperty("--header-h", "0px");
-  const padX = 24;
-  const padY = 16;
-  const availW = Math.max(1, viewport.clientWidth - padX * 2);
-  const availH = Math.max(1, viewport.clientHeight - padY * 2);
   const natW = img.naturalWidth || 1755;
   const natH = img.naturalHeight || 2482;
   if (!img.naturalWidth && !img.complete) return;
-  // Fill the width, like the tefillin daf, but keep about half the page on
-  // screen so the Gemara column is visible on a desktop and on a projector.
-  const cover = availW / natW;
-  const halfPage = availH / (natH * 0.52);
-  const wholePage = availH / natH;
-  const scale = Math.min(cover, Math.max(halfPage, wholePage));
+  const box = dafContentBox(natW, natH);
+  const availW = Math.max(1, viewport.clientWidth);
+  const availH = Math.max(1, viewport.clientHeight);
+  const contain = Math.min(availW / box.width, availH / box.height);
+  // About 15px for a Gemara letter on these scans. Grow toward that only
+  // when at least 90% of the page still fits, so a short window stays readable.
+  const minReadable = (15 / 26) * (1755 / natW);
+  let scale = contain;
+  if (minReadable > contain) {
+    const grown = Math.min(minReadable, availW / box.width);
+    if (availH / (box.height * grown) >= 0.9) scale = grown;
+  }
   img.style.maxWidth = "none";
   img.style.maxHeight = "none";
   img.style.width = Math.ceil(natW * scale) + "px";
   img.style.height = Math.ceil(natH * scale) + "px";
+  img.style.marginLeft = Math.round(-box.left * scale) + "px";
+  img.style.marginTop = Math.round(-box.top * scale) + "px";
+  page.style.width = Math.ceil(box.width * scale) + "px";
+  page.style.height = Math.ceil(box.height * scale) + "px";
   applyZoomLayout();
   requestAnimationFrame(function () {
     const extraW = page.offsetWidth * zoom - viewport.clientWidth;
+    const extraH = page.offsetHeight * zoom - viewport.clientHeight;
     viewport.scrollLeft = Math.max(0, extraW / 2);
-    viewport.scrollTop = 0;
+    viewport.scrollTop = Math.max(0, extraH / 2);
   });
 }
 function setZoom(next, keepScroll) {
