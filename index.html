@@ -146,8 +146,8 @@
       height: 100%;
       min-height: 100%;
       display: flex;
-      justify-content: safe center;
-      align-items: safe center;
+      justify-content: center;
+      align-items: flex-start;
       padding: 0;
     }
     .page {
@@ -10254,15 +10254,15 @@ function fitDafSize() {
   const box = dafContentBox(natW, natH);
   const availW = Math.max(1, viewport.clientWidth);
   const availH = Math.max(1, viewport.clientHeight);
-  const contain = Math.min(availW / box.width, availH / box.height);
-  // About 15px for a Gemara letter on these scans. Grow toward that only
-  // when at least 90% of the page still fits, so a short window stays readable.
-  const minReadable = (15 / 26) * (1755 / natW);
-  let scale = contain;
-  if (minReadable > contain) {
-    const grown = Math.min(minReadable, availW / box.width);
-    if (availH / (box.height * grown) >= 0.9) scale = grown;
-  }
+  const fitWidth = availW / box.width;
+  const fitHeight = availH / box.height;
+  // Columns run edge to edge. A tall window that can hold the whole page
+  // uses the height instead, so nothing is cropped and nothing is padded.
+  let scale = fitWidth;
+  if (box.height * fitWidth <= availH) scale = Math.max(fitWidth, fitHeight);
+  // Don't shrink letters below a readable size on a short desktop window.
+  const minReadable = (16 / 26) * (1755 / natW);
+  if (scale < minReadable && availW / box.width >= minReadable) scale = minReadable;
   img.style.maxWidth = "none";
   img.style.maxHeight = "none";
   img.style.width = Math.ceil(natW * scale) + "px";
@@ -10276,7 +10276,7 @@ function fitDafSize() {
     const extraW = page.offsetWidth * zoom - viewport.clientWidth;
     const extraH = page.offsetHeight * zoom - viewport.clientHeight;
     viewport.scrollLeft = Math.max(0, extraW / 2);
-    viewport.scrollTop = Math.max(0, extraH / 2);
+    viewport.scrollTop = extraH > 24 ? 0 : Math.max(0, extraH / 2);
   });
 }
 function setZoom(next, keepScroll) {
