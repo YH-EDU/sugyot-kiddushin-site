@@ -1837,6 +1837,211 @@
       font-style: normal; font-size: 12px; font-weight: 800;
       padding: 4px 9px; border-radius: 6px;
     }
+    .sugya-diagram {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow: auto;
+      background: #fff;
+      color: #1c140c;
+      padding: 2px 10px 16px;
+    }
+    .d-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 4px;
+    }
+    .d-count { font-weight: 800; font-size: 1.05rem; }
+    .d-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+    .d-actions button, .d-hint, .d-tools button, .d-tools select, .d-tools input {
+      font-family: inherit;
+      font-weight: 700;
+    }
+    .d-actions button {
+      border: 1.5px solid #1c140c;
+      background: #fff;
+      color: #1c140c;
+      border-radius: 999px;
+      padding: 7px 14px;
+      cursor: pointer;
+      font-size: 0.98rem;
+    }
+    .d-hint { margin: 0 0 6px; color: #3f3a36; font-size: 0.95rem; }
+    .d-skip {
+      margin: 28px auto;
+      max-width: 720px;
+      font-size: clamp(18px, 1.3vw, 26px);
+      font-weight: 700;
+      line-height: 1.6;
+      text-align: center;
+    }
+    .d-board { position: relative; width: 100%; }
+    .d-wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+    .d-wire { fill: none; stroke: #1c140c; stroke-width: 2.25; opacity: 0; }
+    .d-wire.is-in { opacity: 0.72; transition: opacity 0.35s ease; }
+    .d-guide { stroke: #c45c26; stroke-width: 1.25; stroke-dasharray: 5 4; }
+    .d-node {
+      display: none;
+      position: absolute;
+      box-sizing: border-box;
+      flex-direction: column;
+      background: #fff;
+      border: 1.5px solid rgba(28, 20, 12, 0.38);
+      border-radius: 16px;
+      box-shadow: 0 10px 22px rgba(28, 20, 12, 0.12);
+      text-align: center;
+      overflow: visible;
+    }
+    .d-node.is-in { display: flex; animation: d-in 0.35s ease; }
+    .sugya-diagram.is-editing .d-node.is-in { animation: none; cursor: grab; user-select: none; }
+    .sugya-diagram.is-editing .d-node.is-selected {
+      box-shadow: 0 0 0 3px #1c140c, 0 10px 22px rgba(28, 20, 12, 0.14);
+      z-index: 3;
+    }
+    .d-node.is-picked { box-shadow: 0 0 0 3px #1c140c, 0 10px 22px rgba(28, 20, 12, 0.12); }
+    @keyframes d-in {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: none; }
+    }
+    .d-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 34px;
+      padding: 4px 12px;
+      border-radius: 14px 14px 0 0;
+      font-weight: 800;
+    }
+    .d-num {
+      width: 30px; height: 30px; flex: 0 0 auto;
+      border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: #fff; color: #1c140c;
+      font-weight: 800; font-size: 1.05rem;
+      box-shadow: 0 1px 0 rgba(28, 20, 12, 0.18);
+    }
+    .d-cat { font-size: clamp(15px, 1vw, 18px); }
+    .d-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow: hidden;
+      padding: 8px 14px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .sugya-diagram.is-editing .d-body { overflow: auto; }
+    .d-title {
+      margin: 0;
+      font-weight: 800;
+      font-size: clamp(16px, 1.12vw, 22px);
+      line-height: 1.3;
+      color: #1c140c;
+    }
+    .d-quote {
+      margin: 0;
+      font-family: "Frank Ruhl Libre", serif;
+      font-weight: 700;
+      font-size: clamp(17px, 1.22vw, 25px);
+      line-height: 1.35;
+      color: #1c140c;
+    }
+    .d-plain {
+      margin: 0;
+      font-size: clamp(15px, 0.98vw, 19px);
+      line-height: 1.4;
+      color: #1c140c;
+    }
+    .d-end {
+      margin-top: 2px;
+      font-weight: 900;
+      font-size: clamp(17px, 1.15vw, 24px);
+      line-height: 1.2;
+    }
+    .d-end.is-no { color: #b42318; }
+    .d-end.is-yes { color: #0d7a32; }
+    .d-verse {
+      display: inline-block;
+      margin-top: 2px;
+      padding: 3px 10px;
+      border-radius: 10px;
+      background: #fff;
+      border: 1.5px solid #1c140c;
+      font-family: "Frank Ruhl Libre", serif;
+      font-weight: 700;
+      font-size: clamp(15px, 1.05vw, 20px);
+    }
+    .d-chips { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; }
+    .d-chips i {
+      font-style: normal;
+      background: #fff;
+      border: 1px solid rgba(28, 20, 12, 0.28);
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: clamp(13px, 0.9vw, 16px);
+      font-weight: 700;
+    }
+    .sugya-diagram.is-editing [contenteditable="true"] {
+      outline: 1px dashed rgba(28, 20, 12, 0.4);
+      border-radius: 6px;
+      user-select: text;
+      cursor: text;
+    }
+    .d-port, .d-resize { display: none; }
+    .sugya-diagram.is-editing .d-port {
+      display: block;
+      position: absolute;
+      width: 12px; height: 12px;
+      padding: 0;
+      border-radius: 50%;
+      background: #fff;
+      border: 2px solid #1c140c;
+      z-index: 4;
+      cursor: crosshair;
+    }
+    .d-port[data-side="t"] { left: 50%; top: 0; transform: translate(-50%, -50%); }
+    .d-port[data-side="b"] { left: 50%; bottom: 0; transform: translate(-50%, 50%); }
+    .d-port[data-side="l"] { left: 0; top: 50%; transform: translate(-50%, -50%); }
+    .d-port[data-side="r"] { right: 0; top: 50%; transform: translate(50%, -50%); }
+    .sugya-diagram.is-editing .d-node.is-selected .d-resize {
+      display: block;
+      position: absolute;
+      width: 16px; height: 16px;
+      right: -3px; bottom: -3px;
+      background: #1c140c;
+      border: 2px solid #fff;
+      border-radius: 4px;
+      cursor: nwse-resize;
+      z-index: 5;
+    }
+    .d-tools {
+      position: absolute;
+      z-index: 6;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      background: #fff;
+      border: 1.5px solid #1c140c;
+      border-radius: 12px;
+      padding: 4px 8px;
+      box-shadow: 0 8px 18px rgba(28, 20, 12, 0.12);
+    }
+    .d-tools select, .d-tools input, .d-tools button {
+      font-size: 0.85rem;
+      border: 1px solid rgba(28, 20, 12, 0.35);
+      border-radius: 8px;
+      background: #fff;
+      color: #1c140c;
+      padding: 3px 6px;
+    }
+    .gemara .row.is-diagram-hit {
+      box-shadow: inset 0 0 0 3px #1c140c;
+      background: rgba(28, 20, 12, 0.05);
+    }
     .gemara {
       flex: 1 1 auto;
       min-height: 0;
@@ -2685,6 +2890,7 @@
         <button type="button" class="sugya-tab" id="tabAramaic" role="tab" aria-selected="false">ארמית</button>
         <button type="button" class="sugya-tab" id="tabQuiz" role="tab" aria-selected="false">שאלות</button>
         <button type="button" class="sugya-tab" id="tabAids" role="tab" aria-selected="false">עזרים</button>
+        <button type="button" class="sugya-tab" id="tabDiagram" role="tab" aria-selected="false" hidden>תרשים</button>
         <div class="sugya-side-tools" id="sugyaSideTools">
           <div class="sugya-teacher-tools" id="sugyaTeacherTools">
             <button type="button" class="edit-btn primary" id="addQuizBtn" hidden>הוספת שאלות</button>
@@ -2739,6 +2945,7 @@
           <button type="button" id="aramaicNext">הקבוצה הבאה</button>
         </div>
       </div>
+      <div class="sugya-diagram" id="sugyaDiagram" hidden></div>
       <div class="quiz" id="sugyaAids" hidden>
         <div class="save-box" id="saveBox"></div>
         <div class="aids-grid" id="aidsGrid"></div>
@@ -2847,6 +3054,7 @@
   <script src="store.js"></script>
   <script src="data/kiddushin-sugyot.js?v=20261207b"></script>
   <script src="data/kiddushin-words.js?v=20261207b"></script>
+  <script src="data/sugya-diagrams.js?v=20261207d"></script>
   <script>
 const STORE_KEY_BASE = "kiddushin-daf-zones-v5";
 const CONTENT_KEY_BASE = "kiddushin-content-v1";
@@ -7101,7 +7309,8 @@ const SUGYA_TABS = {
   tosafot: ["tabTosafot", "sugyaTosafot"],
   aramaic: ["tabAramaic", "sugyaAramaic"],
   quiz: ["tabQuiz", "sugyaQuiz"],
-  aids: ["tabAids", "sugyaAids"]
+  aids: ["tabAids", "sugyaAids"],
+  diagram: ["tabDiagram", "sugyaDiagram"]
 };
 // לשוניות רש״י/תוספות מקבלות מונה, ומתעממות בסוגיא שאין בה מפרש נבחר.
 function applyLayerTabs() {
@@ -7111,6 +7320,10 @@ function applyLayerTabs() {
   document.getElementById("tabTosafot").hidden = openLayer !== "tosafot";
   document.getElementById("tabQuiz").hidden = false;
   document.getElementById("tabAids").hidden = false;
+  const diagramTab = document.getElementById("tabDiagram");
+  if (diagramTab) {
+    diagramTab.hidden = !(openLayer === "gemara" && window.SUGYA_DIAGRAMS && SUGYA_DIAGRAMS[quizSugya]);
+  }
   const switchEl = document.getElementById("quizSrcSwitch");
   if (switchEl) switchEl.hidden = true;
   const quizTab = document.getElementById("tabQuiz");
@@ -7154,12 +7367,831 @@ function updateSugyaTeacherTools() {
   const addBtn = document.getElementById("addQuizBtn");
   if (!tools || !editBtn || !addBtn) return;
   const which = currentSugyaTab();
-  const canEdit = which !== "aids";
+  const canEdit = which !== "aids" && which !== "diagram";
   const canAdd = which === "quiz";
   editBtn.hidden = !canEdit;
   addBtn.hidden = !canAdd;
   editBtn.textContent = "עריכה";
   addBtn.textContent = "הוספת שאלות";
+}
+let diagramShown = 0;
+let diagramEditing = false;
+let diagramSelected = "";
+let diagramLive = null;
+let diagramDrag = null;
+let diagramObserver = null;
+let diagramWirePts = [];
+const diagramUndoStack = [];
+const diagramRedoStack = [];
+const DIAGRAM_STORE = "kiddushin-diagram-v2";
+const DIAGRAM_CATS = [
+  ["פתיחה", "pticha"],
+  ["שאלה", "sheela"],
+  ["הצעה", "hatzaa"],
+  ["קושיה", "kushya"],
+  ["דחייה", "dchiya"],
+  ["תשובה", "teshuvah"],
+  ["תירוץ", "terutz"],
+  ["סיוע", "siyua"],
+  ["הסבר", "hesber"],
+  ["דעות", "deot"],
+  ["מעשה", "maase"],
+  ["מסקנה", "maskana"]
+];
+const DIAGRAM_NS = "http://www.w3.org/2000/svg";
+let diagramUnit = "";
+function diagramEnsure() {
+  if (diagramLive) return diagramLive;
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem(DIAGRAM_STORE) || "null"); } catch (e) { saved = null; }
+  diagramLive = JSON.parse(JSON.stringify(window.SUGYA_DIAGRAMS || {}));
+  if (saved) {
+    Object.keys(saved).forEach(function (id) {
+      const item = saved[id];
+      if (item && item.nodes && item.nodes.length && item.nodes[0].x != null) diagramLive[id] = item;
+    });
+  }
+  Object.keys(diagramLive).forEach(function (id) {
+    if (diagramLive[id] && !diagramLive[id].skip) diagramHydrate(diagramLive[id]);
+  });
+  return diagramLive;
+}
+function diagramHydrate(model) {
+  model.nodes = model.nodes || [];
+  model.links = (model.links || []).map(function (link) {
+    if (Array.isArray(link)) return { from: link[0], to: link[1], fromSide: "b", toSide: "t" };
+    return link;
+  });
+  model.nodes.forEach(function (node) {
+    if (node.x == null) node.x = 40;
+    if (node.y == null) node.y = 40;
+    if (node.w == null) node.w = 300;
+    if (node.h == null) node.h = 140;
+    if (!node.title) node.title = node.gist || node.tag || "";
+    if (!node.quote && node.open) node.quote = node.open;
+    if (node.plain == null) node.plain = "";
+  });
+}
+function diagramModel() {
+  const all = diagramEnsure();
+  return all[quizSugya] || null;
+}
+function diagramById(id) {
+  const model = diagramModel();
+  if (!model) return null;
+  for (let i = 0; i < model.nodes.length; i++) if (model.nodes[i].id === id) return model.nodes[i];
+  return null;
+}
+function diagramPersist() {
+  const all = diagramEnsure();
+  const pack = {};
+  Object.keys(all).forEach(function (id) {
+    if (all[id] && !all[id].skip) pack[id] = all[id];
+  });
+  try { localStorage.setItem(DIAGRAM_STORE, JSON.stringify(pack)); } catch (e) {}
+}
+function diagramSnapshot() {
+  return JSON.stringify(diagramModel());
+}
+function diagramBoard() {
+  return document.querySelector("#sugyaDiagram .d-board");
+}
+function diagramScale(board) {
+  return (board.clientWidth || 1000) / 1000;
+}
+function diagramUndo() {
+  if (!diagramUndoStack.length) return;
+  diagramRedoStack.push(diagramSnapshot());
+  diagramEnsure()[quizSugya] = JSON.parse(diagramUndoStack.pop());
+  if (diagramSelected && !diagramById(diagramSelected)) diagramSelected = "";
+  diagramPersist();
+  renderDiagram(true);
+}
+function diagramRedo() {
+  if (!diagramRedoStack.length) return;
+  diagramUndoStack.push(diagramSnapshot());
+  diagramEnsure()[quizSugya] = JSON.parse(diagramRedoStack.pop());
+  if (diagramSelected && !diagramById(diagramSelected)) diagramSelected = "";
+  diagramPersist();
+  renderDiagram(true);
+}
+function diagramRemember(before) {
+  diagramUndoStack.push(before);
+  if (diagramUndoStack.length > 50) diagramUndoStack.shift();
+  diagramRedoStack.length = 0;
+}
+function diagramExport() {
+  const text = "/* תרשימי הסוגיות. x,y,w,h ביחידות של 1000 לרוחב הלוח, כדי שהפריסה תישמר בכל מסך. */\nwindow.SUGYA_DIAGRAMS = " + JSON.stringify(diagramEnsure(), null, 2) + ";\n";
+  const blob = new Blob([text], { type: "text/javascript" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "sugya-diagrams.js";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+}
+function diagramReset() {
+  if (!window.confirm("לאפס את התרשים לנוסח המקורי?")) return;
+  try { localStorage.removeItem(DIAGRAM_STORE); } catch (e) {}
+  diagramLive = null;
+  diagramEditing = false;
+  diagramSelected = "";
+  diagramUndoStack.length = 0;
+  diagramRedoStack.length = 0;
+  renderDiagram(false);
+}
+function diagramToggleEdit() {
+  diagramEditing = !diagramEditing;
+  const model = diagramModel();
+  if (diagramEditing && model) diagramShown = diagramMaxStep(model);
+  else { diagramShown = 0; diagramSelected = ""; }
+  renderDiagram(true);
+}
+function diagramAdd() {
+  const model = diagramModel();
+  if (!model) return;
+  const before = diagramSnapshot();
+  const step = model.nodes.reduce(function (max, node) { return Math.max(max, node.step || 0); }, 0) + 1;
+  const node = {
+    id: "n" + Date.now(), step: step, row: 0, tag: "שאלה", kind: "sheela", sub: "",
+    title: "שלב חדש", quote: "", plain: "", x: 40, y: 40, w: 300, h: 140
+  };
+  model.nodes.push(node);
+  diagramRemember(before);
+  diagramSelected = node.id;
+  diagramPersist();
+  renderDiagram(true);
+}
+function diagramDuplicate() {
+  const model = diagramModel();
+  const src = diagramById(diagramSelected);
+  if (!model || !src) return;
+  const before = diagramSnapshot();
+  const copy = JSON.parse(JSON.stringify(src));
+  copy.id = "n" + Date.now();
+  copy.step = model.nodes.reduce(function (max, node) { return Math.max(max, node.step || 0); }, 0) + 1;
+  copy.x = Math.min(1000 - copy.w, src.x + 20);
+  copy.y = src.y + 20;
+  model.nodes.push(copy);
+  diagramRemember(before);
+  diagramSelected = copy.id;
+  diagramPersist();
+  renderDiagram(true);
+}
+function diagramRemove() {
+  const model = diagramModel();
+  if (!model || !diagramSelected) return;
+  const id = diagramSelected;
+  const before = diagramSnapshot();
+  model.nodes = model.nodes.filter(function (node) { return node.id !== id; });
+  model.links = model.links.filter(function (link) { return link.from !== id && link.to !== id; });
+  diagramRemember(before);
+  diagramSelected = "";
+  diagramPersist();
+  renderDiagram(true);
+}
+function diagramMaxStep(model) {
+  return (model.nodes || []).reduce(function (max, node) { return Math.max(max, node.step || 0); }, 0);
+}
+function diagramStep(delta) {
+  const model = diagramModel();
+  if (!model || model.skip || diagramEditing) return;
+  diagramShown = Math.max(0, Math.min(diagramMaxStep(model), diagramShown + delta));
+  paintDiagram();
+  if (delta > 0) {
+    let target = null;
+    model.nodes.forEach(function (node) {
+      if (node.step === diagramShown && (!target || node.y > target.y)) target = node;
+    });
+    const el = target && document.querySelector('#sugyaDiagram .d-node[data-id="' + target.id + '"]');
+    if (el && el.scrollIntoView) el.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }
+}
+function diagramShowAll() {
+  const model = diagramModel();
+  if (!model) return;
+  diagramShown = diagramMaxStep(model);
+  paintDiagram();
+}
+function highlightDiagramRow(row) {
+  document.querySelectorAll("#sugyaGemara .row").forEach(function (el) {
+    el.classList.toggle("is-diagram-hit", Number(el.getAttribute("data-row")) === row);
+  });
+  document.querySelectorAll("#sugyaDiagram .d-node").forEach(function (el) {
+    el.classList.toggle("is-picked", Number(el.getAttribute("data-row")) === row && el.classList.contains("is-in"));
+  });
+}
+function paintDiagram() {
+  const host = document.getElementById("sugyaDiagram");
+  const model = diagramModel();
+  if (!host || !model) return;
+  const count = host.querySelector(".d-count");
+  if (count) count.textContent = "שלב " + diagramShown + " מתוך " + diagramMaxStep(model);
+  host.querySelectorAll(".d-node").forEach(function (el) {
+    el.classList.toggle("is-in", diagramEditing || Number(el.getAttribute("data-step")) <= diagramShown);
+  });
+  diagramPlace();
+}
+function diagramPort(node, side, scale) {
+  const x = node.x * scale;
+  const y = node.y * scale;
+  const w = node.w * scale;
+  const h = node.h * scale;
+  if (side === "t") return [x + w / 2, y];
+  if (side === "b") return [x + w / 2, y + h];
+  if (side === "l") return [x, y + h / 2];
+  return [x + w, y + h / 2];
+}
+function diagramRoute(x1, y1, s1, x2, y2, s2) {
+  const stub = 16;
+  function out(x, y, side) {
+    if (side === "t") return [x, y - stub];
+    if (side === "b") return [x, y + stub];
+    if (side === "l") return [x - stub, y];
+    return [x + stub, y];
+  }
+  const a = out(x1, y1, s1);
+  const b = out(x2, y2, s2);
+  const vertical = (s1 === "t" || s1 === "b") && (s2 === "t" || s2 === "b");
+  const horizontal = (s1 === "l" || s1 === "r") && (s2 === "l" || s2 === "r");
+  if (vertical) {
+    const mid = (a[1] + b[1]) / 2;
+    return [[x1, y1], [x1, mid], [x2, mid], [x2, y2]];
+  }
+  if (horizontal) {
+    const mid = (a[0] + b[0]) / 2;
+    return [[x1, y1], [mid, y1], [mid, y2], [x2, y2]];
+  }
+  return [[x1, y1], a, b, [x2, y2]];
+}
+function diagramPath(pts) {
+  return pts.map(function (p, i) { return (i ? "L " : "M ") + p[0] + " " + p[1]; }).join(" ");
+}
+function diagramLocal(clientX, clientY) {
+  const board = diagramBoard();
+  const rect = board.getBoundingClientRect();
+  return [clientX - rect.left, clientY - rect.top];
+}
+function diagramWireAt(clientX, clientY) {
+  const point = diagramLocal(clientX, clientY);
+  let best = 10;
+  let hit = -1;
+  diagramWirePts.forEach(function (wire) {
+    for (let i = 1; i < wire.pts.length; i++) {
+      const a = wire.pts[i - 1];
+      const b = wire.pts[i];
+      const dx = b[0] - a[0];
+      const dy = b[1] - a[1];
+      const len = dx * dx + dy * dy || 1;
+      let t = ((point[0] - a[0]) * dx + (point[1] - a[1]) * dy) / len;
+      t = Math.max(0, Math.min(1, t));
+      const dist = Math.hypot(point[0] - (a[0] + t * dx), point[1] - (a[1] + t * dy));
+      if (dist < best) { best = dist; hit = wire.index; }
+    }
+  });
+  return hit;
+}
+function diagramNearestSide(node, clientX, clientY) {
+  const board = diagramBoard();
+  const scale = diagramScale(board);
+  const point = diagramLocal(clientX, clientY);
+  const left = node.x * scale;
+  const top = node.y * scale;
+  const right = (node.x + node.w) * scale;
+  const bottom = (node.y + node.h) * scale;
+  const options = [
+    ["t", Math.abs(point[1] - top)],
+    ["b", Math.abs(point[1] - bottom)],
+    ["l", Math.abs(point[0] - left)],
+    ["r", Math.abs(point[0] - right)]
+  ];
+  options.sort(function (a, b) { return a[1] - b[1]; });
+  return options[0][0];
+}
+function diagramSnap(node, x, y) {
+  const model = diagramModel();
+  const guides = [];
+  let bestX = 9;
+  let bestY = 9;
+  let snapX = null;
+  let snapY = null;
+  let guideX = 0;
+  let guideY = 0;
+  model.nodes.forEach(function (other) {
+    if (other.id === node.id) return;
+    const xs = [x, x + node.w, x + node.w / 2];
+    const ys = [y, y + node.h, y + node.h / 2];
+    const ox = [other.x, other.x + other.w, other.x + other.w / 2];
+    const oy = [other.y, other.y + other.h, other.y + other.h / 2];
+    xs.forEach(function (edge) {
+      ox.forEach(function (target) {
+        const dist = Math.abs(edge - target);
+        if (dist < bestX) { bestX = dist; snapX = x + (target - edge); guideX = target; }
+      });
+    });
+    ys.forEach(function (edge) {
+      oy.forEach(function (target) {
+        const dist = Math.abs(edge - target);
+        if (dist < bestY) { bestY = dist; snapY = y + (target - edge); guideY = target; }
+      });
+    });
+  });
+  if (snapX == null) snapX = Math.round(x / 10) * 10;
+  else guides.push({ axis: "v", at: guideX });
+  if (snapY == null) snapY = Math.round(y / 10) * 10;
+  else guides.push({ axis: "h", at: guideY });
+  if (snapX < 0) snapX = 0;
+  if (snapX + node.w > 1000) snapX = Math.max(0, 1000 - node.w);
+  if (snapY < 0) snapY = 0;
+  return { x: snapX, y: snapY, guides: guides };
+}
+function diagramPlace() {
+  const board = diagramBoard();
+  const model = diagramModel();
+  if (!board || !model || !board.clientWidth) return;
+  const scale = diagramScale(board);
+  let bottom = 48;
+  model.nodes.forEach(function (node) {
+    if (!diagramEditing && node.step > diagramShown) return;
+    bottom = Math.max(bottom, node.y + node.h + 32);
+  });
+  const height = Math.ceil(bottom * scale) + "px";
+  if (board.style.height !== height) board.style.height = height;
+  model.nodes.forEach(function (node) {
+    const el = board.querySelector('.d-node[data-id="' + node.id + '"]');
+    if (!el) return;
+    el.style.left = (node.x * scale) + "px";
+    el.style.top = (node.y * scale) + "px";
+    el.style.width = (node.w * scale) + "px";
+    el.style.height = (node.h * scale) + "px";
+  });
+  const svg = board.querySelector(".d-wires");
+  if (!svg) return;
+  while (svg.firstChild) svg.removeChild(svg.firstChild);
+  const defs = document.createElementNS(DIAGRAM_NS, "defs");
+  defs.innerHTML = '<marker id="dArrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#1c140c"></path></marker>';
+  svg.appendChild(defs);
+  diagramWirePts = [];
+  model.links.forEach(function (link, index) {
+    const from = diagramById(link.from);
+    const to = diagramById(link.to);
+    if (!from || !to) return;
+    const show = diagramEditing || Math.max(from.step, to.step) <= diagramShown;
+    const p1 = diagramPort(from, link.fromSide || "b", scale);
+    const p2 = diagramPort(to, link.toSide || "t", scale);
+    const pts = diagramRoute(p1[0], p1[1], link.fromSide || "b", p2[0], p2[1], link.toSide || "t");
+    const path = document.createElementNS(DIAGRAM_NS, "path");
+    path.setAttribute("d", diagramPath(pts));
+    path.setAttribute("class", show ? "d-wire is-in" : "d-wire");
+    path.setAttribute("marker-end", "url(#dArrow)");
+    svg.appendChild(path);
+    if (show) diagramWirePts.push({ index: index, pts: pts });
+  });
+  (diagramDrag && diagramDrag.guides ? diagramDrag.guides : []).forEach(function (guide) {
+    const line = document.createElementNS(DIAGRAM_NS, "line");
+    line.setAttribute("class", "d-guide");
+    if (guide.axis === "v") {
+      line.setAttribute("x1", guide.at * scale);
+      line.setAttribute("x2", guide.at * scale);
+      line.setAttribute("y1", "0");
+      line.setAttribute("y2", String(board.clientHeight));
+    } else {
+      line.setAttribute("y1", guide.at * scale);
+      line.setAttribute("y2", guide.at * scale);
+      line.setAttribute("x1", "0");
+      line.setAttribute("x2", String(board.clientWidth));
+    }
+    svg.appendChild(line);
+  });
+  if (diagramDrag && diagramDrag.type === "link" && diagramDrag.tip) {
+    const from = diagramById(diagramDrag.fromId);
+    if (from) {
+      const start = diagramPort(from, diagramDrag.fromSide, scale);
+      const path = document.createElementNS(DIAGRAM_NS, "path");
+      path.setAttribute("d", "M " + start[0] + " " + start[1] + " L " + diagramDrag.tip[0] + " " + diagramDrag.tip[1]);
+      path.setAttribute("class", "d-wire is-in");
+      svg.appendChild(path);
+    }
+  }
+  diagramPositionTools(board, scale);
+}
+function diagramPositionTools(board, scale) {
+  const bar = board.querySelector(".d-tools");
+  const node = diagramById(diagramSelected);
+  if (!bar || !node) return;
+  bar.style.left = (node.x * scale) + "px";
+  const above = node.y * scale - (bar.offsetHeight || 40) - 8;
+  bar.style.top = (above >= 0 ? above : (node.y + node.h) * scale + 8) + "px";
+}
+function diagramSelect(id) {
+  diagramSelected = id || "";
+  const board = diagramBoard();
+  if (!board) return;
+  board.querySelectorAll(".d-node").forEach(function (el) {
+    el.classList.toggle("is-selected", el.dataset.id === diagramSelected);
+  });
+  diagramBuildTools(board);
+  diagramPositionTools(board, diagramScale(board));
+}
+function diagramBuildTools(board) {
+  const existing = board.querySelector(".d-tools");
+  const node = diagramEditing ? diagramById(diagramSelected) : null;
+  if (!node) {
+    if (existing) existing.remove();
+    return;
+  }
+  if (existing && existing.dataset.for === node.id) return;
+  if (existing) existing.remove();
+  const bar = document.createElement("div");
+  bar.className = "d-tools";
+  bar.dataset.for = node.id;
+  const kind = document.createElement("select");
+  kind.setAttribute("aria-label", "קטגוריה");
+  DIAGRAM_CATS.forEach(function (pair) {
+    const opt = document.createElement("option");
+    opt.value = pair[1];
+    opt.textContent = pair[0];
+    if (pair[1] === node.kind) opt.selected = true;
+    kind.appendChild(opt);
+  });
+  kind.addEventListener("change", function () {
+    const before = diagramSnapshot();
+    const pair = DIAGRAM_CATS.filter(function (item) { return item[1] === kind.value; })[0];
+    node.kind = pair[1];
+    node.tag = pair[0];
+    diagramRemember(before);
+    diagramPersist();
+    const card = board.querySelector('.d-node[data-id="' + node.id + '"]');
+    const head = card && card.querySelector(".d-head");
+    if (head) {
+      head.style.background = (KIND_BG && KIND_BG[node.kind]) || "#e8eef3";
+      head.style.color = (KIND_FG && KIND_FG[node.kind]) || "#1c140c";
+    }
+    const cat = card && card.querySelector(".d-cat");
+    if (cat) cat.textContent = node.tag;
+  });
+  const sub = document.createElement("select");
+  sub.setAttribute("aria-label", "תווית");
+  [["", "בלי תווית"], ["נדחית", "נדחית"], ["מתקבלת", "מתקבלת"]].forEach(function (pair) {
+    const opt = document.createElement("option");
+    opt.value = pair[0];
+    opt.textContent = pair[1];
+    if ((node.sub || "") === pair[0]) opt.selected = true;
+    sub.appendChild(opt);
+  });
+  sub.addEventListener("change", function () {
+    const before = diagramSnapshot();
+    node.sub = sub.value;
+    diagramRemember(before);
+    diagramPersist();
+    const card = board.querySelector('.d-node[data-id="' + node.id + '"]');
+    if (!card) return;
+    let end = card.querySelector(".d-end");
+    if (!node.sub) {
+      if (end) end.remove();
+      return;
+    }
+    if (!end) {
+      end = document.createElement("p");
+      card.querySelector(".d-body").appendChild(end);
+    }
+    end.className = "d-end" + (node.sub === "נדחית" ? " is-no" : node.sub === "מתקבלת" ? " is-yes" : "");
+    end.textContent = node.sub;
+  });
+  const stepLabel = document.createElement("span");
+  stepLabel.textContent = "שלב";
+  const step = document.createElement("input");
+  step.type = "number";
+  step.min = "1";
+  step.value = String(node.step);
+  step.setAttribute("aria-label", "מספר שלב");
+  step.style.width = "52px";
+  step.addEventListener("change", function () {
+    const before = diagramSnapshot();
+    node.step = Math.max(1, parseInt(step.value, 10) || 1);
+    step.value = String(node.step);
+    const card = board.querySelector('.d-node[data-id="' + node.id + '"]');
+    if (card) {
+      card.dataset.step = String(node.step);
+      const num = card.querySelector(".d-num");
+      if (num) num.textContent = String(node.step);
+    }
+    diagramRemember(before);
+    diagramPersist();
+    paintDiagram();
+  });
+  const copy = document.createElement("button");
+  copy.type = "button";
+  copy.textContent = "שכפול";
+  copy.addEventListener("click", function (e) { e.stopPropagation(); diagramDuplicate(); });
+  const del = document.createElement("button");
+  del.type = "button";
+  del.textContent = "מחק";
+  del.addEventListener("click", function (e) { e.stopPropagation(); diagramRemove(); });
+  bar.appendChild(kind);
+  bar.appendChild(sub);
+  bar.appendChild(stepLabel);
+  bar.appendChild(step);
+  bar.appendChild(copy);
+  bar.appendChild(del);
+  board.appendChild(bar);
+}
+function diagramText(tag, className, node, key) {
+  const el = document.createElement(tag);
+  el.className = className;
+  el.textContent = node[key] || "";
+  el.addEventListener("focus", function () { el._before = diagramSnapshot(); });
+  el.addEventListener("input", function () {
+    node[key] = el.textContent;
+    diagramPersist();
+  });
+  el.addEventListener("blur", function () {
+    node[key] = (el.textContent || "").trim();
+    el.textContent = node[key];
+    if (el._before && el._before !== diagramSnapshot()) diagramRemember(el._before);
+    el.contentEditable = "false";
+    diagramPersist();
+  });
+  return el;
+}
+function diagramCard(node) {
+  const el = document.createElement("div");
+  el.className = "d-node" + (node.id === diagramSelected ? " is-selected" : "");
+  el.dataset.id = node.id;
+  el.dataset.step = String(node.step);
+  el.dataset.row = String(node.row || 0);
+  const head = document.createElement("div");
+  head.className = "d-head";
+  head.style.background = (typeof KIND_BG !== "undefined" && KIND_BG[node.kind]) || "#e8eef3";
+  head.style.color = (typeof KIND_FG !== "undefined" && KIND_FG[node.kind]) || "#1c140c";
+  const num = document.createElement("span");
+  num.className = "d-num";
+  num.textContent = String(node.step);
+  const cat = document.createElement("span");
+  cat.className = "d-cat";
+  cat.textContent = node.tag || "";
+  head.appendChild(num);
+  head.appendChild(cat);
+  const body = document.createElement("div");
+  body.className = "d-body";
+  body.appendChild(diagramText("p", "d-title", node, "title"));
+  body.appendChild(diagramText("p", "d-quote", node, "quote"));
+  if (node.verse) body.appendChild(diagramText("span", "d-verse", node, "verse"));
+  body.appendChild(diagramText("p", "d-plain", node, "plain"));
+  if (node.chips && node.chips.length) {
+    const chips = document.createElement("div");
+    chips.className = "d-chips";
+    node.chips.forEach(function (text, index) {
+      const chip = document.createElement("i");
+      chip.textContent = text;
+      chip.addEventListener("focus", function () { chip._before = diagramSnapshot(); });
+      chip.addEventListener("input", function () {
+        node.chips[index] = chip.textContent;
+        diagramPersist();
+      });
+      chip.addEventListener("blur", function () {
+        node.chips[index] = (chip.textContent || "").trim();
+        chip.textContent = node.chips[index];
+        if (chip._before && chip._before !== diagramSnapshot()) diagramRemember(chip._before);
+        chip.contentEditable = "false";
+        diagramPersist();
+      });
+      chips.appendChild(chip);
+    });
+    body.appendChild(chips);
+  }
+  if (node.sub) {
+    const end = document.createElement("p");
+    end.className = "d-end" + (node.sub === "נדחית" ? " is-no" : node.sub === "מתקבלת" ? " is-yes" : "");
+    end.textContent = node.sub;
+    body.appendChild(end);
+  }
+  el.appendChild(head);
+  el.appendChild(body);
+  ["t", "r", "b", "l"].forEach(function (side) {
+    const port = document.createElement("button");
+    port.type = "button";
+    port.className = "d-port";
+    port.dataset.side = side;
+    port.tabIndex = -1;
+    port.setAttribute("aria-label", "חיבור");
+    el.appendChild(port);
+  });
+  const handle = document.createElement("button");
+  handle.type = "button";
+  handle.className = "d-resize";
+  handle.tabIndex = -1;
+  handle.setAttribute("aria-label", "שינוי גודל");
+  el.appendChild(handle);
+  el.addEventListener("click", function (e) {
+    if (diagramEditing) return;
+    e.stopPropagation();
+    highlightDiagramRow(Number(node.row) || 0);
+  });
+  el.addEventListener("dblclick", function (e) {
+    if (!diagramEditing) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const fields = el.querySelectorAll(".d-title, .d-quote, .d-plain, .d-verse, .d-chips i");
+    fields.forEach(function (field) { field.contentEditable = "true"; });
+    const hit = e.target.closest && e.target.closest(".d-title, .d-quote, .d-plain, .d-verse, .d-chips i");
+    if (hit || fields[0]) (hit || fields[0]).focus();
+  });
+  return el;
+}
+function diagramPointerDown(e) {
+  if (!diagramEditing) return;
+  if (e.button != null && e.button !== 0) return;
+  const board = diagramBoard();
+  if (!board || !board.contains(e.target)) return;
+  if (e.target.closest && e.target.closest(".d-tools, select, input")) return;
+  if (e.target.isContentEditable) return;
+  const port = e.target.closest && e.target.closest(".d-port");
+  const handle = e.target.closest && e.target.closest(".d-resize");
+  const card = e.target.closest && e.target.closest(".d-node");
+  if (port) {
+    const id = port.closest(".d-node").dataset.id;
+    diagramSelect(id);
+    diagramDrag = {
+      type: "link", fromId: id, fromSide: port.dataset.side,
+      before: diagramSnapshot(), tip: diagramLocal(e.clientX, e.clientY)
+    };
+    e.preventDefault();
+    return;
+  }
+  if (handle && card) {
+    const node = diagramById(card.dataset.id);
+    diagramSelect(node.id);
+    diagramDrag = {
+      type: "resize", id: node.id, px: e.clientX, py: e.clientY,
+      ow: node.w, oh: node.h, before: diagramSnapshot(), moved: false
+    };
+    e.preventDefault();
+    return;
+  }
+  if (!card) {
+    const hit = diagramWireAt(e.clientX, e.clientY);
+    if (hit >= 0) {
+      const model = diagramModel();
+      diagramRemember(diagramSnapshot());
+      model.links.splice(hit, 1);
+      diagramPersist();
+      diagramPlace();
+      return;
+    }
+    diagramSelect("");
+    return;
+  }
+  const node = diagramById(card.dataset.id);
+  if (!node) return;
+  diagramSelect(node.id);
+  diagramDrag = {
+    type: "move", id: node.id, px: e.clientX, py: e.clientY,
+    ox: node.x, oy: node.y, before: diagramSnapshot(), moved: false, guides: []
+  };
+  e.preventDefault();
+}
+function diagramPointerMove(e) {
+  if (!diagramDrag) return;
+  const board = diagramBoard();
+  const model = diagramModel();
+  if (!board || !model) return;
+  const scale = diagramScale(board);
+  if (diagramDrag.type === "move") {
+    const node = diagramById(diagramDrag.id);
+    if (!node) return;
+    const x = diagramDrag.ox + (e.clientX - diagramDrag.px) / scale;
+    const y = diagramDrag.oy + (e.clientY - diagramDrag.py) / scale;
+    const snapped = diagramSnap(node, x, y);
+    if (Math.abs(snapped.x - node.x) > 0.1 || Math.abs(snapped.y - node.y) > 0.1) diagramDrag.moved = true;
+    node.x = Math.round(snapped.x);
+    node.y = Math.round(snapped.y);
+    diagramDrag.guides = snapped.guides;
+    diagramPlace();
+  } else if (diagramDrag.type === "resize") {
+    const node = diagramById(diagramDrag.id);
+    if (!node) return;
+    let w = diagramDrag.ow + (e.clientX - diagramDrag.px) / scale;
+    let h = diagramDrag.oh + (e.clientY - diagramDrag.py) / scale;
+    w = Math.max(150, Math.round(w / 10) * 10);
+    h = Math.max(90, Math.round(h / 10) * 10);
+    if (node.x + w > 1000) w = Math.max(150, 1000 - node.x);
+    if (w !== node.w || h !== node.h) diagramDrag.moved = true;
+    node.w = w;
+    node.h = h;
+    diagramPlace();
+  } else if (diagramDrag.type === "link") {
+    diagramDrag.tip = diagramLocal(e.clientX, e.clientY);
+    diagramPlace();
+  }
+}
+function diagramPointerUp(e) {
+  if (!diagramDrag) return;
+  const drag = diagramDrag;
+  diagramDrag = null;
+  if (drag.type === "link") {
+    const under = document.elementFromPoint(e.clientX, e.clientY);
+    const port = under && under.closest && under.closest(".d-port");
+    const card = under && under.closest && under.closest(".d-node");
+    const toId = port ? port.closest(".d-node").dataset.id : (card ? card.dataset.id : "");
+    const to = toId && diagramById(toId);
+    if (to && to.id !== drag.fromId) {
+      const model = diagramModel();
+      const side = port ? port.dataset.side : diagramNearestSide(to, e.clientX, e.clientY);
+      const exists = model.links.some(function (link) { return link.from === drag.fromId && link.to === to.id; });
+      if (!exists) {
+        diagramRemember(drag.before);
+        model.links.push({ from: drag.fromId, fromSide: drag.fromSide, to: to.id, toSide: side });
+        diagramPersist();
+      }
+    }
+  } else if (drag.moved) {
+    diagramRemember(drag.before);
+    diagramPersist();
+  }
+  diagramPlace();
+}
+document.addEventListener("pointerdown", diagramPointerDown);
+document.addEventListener("pointermove", diagramPointerMove);
+document.addEventListener("pointerup", diagramPointerUp);
+function renderDiagram(keepShown) {
+  const host = document.getElementById("sugyaDiagram");
+  const model = diagramModel();
+  if (!host || !model) return;
+  if (diagramUnit !== quizSugya) {
+    diagramUndoStack.length = 0;
+    diagramRedoStack.length = 0;
+    diagramEditing = false;
+    diagramSelected = "";
+    diagramShown = 0;
+    diagramUnit = quizSugya;
+  }
+  if (model.skip) {
+    diagramEditing = false;
+    host.classList.remove("is-editing");
+    host.innerHTML = "";
+    const note = document.createElement("p");
+    note.className = "d-skip";
+    note.textContent = model.skip;
+    host.appendChild(note);
+    return;
+  }
+  if (!keepShown) diagramShown = 0;
+  if (diagramEditing) diagramShown = diagramMaxStep(model);
+  host.classList.toggle("is-editing", diagramEditing);
+  host.innerHTML = "";
+  const bar = document.createElement("div");
+  bar.className = "d-bar";
+  const count = document.createElement("div");
+  count.className = "d-count";
+  const actions = document.createElement("div");
+  actions.className = "d-actions";
+  function barBtn(label, fn) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = label;
+    button.addEventListener("click", function (e) { e.stopPropagation(); fn(); });
+    return button;
+  }
+  actions.appendChild(barBtn("הצג הכול", diagramShowAll));
+  const editBtn = barBtn(diagramEditing ? "סיום עריכה" : "עריכה", diagramToggleEdit);
+  editBtn.setAttribute("aria-pressed", String(diagramEditing));
+  actions.appendChild(editBtn);
+  if (diagramEditing) {
+    actions.appendChild(barBtn("תיבה חדשה", diagramAdd));
+    actions.appendChild(barBtn("שכפול", diagramDuplicate));
+    actions.appendChild(barBtn("בטל", diagramUndo));
+    actions.appendChild(barBtn("חזור", diagramRedo));
+    actions.appendChild(barBtn("ייצוא", diagramExport));
+    actions.appendChild(barBtn("איפוס למקורי", diagramReset));
+  }
+  const hint = document.createElement("p");
+  hint.className = "d-hint";
+  hint.textContent = diagramEditing
+    ? "גררו תיבה. לחיצה כפולה עורכת את הטקסט. נקודה על השפה יוצרת חיבור, ולחיצה על קו מוחקת אותו."
+    : model.title + " · " + model.daf + " · לחיצה, רווח או חץ שמאלה לשלב הבא";
+  bar.appendChild(count);
+  bar.appendChild(actions);
+  const board = document.createElement("div");
+  board.className = "d-board";
+  const svg = document.createElementNS(DIAGRAM_NS, "svg");
+  svg.setAttribute("class", "d-wires");
+  board.appendChild(svg);
+  model.nodes.forEach(function (node) { board.appendChild(diagramCard(node)); });
+  board.addEventListener("click", function (e) {
+    if (diagramEditing) return;
+    if (e.target.closest && e.target.closest(".d-node")) return;
+    diagramStep(1);
+  });
+  host.appendChild(bar);
+  host.appendChild(hint);
+  host.appendChild(board);
+  if (diagramObserver) diagramObserver.disconnect();
+  diagramObserver = new ResizeObserver(function () { diagramPlace(); });
+  diagramObserver.observe(board);
+  paintDiagram();
+  if (diagramEditing) diagramBuildTools(board);
 }
 function setSugyaTab(which) {
   const mef = openLayer === "rashi" || openLayer === "tosafot";
@@ -7184,6 +8216,7 @@ function setSugyaTab(which) {
     if (typeof renderSaveBox === "function") renderSaveBox();
     if (typeof renderAids === "function") renderAids();
   }
+  else if (which === "diagram") renderDiagram();
   else renderAramaic();
   updateSugyaTeacherTools();
 }
@@ -8725,9 +9758,10 @@ function fillSugyaGemaraDom() {
   });
   const host = document.getElementById("sugyaGemara");
   host.innerHTML = "";
-  s.rows.forEach(function (row) {
+  s.rows.forEach(function (row, rowIndex) {
     const wrap = document.createElement("div");
     wrap.className = "row";
+    wrap.setAttribute("data-row", String(rowIndex));
     wrap.innerHTML = "<div class=\"tag " + (row.kind || "") + "\"></div><div class=\"g-text\"></div>";
     wrap.querySelector(".tag").textContent = row.tag;
     applyTagStyle(wrap.querySelector(".tag"), row);
@@ -10587,6 +11621,7 @@ document.getElementById("tabTosafot").addEventListener("click", function () { se
 document.getElementById("tabAramaic").addEventListener("click", function () { setSugyaTab("aramaic"); });
 document.getElementById("tabQuiz").addEventListener("click", function () { setSugyaTab("quiz"); });
 document.getElementById("tabAids").addEventListener("click", function () { setSugyaTab("aids"); });
+document.getElementById("tabDiagram").addEventListener("click", function () { setSugyaTab("diagram"); });
 // חיצים מדלגים בין שאלות, כל עוד לא כותבים בתיבת טקסט.
 document.addEventListener("keydown", function (e) {
   if (!sugyaOverlay.classList.contains("is-open")) return;
@@ -10784,6 +11819,11 @@ document.getElementById("aidFsBtn").addEventListener("click", function () {
 });
 document.getElementById("fsExitChip").addEventListener("click", function () { setFullscreen(false); });
 document.addEventListener("keydown", function (event) {
+  if (event.key === "Escape" && diagramEditing && event.target && event.target.isContentEditable) {
+    event.target.blur();
+    event.preventDefault();
+    return;
+  }
   if (event.key === "Escape") {
     if (document.getElementById("aidShow") && document.getElementById("aidShow").classList.contains("is-open")) {
       if (typeof closeAidShow === "function") closeAidShow();
@@ -10800,6 +11840,21 @@ document.addEventListener("keydown", function (event) {
   }
   if (editOn) return;
   if (event.target && /^(INPUT|TEXTAREA|SELECT)$/.test(event.target.tagName)) return;
+  const diagramOpen = document.getElementById("sugyaDiagram") && !document.getElementById("sugyaDiagram").hidden;
+  const typing = event.target && event.target.isContentEditable;
+  if (diagramOpen && diagramEditing && !typing) {
+    const key = event.key.toLowerCase();
+    if ((event.ctrlKey || event.metaKey) && key === "z" && !event.shiftKey) { event.preventDefault(); diagramUndo(); return; }
+    if ((event.ctrlKey || event.metaKey) && (key === "y" || (event.shiftKey && key === "z"))) { event.preventDefault(); diagramRedo(); return; }
+    if ((event.ctrlKey || event.metaKey) && key === "d") { event.preventDefault(); diagramDuplicate(); return; }
+    if (event.key === "Delete") { event.preventDefault(); diagramRemove(); return; }
+  }
+  if (diagramOpen && !diagramEditing && !typing && (event.key === "ArrowLeft" || event.key === "ArrowRight" || event.key === " " || event.key === "Spacebar")) {
+    event.preventDefault();
+    if (event.key === "ArrowRight") diagramStep(-1);
+    else diagramStep(1);
+    return;
+  }
   if (event.key === "ArrowLeft") goToPage(pageIndex + 1);
   if (event.key === "ArrowRight") goToPage(pageIndex - 1);
 });
