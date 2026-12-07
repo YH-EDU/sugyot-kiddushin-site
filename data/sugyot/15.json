@@ -44,15 +44,15 @@
       "lemmaId": "ליה",
       "ctxGloss": "אמר לו",
       "confidence": 1,
-      "row": 0,
-      "occurrence": 1,
+      "row": 1,
+      "occurrence": 0,
       "base": "ליה",
       "prefixGloss": "",
       "prefixNote": "",
       "explain": "",
       "source": "hand",
-      "start": 349,
-      "end": 360
+      "start": 89,
+      "end": 100
     }
   ]
 }

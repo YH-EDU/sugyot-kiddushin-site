@@ -29,15 +29,15 @@
       "lemmaId": "הא",
       "ctxGloss": "הרי",
       "confidence": 1,
-      "row": 0,
+      "row": 3,
       "occurrence": 0,
       "base": "הא",
       "prefixGloss": "",
       "prefixNote": "",
       "explain": "",
       "source": "hand",
-      "start": 371,
-      "end": 374
+      "start": 17,
+      "end": 20
     },
     {
       "surface": "וְהָא",
@@ -45,15 +45,15 @@
       "lemmaId": "והא",
       "ctxGloss": "והרי",
       "confidence": 1,
-      "row": 0,
+      "row": 3,
       "occurrence": 0,
       "base": "והא",
       "prefixGloss": "",
       "prefixNote": "",
       "explain": "",
       "source": "hand",
-      "start": 382,
-      "end": 387
+      "start": 28,
+      "end": 33
     },
     {
       "surface": "לְהוּ",
@@ -61,15 +61,15 @@
       "lemmaId": "להו",
       "ctxGloss": "להם",
       "confidence": 1,
-      "row": 0,
+      "row": 3,
       "occurrence": 0,
       "base": "להו",
       "prefixGloss": "",
       "prefixNote": "",
       "explain": "",
       "source": "hand",
-      "start": 390,
-      "end": 395
+      "start": 36,
+      "end": 41
     },
     {
       "surface": "לֵיהּ",
@@ -77,15 +77,15 @@
       "lemmaId": "ליה",
       "ctxGloss": "לו",
       "confidence": 1,
-      "row": 0,
+      "row": 4,
       "occurrence": 0,
       "base": "ליה",
       "prefixGloss": "",
       "prefixNote": "",
       "explain": "",
       "source": "hand",
-      "start": 410,
-      "end": 415
+      "start": 13,
+      "end": 18
     },
     {
       "surface": "אֲמַר לֵיהּ",
@@ -93,15 +93,15 @@
       "lemmaId": "ליה",
       "ctxGloss": "אמר לו",
       "confidence": 1,
-      "row": 0,
+      "row": 4,
       "occurrence": 0,
       "base": "ליה",
       "prefixGloss": "",
       "prefixNote": "",
       "explain": "",
       "source": "hand",
-      "start": 485,
-      "end": 496
+      "start": 88,
+      "end": 99
     },
     {
       "surface": "אֲתָא",
@@ -109,15 +109,15 @@
       "lemmaId": "אתא",
       "ctxGloss": "בא",
       "confidence": 1,
-      "row": 0,
+      "row": 4,
       "occurrence": 0,
       "base": "אתא",
       "prefixGloss": "",
       "prefixNote": "",
       "explain": "",
       "source": "hand",
-      "start": 547,
-      "end": 552
+      "start": 150,
+      "end": 155
     },
     {
       "surface": "אֲמַר לֵיהּ",
@@ -125,15 +125,15 @@
       "lemmaId": "ליה",
       "ctxGloss": "אמר לו",
       "confidence": 1,
-      "row": 0,
-      "occurrence": 1,
+      "row": 5,
+      "occurrence": 0,
       "base": "ליה",
       "prefixGloss": "",
       "prefixNote": "",
       "explain": "",
       "source": "hand",
-      "start": 588,
-      "end": 599
+      "start": 0,
+      "end": 11
     },
     {
       "surface": "מַאי",
@@ -141,15 +141,15 @@
       "lemmaId": "מאי",
       "ctxGloss": "מה",
       "confidence": 1,
-      "row": 1,
+      "row": 5,
       "occurrence": 0,
       "base": "מאי",
       "prefixGloss": "",
       "prefixNote": "",
       "explain": "",
       "source": "hand",
-      "start": 0,
-      "end": 4
+      "start": 13,
+      "end": 17
     },
     {
       "surface": "לָא",
@@ -157,15 +157,15 @@
       "lemmaId": "לא",
       "ctxGloss": "לא",
       "confidence": 1,
-      "row": 1,
+      "row": 5,
       "occurrence": 0,
       "base": "לא",
       "prefixGloss": "",
       "prefixNote": "",
       "explain": "",
       "source": "hand",
-      "start": 13,
-      "end": 16
+      "start": 26,
+      "end": 29
     },
     {
       "surface": "אֲמַר לֵיהּ",
@@ -173,31 +173,31 @@
       "lemmaId": "ליה",
       "ctxGloss": "אמר לו",
       "confidence": 1,
-      "row": 1,
-      "occurrence": 0,
-      "base": "ליה",
-      "prefixGloss": "",
-      "prefixNote": "",
-      "explain": "",
-      "source": "hand",
-      "start": 39,
-      "end": 50
-    },
-    {
-      "surface": "אֲמַר לֵיהּ",
-      "prefix": "",
-      "lemmaId": "ליה",
-      "ctxGloss": "אמר לו",
-      "confidence": 1,
-      "row": 1,
+      "row": 5,
       "occurrence": 1,
       "base": "ליה",
       "prefixGloss": "",
       "prefixNote": "",
       "explain": "",
       "source": "hand",
-      "start": 109,
-      "end": 120
+      "start": 52,
+      "end": 63
+    },
+    {
+      "surface": "אֲמַר לֵיהּ",
+      "prefix": "",
+      "lemmaId": "ליה",
+      "ctxGloss": "אמר לו",
+      "confidence": 1,
+      "row": 5,
+      "occurrence": 2,
+      "base": "ליה",
+      "prefixGloss": "",
+      "prefixNote": "",
+      "explain": "",
+      "source": "hand",
+      "start": 122,
+      "end": 133
     },
     {
       "surface": "לְהוּ",
@@ -205,15 +205,15 @@
       "lemmaId": "להו",
       "ctxGloss": "להם",
       "confidence": 1,
-      "row": 1,
+      "row": 5,
       "occurrence": 0,
       "base": "להו",
       "prefixGloss": "",
       "prefixNote": "",
       "explain": "",
       "source": "hand",
-      "start": 142,
-      "end": 147
+      "start": 155,
+      "end": 160
     },
     {
       "surface": "דְּאָמַר",
@@ -221,15 +221,15 @@
       "lemmaId": "אמר",
       "ctxGloss": "שאמר",
       "confidence": 1,
-      "row": 1,
+      "row": 6,
       "occurrence": 0,
       "base": "אמר",
       "prefixGloss": "ש",
       "prefixNote": "דְּ = ש + אמר = אמר",
       "explain": "",
       "source": "hand",
-      "start": 198,
-      "end": 206
+      "start": 23,
+      "end": 31
     },
     {
       "surface": "הֲוָה",
@@ -237,15 +237,15 @@
       "lemmaId": "הוה",
       "ctxGloss": "היה",
       "confidence": 1,
-      "row": 3,
+      "row": 9,
       "occurrence": 0,
       "base": "הוה",
       "prefixGloss": "",
       "prefixNote": "",
       "explain": "",
       "source": "hand",
-      "start": 358,
-      "end": 363
+      "start": 86,
+      "end": 91
     },
     {
       "surface": "הֲוָה",
@@ -253,15 +253,15 @@
       "lemmaId": "הוה",
       "ctxGloss": "היה",
       "confidence": 1,
-      "row": 3,
+      "row": 9,
       "occurrence": 1,
       "base": "הוה",
       "prefixGloss": "",
       "prefixNote": "",
       "explain": "",
       "source": "hand",
-      "start": 390,
-      "end": 395
+      "start": 118,
+      "end": 123
     },
     {
       "surface": "אֲמַר לֵיהּ",
@@ -269,15 +269,15 @@
       "lemmaId": "ליה",
       "ctxGloss": "אמר לו",
       "confidence": 1,
-      "row": 3,
+      "row": 10,
       "occurrence": 0,
       "base": "ליה",
       "prefixGloss": "",
       "prefixNote": "",
       "explain": "",
       "source": "hand",
-      "start": 436,
-      "end": 447
+      "start": 0,
+      "end": 11
     },
     {
       "surface": "וְאָמְרִי לַהּ",
@@ -285,15 +285,15 @@
       "lemmaId": "לה",
       "ctxGloss": "ויש אומרים",
       "confidence": 1,
-      "row": 3,
+      "row": 10,
       "occurrence": 0,
       "base": "לה",
       "prefixGloss": "ו",
       "prefixNote": "",
       "explain": "",
       "source": "hand",
-      "start": 560,
-      "end": 574
+      "start": 124,
+      "end": 138
     },
     {
       "surface": "כְּתַנָּאֵי",
@@ -301,15 +301,15 @@
       "lemmaId": "כתנאי",
       "ctxGloss": "כמחלוקת תנאים",
       "confidence": 1,
-      "row": 3,
+      "row": 11,
       "occurrence": 0,
       "base": "כתנאי",
       "prefixGloss": "",
       "prefixNote": "",
       "explain": "",
       "source": "hand",
-      "start": 621,
-      "end": 632
+      "start": 0,
+      "end": 11
     }
   ]
 }

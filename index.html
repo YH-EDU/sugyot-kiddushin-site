@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>סוגיות קידושין על הדף · כיבוד אב, שכר מצווה, ייחוד</title>
-  <script src="data/lexicon.js"></script>
+  <script src="data/lexicon.js?v=20261207b"></script>
   <script>
     (function () {
       window.TEACHER_MODE = false;
@@ -1867,15 +1867,22 @@
       border-left: 1px solid #ece8e1;
       color: #1e3a5f; background: #e7eef6;
     }
-    .tag.kushya { background: #ffedd5; color: #9a3412; }
-    .tag.sheela { background: #dbeafe; color: #1e40af; }
-    .tag.stirah { background: #ffe4e6; color: #9f1239; }
-    .tag.terutz { background: #dcfce7; color: #166534; }
-    .tag.pasuk { background: #ede9fe; color: #5b21b6; }
-    .tag.halacha { background: #ccfbf1; color: #115e59; }
-    .tag.maase { background: #fef9c3; color: #854d0e; }
-    .tag.deot { background: #fce7f3; color: #9d174d; }
-    .tag.dchiya { background: #e2e8f0; color: #334155; }
+    /* 12 קטגוריות ליבה */
+    .tag.pticha { background: #C9D3E3; color: #1B2B4A; }
+    .tag.sheela { background: #6EC3F4; color: #05304A; }
+    .tag.hatzaa { background: #F29A2E; color: #3E2300; }
+    .tag.kushya { background: #F3846F; color: #4F1006; }
+    .tag.dchiya { background: #5E6B7A; color: #FFFFFF; }
+    .tag.teshuvah { background: #7FD68F; color: #0B3A1A; }
+    .tag.terutz { background: #27B3A3; color: #022B27; }
+    .tag.siyua { background: #8A58DC; color: #FFFFFF; }
+    .tag.hesber { background: #E4D2A8; color: #4A3A12; }
+    .tag.deot { background: #EE7DB8; color: #5E0F37; }
+    .tag.maase { background: #F4E25C; color: #4A3F00; }
+    .tag.maskana { background: #2F55A4; color: #FFFFFF; }
+    .tag.pasuk { background: #8A58DC; color: #FFFFFF; }
+    .tag.halacha { background: #2F55A4; color: #FFFFFF; }
+    .tag.stirah { background: #F3846F; color: #4F1006; }
     .g-text {
       font-family: "Frank Ruhl Libre", "Times New Roman", serif;
       font-size: 1em;
@@ -2838,8 +2845,8 @@
   <script src="notes.js?v=20261111c"></script>
   <script src="accounts.js"></script>
   <script src="store.js"></script>
-  <script src="data/kiddushin-sugyot.js?v=20261205b"></script>
-  <script src="data/kiddushin-words.js?v=20261205b"></script>
+  <script src="data/kiddushin-sugyot.js?v=20261207b"></script>
+  <script src="data/kiddushin-words.js?v=20261207b"></script>
   <script>
 const STORE_KEY_BASE = "kiddushin-daf-zones-v5";
 const CONTENT_KEY_BASE = "kiddushin-content-v1";
@@ -4043,14 +4050,52 @@ const DEFAULT_SUGYA_CONTENT = (function () {
   });
   return out;
 })();
-const PART_TAGS = ["דין", "פירוש", "שאלה", "קושיה", "סתירה", "תירוץ", "תשובה", "פסוק", "סיוע", "סיוע לקושיה", "סיוע לתירוץ", "ראיה", "דעות", "מעשה", "הלכה", "ברייתא", "דיוק", "מקרה", "הסכמה", "בירור", "היתר", "השלמה", "תגובה", "מסקנה"];
+const PART_TAGS = ["פתיחה – משנה", "פתיחה – ברייתא", "פתיחה – מימרא", "המשך הברייתא", "שאלה", "הצעה", "קושיה", "דחייה", "תשובה", "תירוץ", "תירוץ – אוקימתא", "סיוע מברייתא", "סיוע מפסוק", "סיוע", "הסבר", "נימוק", "דעות", "מעשה", "מסקנה", "הלכה", "דין", "פירוש", "סתירה", "פסוק", "סיוע לקושיה", "סיוע לתירוץ", "ראיה", "ברייתא", "דיוק", "מקרה", "הסכמה", "בירור", "היתר", "השלמה", "תגובה"];
 const TAG_KIND = {
-  "פירוש": "", "דין": "", "קושיה": "kushya", "תירוץ": "terutz", "פסוק": "pasuk", "סיוע": "pasuk", "סיוע לקושיה": "kushya", "סיוע לתירוץ": "terutz", "ראיה": "pasuk", "דעות": "deot",
-  "מעשה": "maase", "הלכה": "halacha", "ברייתא": "", "דיוק": "", "מקרה": "maase",
-  "הסכמה": "", "סתירה": "stirah", "בירור": "kushya", "היתר": "", "תשובה": "terutz",
-  "השלמה": "", "שאלה": "sheela", "תגובה": "maase", "מסקנה": "halacha",
-  "א": "pasuk", "ב": "pasuk", "ג": "pasuk",
-  "פתיחה": "", "שאלת בירור": "sheela", "תשובה מבררת": "terutz", "תשובת אוקימתא": "terutz", "דחייה": "dchiya"
+  "פירוש": "hesber",
+  "דין": "pticha",
+  "קושיה": "kushya",
+  "תירוץ": "terutz",
+  "פסוק": "siyua",
+  "סיוע": "siyua",
+  "סיוע לקושיה": "kushya",
+  "סיוע לתירוץ": "terutz",
+  "ראיה": "siyua",
+  "דעות": "deot",
+  "מעשה": "maase",
+  "הלכה": "maskana",
+  "ברייתא": "pticha",
+  "דיוק": "hesber",
+  "מקרה": "maase",
+  "הסכמה": "hesber",
+  "סתירה": "kushya",
+  "בירור": "sheela",
+  "היתר": "hesber",
+  "תשובה": "teshuvah",
+  "השלמה": "hesber",
+  "שאלה": "sheela",
+  "תגובה": "maase",
+  "מסקנה": "maskana",
+  "א": "siyua",
+  "ב": "siyua",
+  "ג": "siyua",
+  "פתיחה": "pticha",
+  "שאלת בירור": "sheela",
+  "תשובה מבררת": "teshuvah",
+  "תשובת אוקימתא": "terutz",
+  "דחייה": "dchiya",
+  "פתיחה – משנה": "pticha",
+  "פתיחה – ברייתא": "pticha",
+  "פתיחה – מימרא": "pticha",
+  "המשך הברייתא": "pticha",
+  "הצעה": "hatzaa",
+  "תירוץ – אוקימתא": "terutz",
+  "סיוע מברייתא": "siyua",
+  "סיוע מפסוק": "siyua",
+  "הסבר": "hesber",
+  "נימוק": "hesber",
+  "הסבר / נימוק": "hesber",
+  "מסקנה / הלכה": "maskana"
 };
 function kindForTag(tag) {
   if (TAG_KIND[tag] !== undefined) return TAG_KIND[tag];
@@ -4060,22 +4105,22 @@ const TAG_TIP = {
   "דין": "המימרא או הדין שבו הסוגיא דנה",
   "ברייתא": "מקור תנאי שהסוגיא דנה בו",
   "פירוש": "הסבר ללשון שנאמרה",
-  "שאלה": "שאלת בירור: מה חסר במקור — מנלן, מאי טעמא, מהו הדין",
-  "קושיה": "קושי על הנאמר מכח מקור, סברה או היגיון",
+  "שאלה": "שאלה על פירוש, טעם, מקור או דין — מאי, מנלן, איבעיא",
+  "קושיה": "קושי על הנאמר מכוח מקור, סברה או היגיון",
   "סתירה": "סתירה בין מקורות בעלי סמכות שווה, או בתוך אותו חכם",
-  "תירוץ": "יישוב הקושיה או הסתירה",
-  "תשובה": "תשובה שמבארת את המקור, הטעם או הפירוש",
+  "תירוץ": "יישוב קושיה, סתירה או דחייה",
+  "תשובה": "תשובה לשאלה, שמבארת טעם, מקור או פירוש",
   "פסוק": "ציטוט הפסוק כמקור לדין",
-  "סיוע": "כתוב או מקור שמבסס את הדין או את התשובה",
+  "סיוע": "מקור שמסייע ומבסס את הדין או את התשובה — ברייתא או פסוק",
   "סיוע לקושיה": "כתוב או מקור שמבסס את הקושיה",
   "סיוע לתירוץ": "כתוב או מקור שמבסס את התירוץ",
   "ראיה": "סיוע או ראיה ממקור אחר",
-  "הלכה": "מסקנה הלכתית",
-  "מסקנה": "קבלת הטענה או דחייתה בסוף הדיון",
+  "הלכה": "פסק הלכה מעשי",
+  "מסקנה": "סיכום הדיון או הכרעתו",
   "דיוק": "דיוק מלשון המקור",
   "השלמה": "הסבר, הקדמה או השלמה לדיון",
-  "דעות": "מחלוקת בין חכמים",
-  "מעשה": "סיפור להבהרת הדיון",
+  "דעות": "דעת חכם או מחלוקת בין חכמים",
+  "מעשה": "סיפור שמבהיר או מוכיח",
   "מקרה": "המקרה שבו נאמר הדין",
   "הסכמה": "נקודה שכולם מודים בה",
   "בירור": "האם זו אותה מחלוקת שכבר הכרנו",
@@ -4085,15 +4130,40 @@ const TAG_TIP = {
   "ב": "ראיה שנייה",
   "ג": "ראיה שלישית",
   "פתיחה": "מקור שהדיון נפתח בו: משנה, ברייתא או מימרא",
-  "שאלת בירור": "בירור פירוש, טעם, מקור או דין — מאי, מנלן, איבעיא",
-  "תשובה מבררת": "תשובה שמבארת את הטעם או את הפירוש",
+  "שאלת בירור": "שאלה על פירוש, טעם, מקור או דין — מאי, מנלן, איבעיא",
+  "תשובה מבררת": "תשובה לשאלה, שמבארת טעם, מקור או פירוש",
   "תשובת אוקימתא": "העמדת המקור במקרה מסוים או בדעת תנא",
-  "דחייה": "דחיית ראיה מפני שאינה מוכרחת"
+  "דחייה": "דחיית הצעה או סיוע כשהעיקר נשאר בעינו",
+  "פתיחה – משנה": "משנה שפותחת את הדיון",
+  "פתיחה – ברייתא": "ברייתא שפותחת את הדיון",
+  "פתיחה – מימרא": "מימרא של אמורא שפותחת את הדיון",
+  "המשך הברייתא": "המשך של אותה ברייתא (אותו צבע: פתיחה)",
+  "הצעה": "אפשרות שנבדקת, בדרך כלל נדחית — אילימא, אי נימא",
+  "תירוץ – אוקימתא": "תירוץ שמעמיד את המקור במקרה מיוחד או בדעת תנא אחר",
+  "סיוע מברייתא": "ברייתא שמסייעת לדברי חכם (תנינא, תניא נמי הכי)",
+  "סיוע מפסוק": "פסוק שמסייע לדין או שממנו הדין נלמד (דכתיב)",
+  "הסבר": "הסבר, בירור גבולות או מקרה, וכל תפקיד נדיר (כמו משל)",
+  "נימוק": "טעם לדעה או לדין",
+  "הסבר / נימוק": "הסבר או נימוק, וכל תפקיד נדיר שאין לו קטגוריה משלו",
+  "מסקנה / הלכה": "סיכום הדיון או פסק הלכה"
 };
 const KIND_BG = {
-  "": "#e7eef6", kushya: "#ffedd5", sheela: "#dbeafe", stirah: "#ffe4e6",
-  terutz: "#dcfce7", pasuk: "#ede9fe", dchiya: "#e2e8f0",
-  deot: "#fce7f3", maase: "#fef9c3", halacha: "#ccfbf1"
+  "": "#e7eef6",
+  pticha: "#C9D3E3",
+  sheela: "#6EC3F4",
+  hatzaa: "#F29A2E",
+  kushya: "#F3846F",
+  dchiya: "#5E6B7A",
+  teshuvah: "#7FD68F",
+  terutz: "#27B3A3",
+  siyua: "#8A58DC",
+  hesber: "#E4D2A8",
+  deot: "#EE7DB8",
+  maase: "#F4E25C",
+  maskana: "#2F55A4",
+  pasuk: "#8A58DC",
+  halacha: "#2F55A4",
+  stirah: "#F3846F"
 };
 function normHex(c) {
   if (!c) return "";
@@ -4118,15 +4188,39 @@ function colorToFill(hex, alpha) {
   if (!rgb) return "rgba(180, 83, 9, 0.28)";
   return "rgba(" + rgb.r + ", " + rgb.g + ", " + rgb.b + ", " + (alpha == null ? 0.28 : alpha) + ")";
 }
+const KIND_FG = {
+  "": "#1e3a5f",
+  pticha: "#1B2B4A",
+  sheela: "#05304A",
+  hatzaa: "#3E2300",
+  kushya: "#4F1006",
+  dchiya: "#FFFFFF",
+  teshuvah: "#0B3A1A",
+  terutz: "#022B27",
+  siyua: "#FFFFFF",
+  hesber: "#4A3A12",
+  deot: "#5E0F37",
+  maase: "#4A3F00",
+  maskana: "#FFFFFF",
+  pasuk: "#FFFFFF",
+  halacha: "#FFFFFF",
+  stirah: "#4F1006"
+};
+function tagKindOf(row) {
+  var k = "";
+  if (row && row.tag && typeof kindForTag === "function") k = kindForTag(row.tag) || "";
+  if (!k && row && row.kind) k = row.kind;
+  return k;
+}
 function defaultTagBg(row) {
   if (row && row.bg && normHex(row.bg)) return normHex(row.bg);
-  return KIND_BG[row && row.kind ? row.kind : ""] || KIND_BG[""];
+  return KIND_BG[tagKindOf(row)] || KIND_BG[""];
 }
 function applyTagStyle(el, row) {
   if (!el) return;
   const bg = defaultTagBg(row);
   el.style.background = bg;
-  el.style.color = contrastText(bg);
+  el.style.color = (row && row.bg && normHex(row.bg)) ? contrastText(bg) : (KIND_FG[tagKindOf(row)] || contrastText(bg));
   const tip = TAG_TIP[row && row.tag] || "";
   if (tip) {
     el.title = row.tag + " — " + tip;
@@ -5445,8 +5539,10 @@ function saveZones() {
 const SUGYA_ORDER = Object.keys(SUGYOT).sort(function (a, b) {
   const na = parseInt(a, 10);
   const nb = parseInt(b, 10);
-  if (!isNaN(na) && !isNaN(nb) && String(na) !== a && String(nb) !== b) return na - nb;
-  if (!isNaN(na) && !isNaN(nb)) return na - nb;
+  if (!isNaN(na) && !isNaN(nb)) {
+    if (na !== nb) return na - nb;
+    return a < b ? -1 : a > b ? 1 : 0; // 12 < 12a < 13
+  }
   return a < b ? -1 : a > b ? 1 : 0;
 });
 function isUnnumberedSugya(s) {

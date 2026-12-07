@@ -28,15 +28,15 @@
       "lemmaId": "התניא",
       "ctxGloss": "והרי שנויה ברייתא",
       "confidence": 1,
-      "row": 2,
+      "row": 1,
       "occurrence": 0,
       "base": "התניא",
       "prefixGloss": "ו",
       "prefixNote": "",
       "explain": "",
       "source": "hand",
-      "start": 0,
-      "end": 11
+      "start": 90,
+      "end": 101
     },
     {
       "surface": "הָכִי",
@@ -44,15 +44,15 @@
       "lemmaId": "הכי",
       "ctxGloss": "כך",
       "confidence": 1,
-      "row": 3,
+      "row": 2,
       "occurrence": 0,
       "base": "הכי",
       "prefixGloss": "",
       "prefixNote": "",
       "explain": "",
       "source": "hand",
-      "start": 0,
-      "end": 5
+      "start": 49,
+      "end": 54
     },
     {
       "surface": "דְּתָנוּ רַבָּנַן",
@@ -60,7 +60,7 @@
       "lemmaId": "רבננ",
       "ctxGloss": "ששנו חכמים",
       "confidence": 1,
-      "row": 4,
+      "row": 3,
       "occurrence": 0,
       "base": "רבננ",
       "prefixGloss": "ש",

@@ -67,8 +67,8 @@
       "prefixNote": "",
       "explain": "",
       "source": "hand",
-      "start": 0,
-      "end": 7
+      "start": 9,
+      "end": 16
     },
     {
       "surface": "דִּכְתִיב",
@@ -76,15 +76,15 @@
       "lemmaId": "כתיב",
       "ctxGloss": "שנאמר",
       "confidence": 1,
-      "row": 2,
+      "row": 3,
       "occurrence": 0,
       "base": "כתיב",
       "prefixGloss": "ש",
       "prefixNote": "דִּ = ש + כתיב = נאמר",
       "explain": "",
       "source": "hand",
-      "start": 28,
-      "end": 37
+      "start": 0,
+      "end": 9
     },
     {
       "surface": "מְנָלַן",
@@ -92,15 +92,15 @@
       "lemmaId": "מנלנ",
       "ctxGloss": "מניין לנו",
       "confidence": 1,
-      "row": 3,
+      "row": 4,
       "occurrence": 0,
       "base": "מנלנ",
       "prefixGloss": "",
       "prefixNote": "",
       "explain": "",
       "source": "hand",
-      "start": 0,
-      "end": 7
+      "start": 9,
+      "end": 16
     },
     {
       "surface": "דִּכְתִיב",
@@ -108,15 +108,15 @@
       "lemmaId": "כתיב",
       "ctxGloss": "שנאמר",
       "confidence": 1,
-      "row": 3,
+      "row": 5,
       "occurrence": 0,
       "base": "כתיב",
       "prefixGloss": "ש",
       "prefixNote": "דִּ = ש + כתיב = נאמר",
       "explain": "",
       "source": "hand",
-      "start": 50,
-      "end": 59
+      "start": 0,
+      "end": 9
     },
     {
       "surface": "דְּאָמַר",
@@ -124,15 +124,15 @@
       "lemmaId": "אמר",
       "ctxGloss": "שאמר",
       "confidence": 1,
-      "row": 4,
+      "row": 7,
       "occurrence": 0,
       "base": "אמר",
       "prefixGloss": "ש",
       "prefixNote": "דְּ = ש + אמר = אמר",
       "explain": "",
       "source": "hand",
-      "start": 53,
-      "end": 61
+      "start": 0,
+      "end": 8
     },
     {
       "surface": "קְרָא",
@@ -140,15 +140,15 @@
       "lemmaId": "קרא",
       "ctxGloss": "הכתוב",
       "confidence": 1,
-      "row": 4,
+      "row": 7,
       "occurrence": 0,
       "base": "קרא",
       "prefixGloss": "",
       "prefixNote": "",
       "explain": "",
       "source": "hand",
-      "start": 62,
-      "end": 67
+      "start": 9,
+      "end": 14
     }
   ]
 }

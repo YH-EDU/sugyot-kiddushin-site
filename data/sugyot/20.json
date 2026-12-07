@@ -12,15 +12,15 @@
       "lemmaId": "הא",
       "ctxGloss": "הרי",
       "confidence": 1,
-      "row": 2,
+      "row": 6,
       "occurrence": 0,
       "base": "הא",
       "prefixGloss": "",
       "prefixNote": "",
       "explain": "",
       "source": "hand",
-      "start": 158,
-      "end": 161
+      "start": 5,
+      "end": 8
     },
     {
       "surface": "הֲוָה",
@@ -28,15 +28,15 @@
       "lemmaId": "הוה",
       "ctxGloss": "היה",
       "confidence": 1,
-      "row": 2,
+      "row": 6,
       "occurrence": 0,
       "base": "הוה",
       "prefixGloss": "",
       "prefixNote": "",
       "explain": "",
       "source": "hand",
-      "start": 190,
-      "end": 195
+      "start": 37,
+      "end": 42
     },
     {
       "surface": "הָכִי",
@@ -44,15 +44,15 @@
       "lemmaId": "הכי",
       "ctxGloss": "כך",
       "confidence": 1,
-      "row": 2,
+      "row": 6,
       "occurrence": 0,
       "base": "הכי",
       "prefixGloss": "",
       "prefixNote": "",
       "explain": "",
       "source": "hand",
-      "start": 266,
-      "end": 271
+      "start": 113,
+      "end": 118
     }
   ]
 }

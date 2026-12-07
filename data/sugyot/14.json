@@ -13,15 +13,15 @@
       "lemmaId": "אי",
       "ctxGloss": "אם",
       "confidence": 1,
-      "row": 0,
+      "row": 3,
       "occurrence": 0,
       "base": "אי",
       "prefixGloss": "",
       "prefixNote": "",
       "explain": "",
       "source": "hand",
-      "start": 521,
-      "end": 524
+      "start": 26,
+      "end": 29
     },
     {
       "surface": "תַּנְיָא",
@@ -29,7 +29,7 @@
       "lemmaId": "תניא",
       "ctxGloss": "שנויה",
       "confidence": 1,
-      "row": 2,
+      "row": 5,
       "occurrence": 0,
       "base": "תניא",
       "prefixGloss": "",
@@ -45,15 +45,15 @@
       "lemmaId": "קמיה",
       "ctxGloss": "לפניו",
       "confidence": 1,
-      "row": 2,
+      "row": 7,
       "occurrence": 0,
       "base": "קמיה",
       "prefixGloss": "",
       "prefixNote": "",
       "explain": "",
       "source": "hand",
-      "start": 467,
-      "end": 475
+      "start": 15,
+      "end": 23
     },
     {
       "surface": "בְּרֵיהּ",
@@ -61,15 +61,15 @@
       "lemmaId": "בריה",
       "ctxGloss": "בנו",
       "confidence": 1,
-      "row": 3,
+      "row": 11,
       "occurrence": 0,
       "base": "בריה",
       "prefixGloss": "",
       "prefixNote": "",
       "explain": "",
       "source": "hand",
-      "start": 232,
-      "end": 240
+      "start": 11,
+      "end": 19
     },
     {
       "surface": "לָא",
@@ -77,15 +77,15 @@
       "lemmaId": "לא",
       "ctxGloss": "לא",
       "confidence": 1,
-      "row": 3,
+      "row": 11,
       "occurrence": 0,
       "base": "לא",
       "prefixGloss": "",
       "prefixNote": "",
       "explain": "",
       "source": "hand",
-      "start": 259,
-      "end": 262
+      "start": 38,
+      "end": 41
     }
   ]
 }

@@ -12,15 +12,15 @@
       "lemmaId": "אמר",
       "ctxGloss": "שאמר",
       "confidence": 1,
-      "row": 1,
+      "row": 5,
       "occurrence": 0,
       "base": "אמר",
       "prefixGloss": "ש",
       "prefixNote": "דְּ = ש + אמר = אמר",
       "explain": "",
       "source": "hand",
-      "start": 586,
-      "end": 594
+      "start": 0,
+      "end": 8
     },
     {
       "surface": "הֲוָה",
@@ -28,15 +28,15 @@
       "lemmaId": "הוה",
       "ctxGloss": "היה",
       "confidence": 1,
-      "row": 1,
+      "row": 6,
       "occurrence": 0,
       "base": "הוה",
       "prefixGloss": "",
       "prefixNote": "",
       "explain": "",
       "source": "hand",
-      "start": 704,
-      "end": 709
+      "start": 26,
+      "end": 31
     },
     {
       "surface": "דְּאָמַר",
@@ -44,15 +44,15 @@
       "lemmaId": "אמר",
       "ctxGloss": "שאמר",
       "confidence": 1,
-      "row": 1,
-      "occurrence": 1,
+      "row": 6,
+      "occurrence": 0,
       "base": "אמר",
       "prefixGloss": "ש",
       "prefixNote": "דְּ = ש + אמר = אמר",
       "explain": "",
       "source": "hand",
-      "start": 771,
-      "end": 779
+      "start": 93,
+      "end": 101
     }
   ]
 }
