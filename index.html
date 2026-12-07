@@ -1867,22 +1867,22 @@
       border-left: 1px solid #ece8e1;
       color: #1e3a5f; background: #e7eef6;
     }
-    /* 12 קטגוריות ליבה */
-    .tag.pticha { background: #C9D3E3; color: #1B2B4A; }
-    .tag.sheela { background: #6EC3F4; color: #05304A; }
-    .tag.hatzaa { background: #F29A2E; color: #3E2300; }
-    .tag.kushya { background: #F3846F; color: #4F1006; }
-    .tag.dchiya { background: #5E6B7A; color: #FFFFFF; }
-    .tag.teshuvah { background: #7FD68F; color: #0B3A1A; }
-    .tag.terutz { background: #27B3A3; color: #022B27; }
-    .tag.siyua { background: #8A58DC; color: #FFFFFF; }
-    .tag.hesber { background: #E4D2A8; color: #4A3A12; }
-    .tag.deot { background: #EE7DB8; color: #5E0F37; }
-    .tag.maase { background: #F4E25C; color: #4A3F00; }
-    .tag.maskana { background: #2F55A4; color: #FFFFFF; }
-    .tag.pasuk { background: #8A58DC; color: #FFFFFF; }
-    .tag.halacha { background: #2F55A4; color: #FFFFFF; }
-    .tag.stirah { background: #F3846F; color: #4F1006; }
+    /* 12 קטגוריות ליבה — פסטלים רכים, צבעי האתר המקוריים לקטגוריות הקיימות */
+    .tag.pticha { background: #e7eef6; color: #1e3a5f; }
+    .tag.sheela { background: #dbeafe; color: #1e40af; }
+    .tag.hatzaa { background: #f8c98a; color: #7c2d12; }
+    .tag.kushya { background: #ffedd5; color: #9a3412; }
+    .tag.dchiya { background: #cbd5e1; color: #334155; }
+    .tag.teshuvah { background: #d8f2a6; color: #3f6212; }
+    .tag.terutz { background: #dcfce7; color: #166534; }
+    .tag.siyua { background: #ede9fe; color: #5b21b6; }
+    .tag.hesber { background: #ddd6aa; color: #5c4a1f; }
+    .tag.deot { background: #fce7f3; color: #9d174d; }
+    .tag.maase { background: #fef9c3; color: #854d0e; }
+    .tag.maskana { background: #c7d2fe; color: #3730a3; }
+    .tag.pasuk { background: #ede9fe; color: #5b21b6; }
+    .tag.halacha { background: #c7d2fe; color: #3730a3; }
+    .tag.stirah { background: #ffe4e6; color: #9f1239; }
     .g-text {
       font-family: "Frank Ruhl Libre", "Times New Roman", serif;
       font-size: 1em;
@@ -4149,21 +4149,21 @@ const TAG_TIP = {
 };
 const KIND_BG = {
   "": "#e7eef6",
-  pticha: "#C9D3E3",
-  sheela: "#6EC3F4",
-  hatzaa: "#F29A2E",
-  kushya: "#F3846F",
-  dchiya: "#5E6B7A",
-  teshuvah: "#7FD68F",
-  terutz: "#27B3A3",
-  siyua: "#8A58DC",
-  hesber: "#E4D2A8",
-  deot: "#EE7DB8",
-  maase: "#F4E25C",
-  maskana: "#2F55A4",
-  pasuk: "#8A58DC",
-  halacha: "#2F55A4",
-  stirah: "#F3846F"
+  pticha: "#e7eef6",
+  sheela: "#dbeafe",
+  hatzaa: "#f8c98a",
+  kushya: "#ffedd5",
+  dchiya: "#cbd5e1",
+  teshuvah: "#d8f2a6",
+  terutz: "#dcfce7",
+  siyua: "#ede9fe",
+  hesber: "#ddd6aa",
+  deot: "#fce7f3",
+  maase: "#fef9c3",
+  maskana: "#c7d2fe",
+  pasuk: "#ede9fe",
+  halacha: "#c7d2fe",
+  stirah: "#ffe4e6"
 };
 function normHex(c) {
   if (!c) return "";
@@ -4190,21 +4190,21 @@ function colorToFill(hex, alpha) {
 }
 const KIND_FG = {
   "": "#1e3a5f",
-  pticha: "#1B2B4A",
-  sheela: "#05304A",
-  hatzaa: "#3E2300",
-  kushya: "#4F1006",
-  dchiya: "#FFFFFF",
-  teshuvah: "#0B3A1A",
-  terutz: "#022B27",
-  siyua: "#FFFFFF",
-  hesber: "#4A3A12",
-  deot: "#5E0F37",
-  maase: "#4A3F00",
-  maskana: "#FFFFFF",
-  pasuk: "#FFFFFF",
-  halacha: "#FFFFFF",
-  stirah: "#4F1006"
+  pticha: "#1e3a5f",
+  sheela: "#1e40af",
+  hatzaa: "#7c2d12",
+  kushya: "#9a3412",
+  dchiya: "#334155",
+  teshuvah: "#3f6212",
+  terutz: "#166534",
+  siyua: "#5b21b6",
+  hesber: "#5c4a1f",
+  deot: "#9d174d",
+  maase: "#854d0e",
+  maskana: "#3730a3",
+  pasuk: "#5b21b6",
+  halacha: "#3730a3",
+  stirah: "#9f1239"
 };
 function tagKindOf(row) {
   var k = "";
