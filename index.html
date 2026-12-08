@@ -2103,64 +2103,21 @@
       cursor: pointer;
     }
     .print-btn:hover { background: #fff6e4; }
-    .flow-print { display: none; }
-    body.print-diagram .d-plain,
-    body.print-diagram .d-chips,
-    body.print-diagram .d-end,
-    body.print-diagram .d-verse,
-    body.print-diagram .d-frame,
-    body.print-diagram .d-bar,
-    body.print-diagram .d-hint,
-    body.print-diagram .d-tools,
-    body.print-diagram .d-quote { display: none !important; }
-    body.print-diagram .d-node.is-print-quote .d-quote { display: block !important; }
+    .flow-print, .diagram-print,
+    .flow-print *, .diagram-print * {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .flow-print, .diagram-print { display: none; }
     @page { size: A4 portrait; margin: 8mm; }
     @media print {
-      body.print-flow > * { display: none !important; }
-      body.print-flow > #flowPrint { display: flex !important; }
-      body.print-diagram > *:not(#sugyaOverlay) { display: none !important; }
-      body.print-diagram #sugyaOverlay {
-        position: static !important;
-        display: block !important;
-        background: #fff !important;
-        overflow: visible !important;
-        height: auto !important;
-      }
-      body.print-diagram .sugya-modal {
-        position: static !important;
-        max-height: none !important;
-        height: auto !important;
-        overflow: visible !important;
-        box-shadow: none !important;
-        width: 100% !important;
-      }
-      body.print-diagram .sugya-head,
-      body.print-diagram .sugya-tabs,
-      body.print-diagram .tag-legend,
-      body.print-diagram .sheet-tools,
-      body.print-diagram .close-btn,
-      body.print-diagram .fs-win-btn,
-      body.print-diagram .d-bar,
-      body.print-diagram .d-hint,
-      body.print-diagram .d-frame,
-      body.print-diagram .d-plain,
-      body.print-diagram .d-chips,
-      body.print-diagram .d-end,
-      body.print-diagram .d-verse,
-      body.print-diagram .d-tools,
-      body.print-diagram #sugyaGemara,
-      body.print-diagram #sugyaQuiz,
-      body.print-diagram #sugyaRashi,
-      body.print-diagram #sugyaTosafot,
-      body.print-diagram #sugyaAramaic,
-      body.print-diagram #sugyaAids { display: none !important; }
-      body.print-diagram .d-quote { display: none !important; }
-      body.print-diagram .d-node.is-print-quote .d-quote { display: block !important; }
-      body.print-diagram .sugya-diagram {
-        display: block !important;
-        overflow: visible !important;
-        height: auto !important;
-        background: #fff !important;
+      body.print-flow > *,
+      body.print-diagram > * { display: none !important; }
+      body.print-flow > #flowPrint,
+      body.print-diagram > #diagramPrint {
+        display: flex !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
       }
     }
     .flow-print {
@@ -2230,16 +2187,90 @@
       padding: 3px 4px;
       border-inline-end: 2px solid #1e4d45;
     }
-    .fp-lines {
+    .fp-lines, .dp-lines {
+      background-color: #fffdf8;
       background-image: repeating-linear-gradient(
         to bottom,
         transparent 0,
-        transparent 7.1mm,
-        #d5cdb8 7.1mm,
-        #d5cdb8 7.35mm
+        transparent 7.2mm,
+        #c4b89a 7.2mm,
+        #c4b89a 7.5mm
       );
-      background-color: #fbf8f1;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
     }
+    .fp-tag, .fp-note, .dp-head, .dp-note, .dp-num {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .diagram-print {
+      display: none;
+      box-sizing: border-box;
+      height: 277mm;
+      flex-direction: column;
+      gap: 3mm;
+      color: #1c140c;
+      background: #fff;
+    }
+    .diagram-print h1 { margin: 1mm 0 0; font-size: 22px; line-height: 1.25; text-align: right; }
+    .dp-note {
+      margin: 0;
+      padding: 2mm 4mm;
+      border-radius: 10px;
+      background: #e7f4f1;
+      color: #1d4a42;
+      font-weight: 700;
+      font-size: 13.5px;
+      text-align: right;
+    }
+    .dp-list {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2.2mm;
+    }
+    .dp-card {
+      flex: 1 1 0;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      border: 1.5px solid #1c140c;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .dp-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 1.4mm 3mm;
+      font-weight: 800;
+    }
+    .dp-num {
+      width: 7mm;
+      height: 7mm;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      background: #fff;
+      color: #1c140c;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+    }
+    .dp-tag { font-size: 12px; white-space: nowrap; }
+    .dp-title { font-size: 14px; line-height: 1.25; text-align: right; }
+    .dp-quote {
+      margin: 0;
+      padding: 1.2mm 3mm 0;
+      font-family: "Frank Ruhl Libre", serif;
+      font-weight: 700;
+      font-size: 14px;
+      line-height: 1.3;
+      text-align: right;
+    }
+    .dp-lines { flex: 1 1 auto; min-height: 8mm; }
     .d-chips { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; }
     .d-chips i {
       font-style: normal;
@@ -3118,6 +3149,7 @@
 
   <div class="toast" id="toast"></div>
   <article class="flow-print" id="flowPrint" dir="rtl"></article>
+  <article class="diagram-print" id="diagramPrint" dir="rtl"></article>
 
   <div class="overlay" id="welcomeOverlay" role="dialog" aria-modal="true">
     <div class="modal welcome">
@@ -7767,14 +7799,9 @@ function diagramShiftMap(board, model, scale) {
     const body = el.querySelector(".d-body");
     if (!body) return;
     el.style.width = (node.w * scale) + "px";
-    if (document.body.classList.contains("print-diagram")) {
-      el.style.height = "auto";
-      extras[node.id] = Math.max(36, el.offsetHeight) / scale + 4 - node.h;
-    } else {
-      el.style.height = (node.h * scale) + "px";
-      const overflow = body.scrollHeight - body.clientHeight;
-      if (overflow > 2) extras[node.id] = overflow / scale + 10;
-    }
+    el.style.height = (node.h * scale) + "px";
+    const overflow = body.scrollHeight - body.clientHeight;
+    if (overflow > 2) extras[node.id] = overflow / scale + 10;
   });
   const cols = [];
   (model.nodes || []).forEach(function (node) {
@@ -7926,24 +7953,74 @@ function diagramShowAll() {
   diagramShown = diagramMaxStep(model);
   paintDiagram();
 }
-function markDiagramPrintQuote() {
+function buildDiagramPrint() {
+  const sheet = document.getElementById("diagramPrint");
   const model = diagramModel();
-  if (!model || !model.nodes || !model.nodes.length) return;
-  let first = model.nodes[0];
-  model.nodes.forEach(function (node) {
-    if ((node.step || 0) < (first.step || 0)) first = node;
+  const sugya = (typeof SUGYOT !== "undefined" && SUGYOT[quizSugya]) || null;
+  if (!sheet || !model || !model.nodes || !model.nodes.length || model.skip) return false;
+  const nodes = model.nodes.slice().sort(function (a, b) {
+    return (a.step || 0) - (b.step || 0) || (a.y || 0) - (b.y || 0);
   });
-  document.querySelectorAll("#sugyaDiagram .d-node").forEach(function (el) {
-    el.classList.toggle("is-print-quote", el.dataset.id === first.id);
+  const firstQuote = nodes.filter(function (node) { return node.quote; })[0] || nodes[0];
+  sheet.replaceChildren();
+  const top = document.createElement("div");
+  top.className = "fp-top";
+  const unit = document.createElement("span");
+  unit.textContent = "יחידה " + ((sugya && sugya.num) || "");
+  const daf = document.createElement("span");
+  daf.textContent = (model.daf || (sugya && sugya.daf) || "");
+  top.appendChild(unit);
+  top.appendChild(daf);
+  const title = document.createElement("h1");
+  title.textContent = (model.title || (sugya && sugya.title) || "");
+  const note = document.createElement("p");
+  note.className = "dp-note";
+  note.textContent = "סכמו בלשון שלכם בכל שלב. הציטוט מהגמרא מופיע רק בתחילת המהלך.";
+  const list = document.createElement("div");
+  list.className = "dp-list";
+  nodes.forEach(function (node) {
+    const card = document.createElement("section");
+    card.className = "dp-card";
+    const head = document.createElement("div");
+    head.className = "dp-head";
+    const bg = (typeof KIND_BG !== "undefined" && KIND_BG[node.kind]) || "#9eaab5";
+    const fg = (typeof KIND_FG !== "undefined" && KIND_FG[node.kind]) || "#1c140c";
+    head.style.background = bg;
+    head.style.color = fg;
+    const num = document.createElement("span");
+    num.className = "dp-num";
+    num.textContent = String(node.step || "");
+    const tag = document.createElement("span");
+    tag.className = "dp-tag";
+    tag.textContent = node.tag || "";
+    const name = document.createElement("strong");
+    name.className = "dp-title";
+    name.textContent = node.title || "";
+    head.appendChild(num);
+    head.appendChild(tag);
+    head.appendChild(name);
+    card.appendChild(head);
+    if (node === firstQuote && node.quote) {
+      const quote = document.createElement("p");
+      quote.className = "dp-quote";
+      quote.textContent = node.quote;
+      card.appendChild(quote);
+    }
+    const lines = document.createElement("div");
+    lines.className = "dp-lines";
+    card.appendChild(lines);
+    list.appendChild(card);
   });
+  sheet.appendChild(top);
+  sheet.appendChild(title);
+  sheet.appendChild(note);
+  sheet.appendChild(list);
+  return true;
 }
 function printDiagramSheet() {
-  if (!diagramModel() || diagramModel().skip) return;
-  diagramShowAll();
-  markDiagramPrintQuote();
+  if (!buildDiagramPrint()) return;
   document.body.classList.remove("print-flow");
   document.body.classList.add("print-diagram");
-  diagramPlace();
   window.print();
 }
 function buildFlowPrint() {
@@ -7996,9 +8073,7 @@ function printFlowSheet() {
   window.print();
 }
 window.addEventListener("afterprint", function () {
-  const wasDiagram = document.body.classList.contains("print-diagram");
   document.body.classList.remove("print-flow", "print-diagram");
-  if (wasDiagram) renderDiagram(true);
 });
 document.getElementById("printFlowBtn").addEventListener("click", printFlowSheet);
 function highlightDiagramRow(row) {
