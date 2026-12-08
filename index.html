@@ -2206,50 +2206,42 @@
     .diagram-print {
       display: none;
       box-sizing: border-box;
-      height: 277mm;
+      width: 194mm;
+      max-width: 100%;
       flex-direction: column;
-      gap: 3mm;
+      gap: 2mm;
       color: #1c140c;
       background: #fff;
     }
-    .diagram-print h1 { margin: 1mm 0 0; font-size: 22px; line-height: 1.25; text-align: right; }
-    .dp-note {
-      margin: 0;
-      padding: 2mm 4mm;
-      border-radius: 10px;
-      background: #e7f4f1;
-      color: #1d4a42;
-      font-weight: 700;
-      font-size: 13.5px;
-      text-align: right;
+    .diagram-print h1 { margin: 0; font-size: 16px; line-height: 1.2; text-align: right; }
+    .dp-board {
+      position: relative;
+      width: 100%;
+      margin-top: 1mm;
     }
-    .dp-list {
-      flex: 1 1 auto;
-      min-height: 0;
+    .dp-wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+    .dp-node {
+      position: absolute;
+      box-sizing: border-box;
       display: flex;
       flex-direction: column;
-      gap: 2.2mm;
-    }
-    .dp-card {
-      flex: 1 1 0;
-      min-height: 0;
-      display: flex;
-      flex-direction: column;
-      border: 1.5px solid #1c140c;
-      border-radius: 10px;
+      border: 1.6px solid #1c140c;
+      border-radius: 12px;
       overflow: hidden;
       background: #fff;
+      z-index: 1;
     }
     .dp-head {
       display: flex;
       align-items: center;
-      gap: 8px;
-      padding: 1.4mm 3mm;
+      gap: 6px;
+      min-height: 7mm;
+      padding: 1mm 2.5mm;
       font-weight: 800;
     }
     .dp-num {
-      width: 7mm;
-      height: 7mm;
+      width: 6mm;
+      height: 6mm;
       flex: 0 0 auto;
       border-radius: 50%;
       background: #fff;
@@ -2257,18 +2249,22 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 12px;
+      font-size: 11px;
     }
-    .dp-tag { font-size: 12px; white-space: nowrap; }
-    .dp-title { font-size: 14px; line-height: 1.25; text-align: right; }
+    .dp-tag { margin-inline-start: auto; font-size: 11px; }
+    .dp-title {
+      margin: 1.2mm 2mm 0;
+      font-size: 12.5px;
+      line-height: 1.25;
+      text-align: center;
+    }
     .dp-quote {
-      margin: 0;
-      padding: 1.2mm 3mm 0;
+      margin: 0.6mm 2mm 0;
       font-family: "Frank Ruhl Libre", serif;
       font-weight: 700;
-      font-size: 14px;
-      line-height: 1.3;
-      text-align: right;
+      font-size: 12px;
+      line-height: 1.25;
+      text-align: center;
     }
     .dp-lines { flex: 1 1 auto; min-height: 8mm; }
     .d-chips { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; }
@@ -7953,15 +7949,39 @@ function diagramShowAll() {
   diagramShown = diagramMaxStep(model);
   paintDiagram();
 }
+function diagramPrintLayout(model) {
+  const nodes = (model.nodes || []).slice().sort(function (a, b) {
+    return a.y - b.y || a.x - b.x;
+  });
+  const first = (model.nodes || []).slice().sort(function (a, b) {
+    return (a.step || 0) - (b.step || 0);
+  })[0];
+  const placed = {};
+  nodes.forEach(function (node) {
+    const h = node === first && node.quote ? 220 : 186;
+    let y = node.y;
+    Object.keys(placed).forEach(function (id) {
+      const other = placed[id];
+      const overlaps = node.x < other.x + other.w - 8 && node.x + node.w - 8 > other.x;
+      if (overlaps) y = Math.max(y, other.y + other.h + 40);
+    });
+    placed[node.id] = { x: node.x, y: y, w: node.w, h: h };
+  });
+  let extent = 1000;
+  let bottom = 48;
+  Object.keys(placed).forEach(function (id) {
+    const box = placed[id];
+    extent = Math.max(extent, box.x + box.w);
+    bottom = Math.max(bottom, box.y + box.h + 20);
+  });
+  return { placed: placed, first: first, extent: extent, bottom: bottom };
+}
 function buildDiagramPrint() {
   const sheet = document.getElementById("diagramPrint");
   const model = diagramModel();
   const sugya = (typeof SUGYOT !== "undefined" && SUGYOT[quizSugya]) || null;
   if (!sheet || !model || !model.nodes || !model.nodes.length || model.skip) return false;
-  const nodes = model.nodes.slice().sort(function (a, b) {
-    return (a.step || 0) - (b.step || 0) || (a.y || 0) - (b.y || 0);
-  });
-  const firstQuote = nodes.filter(function (node) { return node.quote; })[0] || nodes[0];
+  const layout = diagramPrintLayout(model);
   sheet.replaceChildren();
   const top = document.createElement("div");
   top.className = "fp-top";
@@ -7973,34 +7993,64 @@ function buildDiagramPrint() {
   top.appendChild(daf);
   const title = document.createElement("h1");
   title.textContent = (model.title || (sugya && sugya.title) || "");
-  const note = document.createElement("p");
-  note.className = "dp-note";
-  note.textContent = "סכמו בלשון שלכם בכל שלב. הציטוט מהגמרא מופיע רק בתחילת המהלך.";
-  const list = document.createElement("div");
-  list.className = "dp-list";
-  nodes.forEach(function (node) {
-    const card = document.createElement("section");
-    card.className = "dp-card";
+  const board = document.createElement("div");
+  board.className = "dp-board";
+  board.style.aspectRatio = layout.extent + " / " + layout.bottom;
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("class", "dp-wires");
+  svg.setAttribute("viewBox", "0 0 " + layout.extent + " " + layout.bottom);
+  const defs = document.createElementNS("http://www.w3.org/2000/svg", "defs");
+  defs.innerHTML = '<marker id="dpArrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#1c140c"></path></marker>';
+  svg.appendChild(defs);
+  function port(box, side) {
+    if (side === "t") return [box.x + box.w / 2, box.y];
+    if (side === "b") return [box.x + box.w / 2, box.y + box.h];
+    if (side === "l") return [box.x, box.y + box.h / 2];
+    return [box.x + box.w, box.y + box.h / 2];
+  }
+  (model.links || []).forEach(function (link) {
+    const from = layout.placed[link.from];
+    const to = layout.placed[link.to];
+    if (!from || !to) return;
+    const p1 = port(from, link.fromSide || "b");
+    const p2 = port(to, link.toSide || "t");
+    const pts = diagramRoute(p1[0], p1[1], link.fromSide || "b", p2[0], p2[1], link.toSide || "t");
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("d", diagramPath(pts));
+    path.setAttribute("fill", "none");
+    path.setAttribute("stroke", "#1c140c");
+    path.setAttribute("stroke-width", "2.4");
+    path.setAttribute("marker-end", "url(#dpArrow)");
+    svg.appendChild(path);
+  });
+  board.appendChild(svg);
+  model.nodes.forEach(function (node) {
+    const box = layout.placed[node.id];
+    if (!box) return;
+    const card = document.createElement("article");
+    card.className = "dp-node";
+    card.style.left = (box.x / layout.extent * 100) + "%";
+    card.style.top = (box.y / layout.bottom * 100) + "%";
+    card.style.width = (box.w / layout.extent * 100) + "%";
+    card.style.height = (box.h / layout.bottom * 100) + "%";
     const head = document.createElement("div");
     head.className = "dp-head";
-    const bg = (typeof KIND_BG !== "undefined" && KIND_BG[node.kind]) || "#9eaab5";
-    const fg = (typeof KIND_FG !== "undefined" && KIND_FG[node.kind]) || "#1c140c";
-    head.style.background = bg;
-    head.style.color = fg;
+    head.style.background = (typeof KIND_BG !== "undefined" && KIND_BG[node.kind]) || "#9eaab5";
+    head.style.color = (typeof KIND_FG !== "undefined" && KIND_FG[node.kind]) || "#1c140c";
     const num = document.createElement("span");
     num.className = "dp-num";
     num.textContent = String(node.step || "");
     const tag = document.createElement("span");
     tag.className = "dp-tag";
     tag.textContent = node.tag || "";
-    const name = document.createElement("strong");
-    name.className = "dp-title";
-    name.textContent = node.title || "";
     head.appendChild(num);
     head.appendChild(tag);
-    head.appendChild(name);
+    const name = document.createElement("p");
+    name.className = "dp-title";
+    name.textContent = node.title || "";
     card.appendChild(head);
-    if (node === firstQuote && node.quote) {
+    card.appendChild(name);
+    if (node === layout.first && node.quote) {
       const quote = document.createElement("p");
       quote.className = "dp-quote";
       quote.textContent = node.quote;
@@ -8009,12 +8059,11 @@ function buildDiagramPrint() {
     const lines = document.createElement("div");
     lines.className = "dp-lines";
     card.appendChild(lines);
-    list.appendChild(card);
+    board.appendChild(card);
   });
   sheet.appendChild(top);
   sheet.appendChild(title);
-  sheet.appendChild(note);
-  sheet.appendChild(list);
+  sheet.appendChild(board);
   return true;
 }
 function printDiagramSheet() {
