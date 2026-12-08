@@ -2084,6 +2084,162 @@
       font-weight: 700;
       font-size: clamp(15px, 1.05vw, 20px);
     }
+    .sheet-tools {
+      display: flex;
+      justify-content: flex-start;
+      padding: 8px 4px 0;
+    }
+    .sheet-tools[hidden] { display: none !important; }
+    .print-btn {
+      appearance: none;
+      border: 1.5px solid #1c140c;
+      background: #fff;
+      color: #1c140c;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.98rem;
+      cursor: pointer;
+    }
+    .print-btn:hover { background: #fff6e4; }
+    .flow-print { display: none; }
+    body.print-diagram .d-plain,
+    body.print-diagram .d-chips,
+    body.print-diagram .d-end,
+    body.print-diagram .d-verse,
+    body.print-diagram .d-frame,
+    body.print-diagram .d-bar,
+    body.print-diagram .d-hint,
+    body.print-diagram .d-tools,
+    body.print-diagram .d-quote { display: none !important; }
+    body.print-diagram .d-node.is-print-quote .d-quote { display: block !important; }
+    @page { size: A4 portrait; margin: 8mm; }
+    @media print {
+      body.print-flow > * { display: none !important; }
+      body.print-flow > #flowPrint { display: flex !important; }
+      body.print-diagram > *:not(#sugyaOverlay) { display: none !important; }
+      body.print-diagram #sugyaOverlay {
+        position: static !important;
+        display: block !important;
+        background: #fff !important;
+        overflow: visible !important;
+        height: auto !important;
+      }
+      body.print-diagram .sugya-modal {
+        position: static !important;
+        max-height: none !important;
+        height: auto !important;
+        overflow: visible !important;
+        box-shadow: none !important;
+        width: 100% !important;
+      }
+      body.print-diagram .sugya-head,
+      body.print-diagram .sugya-tabs,
+      body.print-diagram .tag-legend,
+      body.print-diagram .sheet-tools,
+      body.print-diagram .close-btn,
+      body.print-diagram .fs-win-btn,
+      body.print-diagram .d-bar,
+      body.print-diagram .d-hint,
+      body.print-diagram .d-frame,
+      body.print-diagram .d-plain,
+      body.print-diagram .d-chips,
+      body.print-diagram .d-end,
+      body.print-diagram .d-verse,
+      body.print-diagram .d-tools,
+      body.print-diagram #sugyaGemara,
+      body.print-diagram #sugyaQuiz,
+      body.print-diagram #sugyaRashi,
+      body.print-diagram #sugyaTosafot,
+      body.print-diagram #sugyaAramaic,
+      body.print-diagram #sugyaAids { display: none !important; }
+      body.print-diagram .d-quote { display: none !important; }
+      body.print-diagram .d-node.is-print-quote .d-quote { display: block !important; }
+      body.print-diagram .sugya-diagram {
+        display: block !important;
+        overflow: visible !important;
+        height: auto !important;
+        background: #fff !important;
+      }
+    }
+    .flow-print {
+      display: none;
+      box-sizing: border-box;
+      height: 277mm;
+      flex-direction: column;
+      gap: 3mm;
+      color: #1c140c;
+      background: #fff;
+    }
+    .fp-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-weight: 700;
+      font-size: 13px;
+      color: #3f4f63;
+    }
+    .flow-print h1 {
+      margin: 1mm 0 0;
+      font-size: 22px;
+      line-height: 1.25;
+      text-align: right;
+    }
+    .fp-sub {
+      margin: 0.5mm 0 0;
+      font-size: 12px;
+      color: #5c564e;
+      text-align: right;
+    }
+    .fp-note {
+      margin: 0;
+      padding: 2mm 4mm;
+      border-radius: 10px;
+      background: #e7f4f1;
+      color: #1d4a42;
+      font-weight: 700;
+      font-size: 13.5px;
+      text-align: right;
+    }
+    .fp-table {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      border: 2.5px solid #1e4d45;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .fp-row {
+      flex: 1 1 0;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 5.6rem 1fr;
+      border-bottom: 2px solid #1e4d45;
+    }
+    .fp-row:last-child { border-bottom: 0; }
+    .fp-tag {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-weight: 800;
+      font-size: 13px;
+      line-height: 1.2;
+      padding: 3px 4px;
+      border-inline-end: 2px solid #1e4d45;
+    }
+    .fp-lines {
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 7.1mm,
+        #d5cdb8 7.1mm,
+        #d5cdb8 7.35mm
+      );
+      background-color: #fbf8f1;
+    }
     .d-chips { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; }
     .d-chips i {
       font-style: normal;
@@ -2961,6 +3117,7 @@
   </aside>
 
   <div class="toast" id="toast"></div>
+  <article class="flow-print" id="flowPrint" dir="rtl"></article>
 
   <div class="overlay" id="welcomeOverlay" role="dialog" aria-modal="true">
     <div class="modal welcome">
@@ -3021,6 +3178,9 @@
         <i class="tag deot">דעות</i>
         <i class="tag maase">מעשה</i>
         <i class="tag halacha">הלכה</i>
+      </div>
+      <div class="sheet-tools" id="sheetTools">
+        <button type="button" class="print-btn" id="printFlowBtn">הדפסת מהלך</button>
       </div>
       <div class="gemara" id="sugyaGemara"></div>
       <div class="quiz" id="sugyaRashi" hidden></div>
@@ -7607,9 +7767,14 @@ function diagramShiftMap(board, model, scale) {
     const body = el.querySelector(".d-body");
     if (!body) return;
     el.style.width = (node.w * scale) + "px";
-    el.style.height = (node.h * scale) + "px";
-    const overflow = body.scrollHeight - body.clientHeight;
-    if (overflow > 2) extras[node.id] = overflow / scale + 10;
+    if (document.body.classList.contains("print-diagram")) {
+      el.style.height = "auto";
+      extras[node.id] = Math.max(36, el.offsetHeight) / scale + 4 - node.h;
+    } else {
+      el.style.height = (node.h * scale) + "px";
+      const overflow = body.scrollHeight - body.clientHeight;
+      if (overflow > 2) extras[node.id] = overflow / scale + 10;
+    }
   });
   const cols = [];
   (model.nodes || []).forEach(function (node) {
@@ -7761,6 +7926,81 @@ function diagramShowAll() {
   diagramShown = diagramMaxStep(model);
   paintDiagram();
 }
+function markDiagramPrintQuote() {
+  const model = diagramModel();
+  if (!model || !model.nodes || !model.nodes.length) return;
+  let first = model.nodes[0];
+  model.nodes.forEach(function (node) {
+    if ((node.step || 0) < (first.step || 0)) first = node;
+  });
+  document.querySelectorAll("#sugyaDiagram .d-node").forEach(function (el) {
+    el.classList.toggle("is-print-quote", el.dataset.id === first.id);
+  });
+}
+function printDiagramSheet() {
+  if (!diagramModel() || diagramModel().skip) return;
+  diagramShowAll();
+  markDiagramPrintQuote();
+  document.body.classList.remove("print-flow");
+  document.body.classList.add("print-diagram");
+  diagramPlace();
+  window.print();
+}
+function buildFlowPrint() {
+  const sheet = document.getElementById("flowPrint");
+  const sugya = (typeof SUGYOT !== "undefined" && SUGYOT[quizSugya]) || null;
+  if (!sheet || !sugya) return false;
+  sheet.replaceChildren();
+  const top = document.createElement("div");
+  top.className = "fp-top";
+  const unit = document.createElement("span");
+  unit.textContent = "יחידה " + (sugya.num || "");
+  const daf = document.createElement("span");
+  daf.textContent = sugya.daf || "";
+  top.appendChild(unit);
+  top.appendChild(daf);
+  const title = document.createElement("h1");
+  title.textContent = sugya.title || "";
+  const sub = document.createElement("p");
+  sub.className = "fp-sub";
+  sub.textContent = sugya.subtitle || "";
+  const note = document.createElement("p");
+  note.className = "fp-note";
+  note.textContent = "כל שורה בטבלה היא שלב נפרד. מלאו בלשון שלכם — לא להעתיק את לשון הגמרא.";
+  const table = document.createElement("div");
+  table.className = "fp-table";
+  (sugya.rows || []).forEach(function (row) {
+    const line = document.createElement("div");
+    line.className = "fp-row";
+    const tag = document.createElement("div");
+    tag.className = "fp-tag tag " + (tagKindOf(row) || "");
+    tag.textContent = row.tag || "";
+    applyTagStyle(tag, row);
+    const lines = document.createElement("div");
+    lines.className = "fp-lines";
+    line.appendChild(tag);
+    line.appendChild(lines);
+    table.appendChild(line);
+  });
+  sheet.appendChild(top);
+  sheet.appendChild(title);
+  if (sugya.subtitle) sheet.appendChild(sub);
+  sheet.appendChild(note);
+  sheet.appendChild(table);
+  return true;
+}
+function printFlowSheet() {
+  if (!buildFlowPrint()) return;
+  document.body.classList.remove("print-diagram");
+  document.body.classList.add("print-flow");
+  window.print();
+}
+window.addEventListener("afterprint", function () {
+  const wasDiagram = document.body.classList.contains("print-diagram");
+  document.body.classList.remove("print-flow", "print-diagram");
+  if (wasDiagram) renderDiagram(true);
+});
+document.getElementById("printFlowBtn").addEventListener("click", printFlowSheet);
 function highlightDiagramRow(row) {
   document.querySelectorAll("#sugyaGemara .row").forEach(function (el) {
     el.classList.toggle("is-diagram-hit", Number(el.getAttribute("data-row")) === row);
@@ -7951,7 +8191,9 @@ function diagramPlace() {
   model.nodes.forEach(function (node) {
     consider(node, layout.extras[node.id] || 0, layout.shift[node.id] || 0);
   });
-  (model.frames || []).forEach(function (frame) { consider(frame, 0, 0); });
+  if (!document.body.classList.contains("print-diagram")) {
+    (model.frames || []).forEach(function (frame) { consider(frame, 0, 0); });
+  }
   const height = Math.ceil(bottom * scale) + "px";
   if (board.style.height !== height) board.style.height = height;
   function placeBox(piece, selector, extra, dy) {
@@ -8194,8 +8436,8 @@ function diagramCard(node) {
   head.appendChild(cat);
   const body = document.createElement("div");
   body.className = "d-body";
+  if (node.quote || diagramEditing) body.appendChild(diagramText("p", "d-quote", node, "quote"));
   body.appendChild(diagramText("p", "d-title", node, "title"));
-  body.appendChild(diagramText("p", "d-quote", node, "quote"));
   if (node.verse) body.appendChild(diagramText("span", "d-verse", node, "verse"));
   body.appendChild(diagramText("p", "d-plain", node, "plain"));
   if (node.chips && node.chips.length) {
@@ -8436,6 +8678,7 @@ function renderDiagram(keepShown) {
     return button;
   }
   actions.appendChild(barBtn("הצג הכול", diagramShowAll));
+  actions.appendChild(barBtn("הדפסת תרשים", printDiagramSheet));
   const editBtn = barBtn(diagramEditing ? "סיום עריכה" : "עריכה", diagramToggleEdit);
   editBtn.setAttribute("aria-pressed", String(diagramEditing));
   actions.appendChild(editBtn);
@@ -8520,6 +8763,8 @@ function setSugyaTab(which) {
   const modal = document.querySelector("#sugyaOverlay .sugya-modal");
   if (modal) modal.classList.remove("is-mef");
   document.getElementById("tagLegend").hidden = !(which === "gemara" || which === "tosafot");
+  const sheetTools = document.getElementById("sheetTools");
+  if (sheetTools) sheetTools.hidden = which !== "gemara";
   if (which === "gemara") requestAnimationFrame(function () { requestAnimationFrame(fitSugyaType); });
   else if (which === "rashi" || which === "tosafot") renderMefarshim(which);
   else if (which === "quiz") {
