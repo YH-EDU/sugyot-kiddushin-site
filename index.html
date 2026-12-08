@@ -86,7 +86,7 @@
       gap: 12px;
       min-width: 0;
     }
-    .header-learn, .header-tools, .header-view, .page-nav, .zoom-cluster, .header-edit, .header-start {
+    .header-learn, .header-tools, .header-view, .zoom-cluster, .header-edit, .header-start {
       display: flex;
       align-items: center;
       gap: 6px;
@@ -100,12 +100,6 @@
       margin-inline-end: 4px;
     }
     .header-view { direction: ltr; }
-    .page-nav {
-      padding-inline-end: 8px;
-      margin-inline-end: 2px;
-      border-inline-end: 1px solid rgba(230, 200, 106, 0.28);
-    }
-    .nav-short { display: none; }
     .ghost-btn, .zoom-readout {
       appearance: none;
       border: 1px solid rgba(230, 200, 106, 0.35);
@@ -130,6 +124,82 @@
       display: inline-flex; align-items: center; justify-content: center;
     }
 
+    .daf-nav {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      direction: rtl;
+      margin-inline: 4px;
+      padding-inline: 8px;
+      border-inline: 1px solid rgba(230, 200, 106, 0.28);
+    }
+    .daf-arrow, .daf-current {
+      appearance: none;
+      font-family: inherit;
+      cursor: pointer;
+      color: var(--parchment);
+    }
+    .daf-arrow {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(230, 200, 106, 0.35);
+      background: rgba(255, 255, 255, 0.04);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+    .daf-arrow:hover:not(:disabled) { background: rgba(230, 200, 106, 0.14); }
+    .daf-arrow:disabled { opacity: 0.35; cursor: default; }
+    .daf-current {
+      min-width: 3.6rem;
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.02em;
+    }
+    .daf-current:hover, .daf-current[aria-expanded="true"] {
+      background: rgba(230, 200, 106, 0.22);
+      border-color: var(--gold-soft);
+    }
+    .daf-panel {
+      position: absolute;
+      z-index: 5;
+      top: calc(100% + 10px);
+      left: 0;
+      right: auto;
+      width: min(280px, calc(100vw - 24px));
+      padding: 10px;
+      background: #fffdf8;
+      border: 1px solid #e4d7bc;
+      border-radius: 16px;
+      box-shadow: 0 16px 40px rgba(28, 20, 12, 0.2);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      direction: rtl;
+    }
+    .daf-panel[hidden] { display: none; }
+    .daf-amud {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--navy);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 1.05rem;
+      padding: 8px 4px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .daf-amud:hover { background: #fff6e4; }
+    .daf-amud.is-now { background: var(--navy); color: #fff; }
     .viewport {
       position: relative;
       flex: 1 1 auto;
@@ -1917,23 +1987,28 @@
       position: absolute;
       box-sizing: border-box;
       z-index: 0;
-      border: 1.5px solid rgba(28, 20, 12, 0.22);
-      border-radius: 24px;
-      background: rgba(28, 20, 12, 0.035);
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      overflow: visible;
+      pointer-events: none;
     }
     .d-frame.is-in { display: block; }
-    .d-frame.is-selected { border-color: #1c140c; background: rgba(28, 20, 12, 0.06); }
-    .sugya-diagram.is-editing .d-frame { cursor: grab; }
+    .d-frame.is-selected { outline: 1px dashed rgba(28, 20, 12, 0.35); }
+    .sugya-diagram.is-editing .d-frame { pointer-events: auto; cursor: grab; }
     .d-frame-label {
       position: absolute;
-      top: 8px;
-      right: 16px;
-      left: 16px;
+      top: 0;
+      margin: 0;
       font-weight: 800;
-      font-size: clamp(15px, 1vw, 18px);
-      color: #3f3a36;
+      font-size: clamp(13px, 0.92vw, 16px);
+      line-height: 1.25;
+      color: #6b6460;
       text-align: right;
+      background: transparent;
+      pointer-events: none;
     }
+    .sugya-diagram.is-editing .d-frame-label { pointer-events: auto; }
     .sugya-diagram.is-editing .d-frame.is-selected .d-resize { display: block; }
     @keyframes d-in {
       from { opacity: 0; transform: translateY(8px); }
@@ -1960,12 +2035,12 @@
     .d-body {
       flex: 1 1 auto;
       min-height: 0;
-      overflow: hidden;
-      padding: 8px 14px 10px;
+      overflow: visible;
+      padding: 8px 14px 12px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-start;
       gap: 4px;
     }
     .sugya-diagram.is-editing .d-body { overflow: auto; }
@@ -2174,10 +2249,6 @@
       background: #efe6d4;
     }
 
-    @media (max-width: 1100px) {
-      .nav-long { display: none; }
-      .nav-short { display: inline; }
-    }
     @media (max-width: 900px) {
       :root { --header-h: 0px; }
       .brand span { display: none; }
@@ -2828,9 +2899,15 @@
               <path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/>
             </svg>
           </button>
-          <div class="page-nav" role="group" aria-label="מעבר בין עמודים">
-            <button class="ghost-btn" id="nextPageBtn" type="button"><span class="nav-long">עמוד הבא</span><span class="nav-short">הבא</span></button>
-            <button class="ghost-btn" id="prevPageBtn" type="button" disabled><span class="nav-long">עמוד קודם</span><span class="nav-short">הקודם</span></button>
+          <div class="daf-nav" id="dafNav" role="group" aria-label="מעבר בין עמודים">
+            <button class="daf-arrow" id="prevPageBtn" type="button" aria-label="עמוד קודם" disabled>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+            </button>
+            <button class="daf-current" id="dafPickBtn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="dafPanel">כט.</button>
+            <button class="daf-arrow" id="nextPageBtn" type="button" aria-label="עמוד הבא">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+            </button>
+            <div class="daf-panel" id="dafPanel" role="listbox" aria-label="בחירת עמוד" hidden></div>
           </div>
           <div class="zoom-cluster">
             <button class="ghost-btn" id="zoomOut" type="button">-</button>
@@ -7509,8 +7586,48 @@ function diagramSnapshot() {
 function diagramBoard() {
   return document.querySelector("#sugyaDiagram .d-board");
 }
+function diagramExtent(model) {
+  let max = 1000;
+  (model.nodes || []).forEach(function (node) { max = Math.max(max, node.x + node.w); });
+  (model.frames || []).forEach(function (frame) { max = Math.max(max, frame.x + frame.w); });
+  return max;
+}
 function diagramScale(board) {
-  return (board.clientWidth || 1000) / 1000;
+  const width = board.clientWidth || 1000;
+  const model = diagramModel();
+  const extent = model ? diagramExtent(model) : 1000;
+  return Math.max(0.2, (width - 24) / extent);
+}
+function diagramPad() { return 12; }
+function diagramShiftMap(board, model, scale) {
+  const extras = {};
+  (model.nodes || []).forEach(function (node) {
+    const el = board.querySelector('.d-node[data-id="' + node.id + '"]');
+    if (!el) return;
+    const body = el.querySelector(".d-body");
+    if (!body) return;
+    el.style.width = (node.w * scale) + "px";
+    el.style.height = (node.h * scale) + "px";
+    const overflow = body.scrollHeight - body.clientHeight;
+    if (overflow > 2) extras[node.id] = overflow / scale + 10;
+  });
+  const cols = [];
+  (model.nodes || []).forEach(function (node) {
+    let col = null;
+    cols.forEach(function (item) { if (Math.abs(item.x - node.x) < 40) col = item; });
+    if (!col) { col = { x: node.x, items: [] }; cols.push(col); }
+    col.items.push(node);
+  });
+  const shift = {};
+  cols.forEach(function (col) {
+    col.items.sort(function (a, b) { return a.y - b.y; });
+    let down = 0;
+    col.items.forEach(function (node) {
+      shift[node.id] = down;
+      down += extras[node.id] || 0;
+    });
+  });
+  return { extras: extras, shift: shift, pad: diagramPad() };
 }
 function diagramUndo() {
   if (!diagramUndoStack.length) return;
@@ -7663,11 +7780,14 @@ function paintDiagram() {
   });
   diagramPlace();
 }
-function diagramPort(node, side, scale) {
-  const x = node.x * scale;
-  const y = node.y * scale;
+function diagramPort(node, side, scale, layout) {
+  const pad = layout ? layout.pad : diagramPad();
+  const dy = layout && layout.shift ? (layout.shift[node.id] || 0) : 0;
+  const extra = layout && layout.extras ? (layout.extras[node.id] || 0) : 0;
+  const x = pad + node.x * scale;
+  const y = (node.y + dy) * scale;
   const w = node.w * scale;
-  const h = node.h * scale;
+  const h = (node.h + extra) * scale;
   if (side === "t") return [x + w / 2, y];
   if (side === "b") return [x + w / 2, y + h];
   if (side === "l") return [x, y + h / 2];
@@ -7776,31 +7896,77 @@ function diagramSnap(node, x, y) {
   if (snapY < 0) snapY = 0;
   return { x: snapX, y: snapY, guides: guides };
 }
+function placeFrameLabel(frame, scale, layout) {
+  const board = diagramBoard();
+  const model = diagramModel();
+  const box = board.querySelector('.d-frame[data-id="' + frame.id + '"]');
+  const label = box && box.querySelector(".d-frame-label");
+  if (!label) return;
+  const inside = (model.nodes || []).filter(function (node) {
+    const cx = node.x + node.w / 2;
+    return cx >= frame.x + 4 && cx <= frame.x + frame.w - 4 && node.y + node.h > frame.y;
+  });
+  inside.sort(function (a, b) { return a.y - b.y; });
+  const first = inside[0];
+  const onRight = frame.x + frame.w / 2 >= 500;
+  const edge = onRight ? frame.x + frame.w : frame.x;
+  let inner = onRight ? frame.x : frame.x + frame.w;
+  const drop = first && layout && layout.shift ? (layout.shift[first.id] || 0) : 0;
+  const bandBottom = first ? first.y + drop : frame.y + 36;
+  inside.forEach(function (node) {
+    const center = node.x + node.w / 2;
+    if (onRight) inner = Math.max(inner, center + 16);
+    else inner = Math.min(inner, center - 16);
+  });
+  (model.nodes || []).forEach(function (node) {
+    if (inside.indexOf(node) !== -1) return;
+    const bottom = node.y + node.h;
+    if (bottom < frame.y - 36 || node.y > bandBottom) return;
+    if (onRight) inner = Math.max(inner, node.x + node.w + 12);
+    else inner = Math.min(inner, node.x - 12);
+  });
+  let widthUnits = onRight ? edge - inner : inner - edge;
+  if (widthUnits < 40) widthUnits = 40;
+  label.style.width = (widthUnits * scale) + "px";
+  label.style.maxWidth = (widthUnits * scale) + "px";
+  label.style.right = onRight ? "4px" : "auto";
+  label.style.left = onRight ? "auto" : "4px";
+  const cardTop = first ? (first.y + drop - frame.y) * scale : 20;
+  label.style.top = "0px";
+  const height = label.offsetHeight || 18;
+  label.style.top = Math.min(0, cardTop - height - 6) + "px";
+}
 function diagramPlace() {
   const board = diagramBoard();
   const model = diagramModel();
   if (!board || !model || !board.clientWidth) return;
   const scale = diagramScale(board);
+  const layout = diagramShiftMap(board, model, scale);
   let bottom = 48;
-  function consider(piece) {
+  function consider(piece, extra, dy) {
     if (!piece) return;
     if (!diagramEditing && piece.step > diagramShown) return;
-    bottom = Math.max(bottom, piece.y + piece.h + 32);
+    bottom = Math.max(bottom, piece.y + (dy || 0) + piece.h + (extra || 0) + 36);
   }
-  model.nodes.forEach(consider);
-  (model.frames || []).forEach(consider);
+  model.nodes.forEach(function (node) {
+    consider(node, layout.extras[node.id] || 0, layout.shift[node.id] || 0);
+  });
+  (model.frames || []).forEach(function (frame) { consider(frame, 0, 0); });
   const height = Math.ceil(bottom * scale) + "px";
   if (board.style.height !== height) board.style.height = height;
-  function placeBox(piece, selector) {
+  function placeBox(piece, selector, extra, dy) {
     const el = board.querySelector(selector + '[data-id="' + piece.id + '"]');
     if (!el) return;
-    el.style.left = (piece.x * scale) + "px";
-    el.style.top = (piece.y * scale) + "px";
+    el.style.left = (layout.pad + piece.x * scale) + "px";
+    el.style.top = ((piece.y + (dy || 0)) * scale) + "px";
     el.style.width = (piece.w * scale) + "px";
-    el.style.height = (piece.h * scale) + "px";
+    el.style.height = ((piece.h + (extra || 0)) * scale) + "px";
   }
-  model.nodes.forEach(function (node) { placeBox(node, ".d-node"); });
-  (model.frames || []).forEach(function (frame) { placeBox(frame, ".d-frame"); });
+  model.nodes.forEach(function (node) {
+    placeBox(node, ".d-node", layout.extras[node.id] || 0, layout.shift[node.id] || 0);
+  });
+  (model.frames || []).forEach(function (frame) { placeBox(frame, ".d-frame", 0, 0); });
+  (model.frames || []).forEach(function (frame) { placeFrameLabel(frame, scale, layout); });
   const svg = board.querySelector(".d-wires");
   if (!svg) return;
   while (svg.firstChild) svg.removeChild(svg.firstChild);
@@ -7813,8 +7979,8 @@ function diagramPlace() {
     const to = diagramById(link.to);
     if (!from || !to) return;
     const show = diagramEditing || Math.max(from.step, to.step) <= diagramShown;
-    const p1 = diagramPort(from, link.fromSide || "b", scale);
-    const p2 = diagramPort(to, link.toSide || "t", scale);
+    const p1 = diagramPort(from, link.fromSide || "b", scale, layout);
+    const p2 = diagramPort(to, link.toSide || "t", scale, layout);
     const pts = diagramRoute(p1[0], p1[1], link.fromSide || "b", p2[0], p2[1], link.toSide || "t");
     const path = document.createElementNS(DIAGRAM_NS, "path");
     path.setAttribute("d", diagramPath(pts));
@@ -7842,7 +8008,7 @@ function diagramPlace() {
   if (diagramDrag && diagramDrag.type === "link" && diagramDrag.tip) {
     const from = diagramById(diagramDrag.fromId);
     if (from) {
-      const start = diagramPort(from, diagramDrag.fromSide, scale);
+      const start = diagramPort(from, diagramDrag.fromSide, scale, layout);
       const path = document.createElementNS(DIAGRAM_NS, "path");
       path.setAttribute("d", "M " + start[0] + " " + start[1] + " L " + diagramDrag.tip[0] + " " + diagramDrag.tip[1]);
       path.setAttribute("class", "d-wire is-in");
@@ -11583,6 +11749,7 @@ function goToPage(index) {
   document.getElementById("pageLabel").textContent = p.label;
   document.getElementById("prevPageBtn").disabled = pageIndex <= 0;
   document.getElementById("nextPageBtn").disabled = pageIndex >= PAGES.length - 1;
+  syncDafPicker();
   const img = document.getElementById("talmudImage");
   img.alt = p.alt;
   img.src = p.image;
@@ -11960,6 +12127,82 @@ document.getElementById("resetZonesBtn").addEventListener("click", function () {
   updateRectActions();
   showToast("אזורי הגמרא אופסו. דיבורי המפרשים מחכים לסימון", 2600);
 });
+function amudMark(page) {
+  const m = String(page.label || "").match(/([א-ת]{1,4})\s+ע״([אב])/);
+  if (!m) return page.id;
+  return m[1] + (m[2] === "א" ? "." : ":");
+}
+function closeDafPanel() {
+  const panel = document.getElementById("dafPanel");
+  const btn = document.getElementById("dafPickBtn");
+  if (panel) panel.hidden = true;
+  if (btn) btn.setAttribute("aria-expanded", "false");
+}
+function openDafPanel() {
+  const panel = document.getElementById("dafPanel");
+  const btn = document.getElementById("dafPickBtn");
+  const nav = document.getElementById("dafNav");
+  if (!panel || !btn || !nav) return;
+  panel.hidden = false;
+  panel.style.left = "0px";
+  panel.style.right = "auto";
+  btn.setAttribute("aria-expanded", "true");
+  const navBox = nav.getBoundingClientRect();
+  const width = panel.offsetWidth;
+  let viewLeft = navBox.left;
+  if (viewLeft + width > window.innerWidth - 8) viewLeft = window.innerWidth - 8 - width;
+  if (viewLeft < 8) viewLeft = 8;
+  panel.style.left = (viewLeft - navBox.left) + "px";
+}
+function syncDafPicker() {
+  const btn = document.getElementById("dafPickBtn");
+  if (btn && typeof currentPage === "function") btn.textContent = amudMark(currentPage());
+  document.querySelectorAll(".daf-amud").forEach(function (el) {
+    const on = Number(el.getAttribute("data-i")) === pageIndex;
+    el.classList.toggle("is-now", on);
+    if (on) el.setAttribute("aria-current", "true");
+    else el.removeAttribute("aria-current");
+  });
+}
+function pagesInProgram() {
+  return PAGES.map(function (page, i) {
+    return { page: page, i: i };
+  }).filter(function (item) {
+    return !!(item.page && item.page.image);
+  });
+}
+function buildDafPanel() {
+  const panel = document.getElementById("dafPanel");
+  if (!panel || panel.childElementCount) return;
+  pagesInProgram().forEach(function (item) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "daf-amud";
+    b.setAttribute("role", "option");
+    b.setAttribute("data-i", String(item.i));
+    b.textContent = amudMark(item.page);
+    b.title = item.page.label || "";
+    b.addEventListener("click", function () {
+      goToPage(item.i);
+      closeDafPanel();
+    });
+    panel.appendChild(b);
+  });
+  syncDafPicker();
+}
+buildDafPanel();
+document.getElementById("dafPickBtn").addEventListener("click", function () {
+  const panel = document.getElementById("dafPanel");
+  if (panel.hidden) openDafPanel();
+  else closeDafPanel();
+});
+document.addEventListener("pointerdown", function (event) {
+  const nav = document.getElementById("dafNav");
+  const panel = document.getElementById("dafPanel");
+  if (!panel || panel.hidden) return;
+  if (nav && nav.contains(event.target)) return;
+  closeDafPanel();
+});
 document.getElementById("prevPageBtn").addEventListener("click", function () { goToPage(pageIndex - 1); });
 document.getElementById("nextPageBtn").addEventListener("click", function () { goToPage(pageIndex + 1); });
 document.getElementById("zoomIn").addEventListener("click", function () { setZoom(zoom + 0.15, true); });
@@ -11984,6 +12227,12 @@ document.addEventListener("keydown", function (event) {
     return;
   }
   if (event.key === "Escape") {
+    const dafPanel = document.getElementById("dafPanel");
+    if (dafPanel && !dafPanel.hidden) {
+      closeDafPanel();
+      event.preventDefault();
+      return;
+    }
     if (document.getElementById("aidShow") && document.getElementById("aidShow").classList.contains("is-open")) {
       if (typeof closeAidShow === "function") closeAidShow();
       return;

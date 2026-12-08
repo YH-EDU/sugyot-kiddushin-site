@@ -101,7 +101,7 @@
   }
 
   function bar() {
-    return "<div class=\"lomda-bar\"><span class=\"lomda-count\">לומדה</span><span class=\"lomda-spacer\"></span>" +
+    return "<div class=\"lomda-bar\"><span class=\"lomda-spacer\"></span>" +
       "<button type=\"button\" class=\"lomda-fs\" id=\"lomdaFs\">מסך מלא</button>" +
       "<button type=\"button\" class=\"lomda-reset\" id=\"lomdaReset\">התחל מחדש</button></div>";
   }
@@ -131,12 +131,12 @@
     if (!q || !q.quote) return "";
     return "<figure class=\"lomda-quote\"><figcaption>לשון הגמרא</figcaption>" + esc(q.quote) + "</figure>";
   }
-  function nav(canNext) {
+  function nav(answered) {
     var u = unit();
     var last = u.qi >= list(sugyaId()).length - 1;
     return "<div class=\"lomda-nav\"><button type=\"button\" class=\"lomda-prev\" id=\"lomdaPrev\"" + (u.qi <= 0 ? " disabled" : "") + ">הקודם</button>" +
-      "<button type=\"button\" class=\"lomda-again\" id=\"lomdaRetry\"" + (canNext ? "" : " hidden") + ">נסו שוב</button>" +
-      "<button type=\"button\" class=\"lomda-next\" id=\"lomdaNext\"" + (canNext ? "" : " disabled") + ">" + (last ? "לסיום" : "הבא") + "</button></div>";
+      "<button type=\"button\" class=\"lomda-again\" id=\"lomdaRetry\"" + (answered ? "" : " hidden") + ">נסו שוב</button>" +
+      "<button type=\"button\" class=\"lomda-next\" id=\"lomdaNext\">" + (last ? "לסיום" : "הבא") + "</button></div>";
   }
   function bindNav(q) {
     var u = unit();
@@ -145,7 +145,6 @@
       if (u.qi > 0) { u.qi--; u.phase = "q"; save(); renderLomda(); }
     };
     if (n) n.onclick = function () {
-      if (n.disabled) return;
       var items = list(sugyaId());
       if (u.qi < items.length - 1) { u.qi++; u.phase = "q"; save(); renderLomda(); }
       else { u.phase = "sum"; save(); renderLomda(); }
