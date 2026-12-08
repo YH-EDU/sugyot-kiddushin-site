@@ -2109,7 +2109,7 @@
       print-color-adjust: exact;
     }
     .flow-print, .diagram-print { display: none; }
-    @page { size: A4 portrait; margin: 8mm; }
+    @page { size: A4; margin: 0; }
     @media print {
       body.print-flow > *,
       body.print-diagram > * { display: none !important; }
@@ -2123,71 +2123,100 @@
     .flow-print {
       display: none;
       box-sizing: border-box;
-      height: 277mm;
+      width: 210mm;
+      height: 297mm;
+      padding: 11mm 14mm 10mm;
       flex-direction: column;
-      gap: 3mm;
-      color: #1c140c;
-      background: #fff;
-    }
-    .fp-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      font-weight: 700;
-      font-size: 13px;
-      color: #3f4f63;
-    }
-    .flow-print h1 {
-      margin: 1mm 0 0;
-      font-size: 22px;
-      line-height: 1.25;
-      text-align: right;
-    }
-    .fp-sub {
-      margin: 0.5mm 0 0;
-      font-size: 12px;
-      color: #5c564e;
-      text-align: right;
-    }
-    .fp-note {
-      margin: 0;
-      padding: 2mm 4mm;
-      border-radius: 10px;
-      background: #e7f4f1;
-      color: #1d4a42;
-      font-weight: 700;
-      font-size: 13.5px;
-      text-align: right;
-    }
-    .fp-table {
-      flex: 1 1 auto;
-      min-height: 0;
-      display: flex;
-      flex-direction: column;
-      border: 2.5px solid #1e4d45;
-      border-radius: 8px;
+      color: #1a2332;
+      background: #fffef9;
       overflow: hidden;
     }
-    .fp-row {
-      flex: 1 1 0;
-      min-height: 0;
-      display: grid;
-      grid-template-columns: 5.6rem 1fr;
-      border-bottom: 2px solid #1e4d45;
+    .fp-top, .fp-foot {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #64748b;
     }
+    .fp-top { border-bottom: 1.5px solid #d6d3d1; padding-bottom: 5px; margin-bottom: 8px; }
+    .fp-foot { margin-top: auto; padding-top: 6px; border-top: 1px solid #d6d3d1; }
+    .fp-title { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; }
+    .fp-num {
+      min-width: 32px;
+      height: 32px;
+      padding: 0 7px;
+      border-radius: 999px;
+      background: #1e3a5f;
+      color: #fff;
+      font-weight: 800;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .fp-title h1 { margin: 0; font-size: 18px; font-weight: 800; color: #1e3a5f; line-height: 1.2; }
+    .fp-title small { display: block; font-size: 12px; font-weight: 600; color: #78716c; }
+    .fp-note {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #0f5c5c;
+      background: #ecf8f6;
+      border: 1px solid #b7e0d8;
+      border-radius: 8px;
+      padding: 6px 10px;
+      margin: 0 0 8px;
+    }
+    .flow-print.is-tight .fp-note { margin-bottom: 5px; padding: 5px 9px; font-size: 12.5px; }
+    .flow-print.is-tight .fp-title { margin-bottom: 4px; }
+    .fp-table {
+      flex: 0 0 auto;
+      border: 2.5px solid #1e3a5f;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .fp-row { display: grid; grid-template-columns: 88px 1fr; border-bottom: 2.5px solid #1e3a5f; }
     .fp-row:last-child { border-bottom: 0; }
     .fp-tag {
+      font-size: 12.5px;
+      font-weight: 800;
       display: flex;
       align-items: center;
       justify-content: center;
       text-align: center;
-      font-weight: 800;
-      font-size: 13px;
+      padding: 8px 5px;
       line-height: 1.2;
-      padding: 3px 4px;
-      border-inline-end: 2px solid #1e4d45;
+      border-inline-end: 2.5px solid #1e3a5f;
     }
-    .fp-lines, .dp-lines {
+    .fp-lines {
+      --n: 3;
+      --lh: 27px;
+      height: calc(var(--n) * var(--lh));
+      background-color: #fff;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        #fff 0,
+        #fff calc(var(--lh) - 1.2px),
+        #c4bdb2 calc(var(--lh) - 1.2px),
+        #c4bdb2 var(--lh)
+      );
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .fp-row:nth-child(even) .fp-lines {
+      background-image: repeating-linear-gradient(
+        to bottom,
+        #f6f3eb 0,
+        #f6f3eb calc(var(--lh) - 1.2px),
+        #c4bdb2 calc(var(--lh) - 1.2px),
+        #c4bdb2 var(--lh)
+      );
+    }
+    .flow-print.is-tight .fp-lines { --lh: 21px; }
+    .dp-lines {
       background-color: #fffdf8;
       background-image: repeating-linear-gradient(
         to bottom,
@@ -2206,8 +2235,9 @@
     .diagram-print {
       display: none;
       box-sizing: border-box;
-      width: 194mm;
-      max-width: 100%;
+      width: 210mm;
+      min-height: 297mm;
+      padding: 10mm 12mm;
       flex-direction: column;
       gap: 2mm;
       color: #1c140c;
@@ -8072,11 +8102,22 @@ function printDiagramSheet() {
   document.body.classList.add("print-diagram");
   window.print();
 }
+function flowLineCount(row, tight) {
+  const kind = tagKindOf(row);
+  let n = 3;
+  if (kind === "deot" || kind === "maase") n = 5;
+  else if (kind === "kushya" || kind === "stirah" || kind === "siyua" || kind === "pasuk" || kind === "hesber" || kind === "hatzaa" || kind === "teshuvah" || kind === "terutz" || kind === "dchiya") n = 4;
+  if (tight) n = Math.max(2, n - 1);
+  return n;
+}
 function buildFlowPrint() {
   const sheet = document.getElementById("flowPrint");
   const sugya = (typeof SUGYOT !== "undefined" && SUGYOT[quizSugya]) || null;
   if (!sheet || !sugya) return false;
+  const rows = sugya.rows || [];
+  const tight = rows.length >= 6;
   sheet.replaceChildren();
+  sheet.classList.toggle("is-tight", tight);
   const top = document.createElement("div");
   top.className = "fp-top";
   const unit = document.createElement("span");
@@ -8085,17 +8126,26 @@ function buildFlowPrint() {
   daf.textContent = sugya.daf || "";
   top.appendChild(unit);
   top.appendChild(daf);
-  const title = document.createElement("h1");
-  title.textContent = sugya.title || "";
-  const sub = document.createElement("p");
-  sub.className = "fp-sub";
-  sub.textContent = sugya.subtitle || "";
+  const heading = document.createElement("div");
+  heading.className = "fp-title";
+  const num = document.createElement("div");
+  num.className = "fp-num";
+  num.textContent = sugya.num || "";
+  const titles = document.createElement("h1");
+  titles.textContent = sugya.title || "";
+  if (sugya.subtitle) {
+    const small = document.createElement("small");
+    small.textContent = sugya.subtitle;
+    titles.appendChild(small);
+  }
+  heading.appendChild(num);
+  heading.appendChild(titles);
   const note = document.createElement("p");
   note.className = "fp-note";
   note.textContent = "כל שורה בטבלה היא שלב נפרד. מלאו בלשון שלכם — לא להעתיק את לשון הגמרא.";
   const table = document.createElement("div");
   table.className = "fp-table";
-  (sugya.rows || []).forEach(function (row) {
+  rows.forEach(function (row) {
     const line = document.createElement("div");
     line.className = "fp-row";
     const tag = document.createElement("div");
@@ -8104,15 +8154,24 @@ function buildFlowPrint() {
     applyTagStyle(tag, row);
     const lines = document.createElement("div");
     lines.className = "fp-lines";
+    lines.style.setProperty("--n", String(flowLineCount(row, tight)));
     line.appendChild(tag);
     line.appendChild(lines);
     table.appendChild(line);
   });
+  const foot = document.createElement("div");
+  foot.className = "fp-foot";
+  const footName = document.createElement("span");
+  footName.textContent = "קידושין · " + (sugya.daf || "");
+  const footUnit = document.createElement("span");
+  footUnit.textContent = "יחידה " + (sugya.num || "");
+  foot.appendChild(footName);
+  foot.appendChild(footUnit);
   sheet.appendChild(top);
-  sheet.appendChild(title);
-  if (sugya.subtitle) sheet.appendChild(sub);
+  sheet.appendChild(heading);
   sheet.appendChild(note);
   sheet.appendChild(table);
+  sheet.appendChild(foot);
   return true;
 }
 function printFlowSheet() {
