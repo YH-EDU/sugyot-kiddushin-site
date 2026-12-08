@@ -1930,13 +1930,19 @@
       font-weight: 700;
     }
     .d-actions button {
-      border: 1.5px solid #1c140c;
-      background: #fff;
+      appearance: none;
+      border: 1px solid #c9a227;
+      background: #fff8dc;
       color: #1c140c;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.84rem;
+      padding: 6px 11px;
       border-radius: 999px;
-      padding: 7px 14px;
       cursor: pointer;
-      font-size: 0.98rem;
+      line-height: 1.2;
+      height: 34px;
+      box-sizing: border-box;
     }
     .d-hint { margin: 0 0 6px; color: #3f3a36; font-size: 0.95rem; }
     .d-skip {
@@ -3223,6 +3229,11 @@
             <button type="button" class="edit-btn primary" id="addQuizBtn" hidden>הוספת שאלות</button>
             <button type="button" class="edit-btn" id="editBtn" aria-pressed="false">עריכה</button>
           </div>
+          <button type="button" class="edit-btn" id="printFlowBtn" hidden>הדפסת מהלך</button>
+          <button type="button" class="edit-btn" id="diagramShowAllBtn" hidden>הצג הכול</button>
+          <button type="button" class="edit-btn" id="printDiagramBtn" hidden>הדפסת תרשים</button>
+          <button type="button" class="edit-btn" id="diagramEditBtn" hidden aria-pressed="false">עריכה</button>
+          <button type="button" class="edit-btn" id="lomdaResetBtn" hidden>התחל מחדש</button>
           <button type="button" class="sugya-tab tab-sound" id="soundToggle" title="צלילים" aria-pressed="true">🔊</button>
         </div>
       </div>
@@ -3236,9 +3247,6 @@
         <i class="tag deot">דעות</i>
         <i class="tag maase">מעשה</i>
         <i class="tag halacha">הלכה</i>
-      </div>
-      <div class="sheet-tools" id="sheetTools">
-        <button type="button" class="print-btn" id="printFlowBtn">הדפסת מהלך</button>
       </div>
       <div class="gemara" id="sugyaGemara"></div>
       <div class="quiz" id="sugyaRashi" hidden></div>
@@ -3392,7 +3400,7 @@
   <script src="data/kiddushin-words.js?v=20261207b"></script>
   <script src="data/sugya-diagrams.js?v=20261207e"></script>
   <script src="data/kiddushin-lomda.js?v=20261207g"></script>
-  <script src="lomda.js?v=20261207g"></script>
+  <script src="lomda.js?v=20261208a"></script>
   <script>
 const STORE_KEY_BASE = "kiddushin-daf-zones-v5";
 const CONTENT_KEY_BASE = "kiddushin-content-v1";
@@ -7711,6 +7719,21 @@ function updateSugyaTeacherTools() {
   addBtn.hidden = !canAdd;
   editBtn.textContent = "עריכה";
   addBtn.textContent = "הוספת שאלות";
+  const flowBtn = document.getElementById("printFlowBtn");
+  const showAllBtn = document.getElementById("diagramShowAllBtn");
+  const diagramPrint = document.getElementById("printDiagramBtn");
+  const diagramEdit = document.getElementById("diagramEditBtn");
+  const resetBtn = document.getElementById("lomdaResetBtn");
+  const lomdaOn = which === "quiz" && openLayer === "gemara" && window.KIDDUSHIN_LOMDA && KIDDUSHIN_LOMDA[quizSugya] && KIDDUSHIN_LOMDA[quizSugya].length;
+  if (flowBtn) flowBtn.hidden = which !== "gemara";
+  if (showAllBtn) showAllBtn.hidden = which !== "diagram";
+  if (diagramPrint) diagramPrint.hidden = which !== "diagram";
+  if (diagramEdit) {
+    diagramEdit.hidden = which !== "diagram";
+    diagramEdit.textContent = diagramEditing ? "סיום עריכה" : "עריכה";
+    diagramEdit.setAttribute("aria-pressed", String(diagramEditing));
+  }
+  if (resetBtn) resetBtn.hidden = !lomdaOn;
 }
 let diagramShown = 0;
 let diagramEditing = false;
@@ -7895,6 +7918,7 @@ function diagramToggleEdit() {
   if (diagramEditing && model) diagramShown = diagramMaxStep(model);
   else { diagramShown = 0; diagramSelected = ""; }
   renderDiagram(true);
+  if (typeof updateSugyaTeacherTools === "function") updateSugyaTeacherTools();
 }
 function diagramAdd() {
   const model = diagramModel();
@@ -8184,6 +8208,12 @@ window.addEventListener("afterprint", function () {
   document.body.classList.remove("print-flow", "print-diagram");
 });
 document.getElementById("printFlowBtn").addEventListener("click", printFlowSheet);
+document.getElementById("printDiagramBtn").addEventListener("click", printDiagramSheet);
+document.getElementById("diagramShowAllBtn").addEventListener("click", diagramShowAll);
+document.getElementById("diagramEditBtn").addEventListener("click", diagramToggleEdit);
+document.getElementById("lomdaResetBtn").addEventListener("click", function () {
+  if (typeof window.resetCurrentLomda === "function") window.resetCurrentLomda();
+});
 function highlightDiagramRow(row) {
   document.querySelectorAll("#sugyaGemara .row").forEach(function (el) {
     el.classList.toggle("is-diagram-hit", Number(el.getAttribute("data-row")) === row);
@@ -8860,11 +8890,6 @@ function renderDiagram(keepShown) {
     button.addEventListener("click", function (e) { e.stopPropagation(); fn(); });
     return button;
   }
-  actions.appendChild(barBtn("הצג הכול", diagramShowAll));
-  actions.appendChild(barBtn("הדפסת תרשים", printDiagramSheet));
-  const editBtn = barBtn(diagramEditing ? "סיום עריכה" : "עריכה", diagramToggleEdit);
-  editBtn.setAttribute("aria-pressed", String(diagramEditing));
-  actions.appendChild(editBtn);
   if (diagramEditing) {
     actions.appendChild(barBtn("תיבה חדשה", diagramAdd));
     actions.appendChild(barBtn("שכפול", diagramDuplicate));
@@ -8946,8 +8971,6 @@ function setSugyaTab(which) {
   const modal = document.querySelector("#sugyaOverlay .sugya-modal");
   if (modal) modal.classList.remove("is-mef");
   document.getElementById("tagLegend").hidden = !(which === "gemara" || which === "tosafot");
-  const sheetTools = document.getElementById("sheetTools");
-  if (sheetTools) sheetTools.hidden = which !== "gemara";
   if (which === "gemara") requestAnimationFrame(function () { requestAnimationFrame(fitSugyaType); });
   else if (which === "rashi" || which === "tosafot") renderMefarshim(which);
   else if (which === "quiz") {

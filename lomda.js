@@ -100,25 +100,14 @@
     });
   }
 
-  function bar() {
-    return "<div class=\"lomda-bar\"><span class=\"lomda-spacer\"></span>" +
-      "<button type=\"button\" class=\"lomda-fs\" id=\"lomdaFs\">מסך מלא</button>" +
-      "<button type=\"button\" class=\"lomda-reset\" id=\"lomdaReset\">התחל מחדש</button></div>";
+  function resetUnit() {
+    var id = sugyaId();
+    if (!window.confirm("להתחיל מחדש את הלומדה של הסוגיה הזו?\nהתשובות שלה יימחקו. שאר הסוגיות לא ישתנו.")) return;
+    delete S.units[id];
+    save();
+    renderLomda();
   }
-  function bindBar() {
-    var fs = $("lomdaFs");
-    if (fs) fs.onclick = function () {
-      if (typeof setFullscreen === "function" && typeof isFullscreenView === "function") setFullscreen(!isFullscreenView());
-    };
-    var rs = $("lomdaReset");
-    if (rs) rs.onclick = function () {
-      var id = sugyaId();
-      if (!window.confirm("להתחיל מחדש את הלומדה של הסוגיה הזו?\nהתשובות שלה יימחקו. שאר הסוגיות לא ישתנו.")) return;
-      delete S.units[id];
-      save();
-      renderLomda();
-    };
-  }
+  window.resetCurrentLomda = resetUnit;
   function crumb(q) {
     var u = unit();
     var n = list(sugyaId()).length;
@@ -158,10 +147,9 @@
     var q = items[u.qi];
     if (!q) { u.phase = "sum"; return renderSum(); }
     var a = rec(q);
-    $("sugyaLomda").innerHTML = bar() + "<article class=\"lomda-card\">" + crumb(q) + quoteHTML(q) +
+    $("sugyaLomda").innerHTML = "<article class=\"lomda-card\">" + crumb(q) + quoteHTML(q) +
       "<p class=\"lomda-q\">" + esc(q.q) + "</p><div id=\"lomdaBody\"></div><div class=\"lomda-nav\" id=\"lomdaAct\"></div>" +
       "<div id=\"lomdaFb\"></div>" + nav(!!a.done) + "</article>";
-    bindBar();
     bindNav(q);
     var fn = { mc: qMC, tf: qMC, bank: qBank, match: qMatch, sort: qSort, order: qOrder, open: qOpen, fill: qFill }[q.k];
     if (fn) fn(q, a, $("lomdaBody"), $("lomdaAct"));
@@ -424,7 +412,7 @@
     var u = unit();
     u.phase = "sum";
     var bad = missed(id);
-    var h = bar() + "<article class=\"lomda-card\">" + crumb(null) + "<p class=\"lomda-q\">סיימתם את שאלות הסוגיה.</p>";
+    var h = "<article class=\"lomda-card\">" + crumb(null) + "<p class=\"lomda-q\">סיימתם את שאלות הסוגיה.</p>";
     if (!bad.length) h += "<p class=\"lomda-sub\">אפשר לעבור שוב עם «התחל מחדש», או לחזור לשאלה וללחוץ «נסו שוב».</p>";
     else {
       h += "<p class=\"lomda-sub\">אלה שאלות שכדאי לחזור עליהן. לחצו, ואז «נסו שוב».</p><ol class=\"lomda-miss\">" +
@@ -435,7 +423,6 @@
     }
     h += "<div class=\"lomda-nav\"><button type=\"button\" class=\"lomda-prev\" id=\"lomdaBack\">חזרה לשאלות</button></div></article>";
     $("sugyaLomda").innerHTML = h;
-    bindBar();
     $("lomdaBack").onclick = function () { u.phase = "q"; u.qi = 0; save(); renderLomda(); };
     $("sugyaLomda").querySelectorAll("[data-i]").forEach(function (b) {
       b.onclick = function () { u.phase = "q"; u.qi = +b.getAttribute("data-i"); save(); renderLomda(); };
