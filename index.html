@@ -2,6 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8" />
+  <link rel="icon" href="data:,">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>סוגיות קידושין על הדף · כיבוד אב, שכר מצווה, ייחוד</title>
   <script src="data/lexicon.js?v=20261207b"></script>
@@ -2491,6 +2492,24 @@
       cursor: pointer;
     }
     .dropzone.is-over { background: rgba(201, 162, 39, 0.2); }
+    html:not(.teacher) .yt-row,
+    html:not(.teacher) .dropzone,
+    html:not(.teacher) .kind-pick,
+    html:not(.teacher) .aid-del { display: none !important; }
+    html.is-signed-in #switchUserBtn { display: inline-flex !important; }
+    .yh-offline {
+      position: fixed; z-index: 145; top: 0; left: 0; right: 0;
+      background: #5a4718; color: #fff8dc;
+      text-align: center; font-weight: 800; padding: 8px 12px;
+    }
+    .aid-html-frame {
+      width: min(960px, 94vw);
+      height: min(78vh, 820px);
+      border: 0;
+      background: #fff;
+      border-radius: 12px;
+    }
+    .aid-local-note { display: block; font-size: 0.75rem; font-weight: 800; color: #8a5a12; }
     .save-box {
       display: flex;
       flex-wrap: wrap;
@@ -2998,97 +3017,21 @@
       <h2>סוגיות קידושין על הדף</h2>
       <div class="login-panel" id="panelLogin">
         <p class="login-sub">כניסת מורה</p>
-        <div class="form-group">
-          <label for="loginUser">שם משתמש</label>
-          <input id="loginUser" type="text" dir="ltr" autocomplete="username" placeholder="Username" />
-        </div>
-        <div class="form-group">
-          <label for="loginPin">סיסמה</label>
-          <input id="loginPin" type="password" dir="ltr" inputmode="numeric" maxlength="4" autocomplete="current-password" placeholder="••••" />
-        </div>
         <p class="login-err" id="loginErr"></p>
-        <button type="button" class="primary-btn" id="loginGo">כניסה</button>
-        <div class="login-links">
-          <button type="button" id="openRegister">מורה חדש? הירשם</button>
-          <button type="button" id="openForgotUser">שחזור שם משתמש</button>
-          <button type="button" id="openForgotPin">שחזור סיסמה</button>
-        </div>
-      </div>
-      <div class="login-panel" id="panelRegister" hidden>
-        <p class="login-sub">הרשמת מורה</p>
-        <div class="form-group"><label for="regName">שם מלא</label><input id="regName" type="text" autocomplete="off" /></div>
-        <div class="form-group"><label for="regUser">שם משתמש באנגלית</label><input id="regUser" type="text" dir="ltr" autocomplete="off" /></div>
-        <div class="form-group"><label for="regPin">סיסמה בת 4 ספרות</label><input id="regPin" type="password" dir="ltr" inputmode="numeric" maxlength="4" autocomplete="new-password" /></div>
-        <div class="form-group"><label for="regQuestion">שאלת שחזור</label><select id="regQuestion"></select></div>
-        <div class="form-group"><label for="regAnswer">תשובה</label><input id="regAnswer" type="text" autocomplete="off" /></div>
-        <p class="login-err" id="regErr"></p>
-        <button type="button" class="primary-btn" id="regGo">הירשם</button>
-        <div class="login-links"><button type="button" id="regBack">חזרה לכניסה</button></div>
-      </div>
-      <div class="login-panel" id="panelForgotUser" hidden>
-        <p class="login-sub">שחזור שם משתמש</p>
-        <div class="form-group"><label for="fuName">שם מלא</label><input id="fuName" type="text" autocomplete="off" /></div>
-        <div class="form-group"><label for="fuAnswer">או תשובת השחזור</label><input id="fuAnswer" type="text" autocomplete="off" /></div>
-        <p class="login-err" id="fuErr"></p>
-        <p class="login-ok" id="fuOk"></p>
-        <button type="button" class="primary-btn" id="fuGo">חפש</button>
-        <div class="login-links"><button type="button" id="fuBack">חזרה לכניסה</button></div>
-      </div>
-      <div class="login-panel" id="panelForgotPin" hidden>
-        <p class="login-sub">שחזור סיסמה</p>
-        <div class="form-group"><label for="fpUser">שם משתמש</label><input id="fpUser" type="text" dir="ltr" autocomplete="off" /></div>
-        <button type="button" class="ghost-btn" id="fpLoadQ" style="color:#1c140c;border-color:#c9a227;margin-bottom:10px">הצג שאלת שחזור</button>
-        <p id="fpQuestion" style="margin:0 0 10px;font-weight:700;text-align:right"></p>
-        <div class="form-group"><label for="fpAnswer">תשובה</label><input id="fpAnswer" type="text" autocomplete="off" /></div>
-        <div class="form-group"><label for="fpPin">סיסמה חדשה</label><input id="fpPin" type="password" dir="ltr" inputmode="numeric" maxlength="4" autocomplete="new-password" /></div>
-        <p class="login-err" id="fpErr"></p>
-        <p class="login-ok" id="fpOk"></p>
-        <button type="button" class="primary-btn" id="fpGo">עדכן סיסמה</button>
-        <div class="login-links"><button type="button" id="fpBack">חזרה לכניסה</button></div>
+        <button type="button" class="primary-btn" id="loginGo">כניסה עם Google</button>
       </div>
     </div>
   </div>
   <div class="admin-gate" id="adminGate">
     <div class="admin-shell">
-      <div id="adminLoginBox">
-        <div class="admin-head">
-          <h2>כניסת מנהל</h2>
-          <button type="button" class="ghost-btn" id="adminCancel" style="color:#1c140c;border-color:#c9a227">סגור</button>
-        </div>
-        <div class="admin-section">
-          <div class="form-group" style="margin:0 0 10px;text-align:right">
-            <label for="adminUser">שם משתמש</label>
-            <input id="adminUser" type="text" dir="ltr" autocomplete="off" />
-          </div>
-          <div class="form-group" style="margin:0 0 10px;text-align:right">
-            <label for="adminPin">סיסמה</label>
-            <input id="adminPin" type="password" dir="ltr" inputmode="numeric" maxlength="4" autocomplete="off" />
-          </div>
-          <p class="login-err" id="adminErr"></p>
-          <button type="button" class="primary-btn" id="adminGo" style="width:100%">כניסה לניהול</button>
-        </div>
-      </div>
-      <div id="adminManageBox" hidden>
+      <div id="adminManageBox">
         <div class="admin-head">
           <h2>פאנל ניהול</h2>
           <button type="button" class="ghost-btn" id="adminClose" style="color:#1c140c;border-color:#c9a227;background:#fff8dc">יציאה</button>
         </div>
         <div class="admin-section">
-          <h3>פרטי מנהל מערכת</h3>
-          <input id="adminNewUser" type="text" dir="ltr" autocomplete="off" placeholder="שם משתמש מנהל" />
-          <input id="adminNewPin" type="password" dir="ltr" inputmode="numeric" maxlength="4" autocomplete="new-password" placeholder="סיסמה חדשה 4 ספרות" />
-          <button type="button" class="ghost-btn" id="adminSaveAuth" style="color:#1c140c;border-color:#c9a227;background:#fff8dc">שמור פרטי מנהל</button>
-        </div>
-        <div class="admin-section">
-          <h3>הוספת מורה</h3>
-          <input id="newName" type="text" autocomplete="off" placeholder="שם מלא" />
-          <input id="newUser" type="text" dir="ltr" autocomplete="off" placeholder="username באנגלית" />
-          <input id="newPin" type="password" dir="ltr" inputmode="numeric" maxlength="4" autocomplete="new-password" placeholder="סיסמה 4 ספרות" />
-          <button type="button" class="ghost-btn" id="addUserBtn" style="color:#1c140c;border-color:#c9a227;background:#fff8dc">הוסף מורה</button>
-        </div>
-        <div class="admin-section">
-          <h3>מורים רשומים</h3>
-          <div class="user-list" id="userList"></div>
+          <h3>שמירה באתר</h3>
+          <p>מפתח הגיטהאב נמצא בלשונית העזרים, ומוצג רק לבעל החשבון.</p>
         </div>
       </div>
     </div>
@@ -3394,7 +3337,8 @@
   <script src="vendor/pdfjs/pdf.min.js"></script>
   <script src="pdf-sheets.js?v=20261109"></script>
   <script src="notes.js?v=20261111c"></script>
-  <script src="accounts.js"></script>
+  <script src="yh-firebase-config.js"></script>
+  <script src="yh-auth.js"></script>
   <script src="store.js"></script>
   <script src="data/kiddushin-sugyot.js?v=20261207b"></script>
   <script src="data/kiddushin-words.js?v=20261207b"></script>
@@ -3406,7 +3350,8 @@ const STORE_KEY_BASE = "kiddushin-daf-zones-v5";
 const CONTENT_KEY_BASE = "kiddushin-content-v1";
 const MASTERY_KEY_BASE = "kiddushin-mastery-v1";
 function currentUsername() {
-  return (window.TefillinAccounts && TefillinAccounts.session()) || "";
+  var u = window.YHAccounts && YHAccounts.user && YHAccounts.user();
+  return (u && u.uid) || "";
 }
 function zonesKey() { return STORE_KEY_BASE + ":" + (currentUsername() || "_guest"); }
 function contentKey() { return CONTENT_KEY_BASE + ":" + (currentUsername() || "_guest"); }
@@ -4152,6 +4097,8 @@ const GLOSS_EXTRA = [
 ];
 
 const SUGYOT = window.KIDDUSHIN.sugyot;
+window.YH_SITE = "kiddushin";
+window.YH_SUGYA_IDS = SUGYOT;
 
 // לשון המפרשים: רש״י ותוספות, מנחות לד:–לז:
 // המקור: ספריא. הלשון קוצרה לצורך הוראה; קיצור מסומן ב־…
@@ -6689,7 +6636,8 @@ function closeSugya() {
 const SOUND_KEY = "kiddushin-sound-v1";
 const MASTERY_KEY = MASTERY_KEY_BASE;
 
-let soundOn = localStorage.getItem(SOUND_KEY) !== "off";
+let soundOn = true;
+try { soundOn = localStorage.getItem(SOUND_KEY) !== "off"; } catch (e) { soundOn = true; }
 let audioCtx = null;
 function tone(freq, start, dur, type, peak) {
   if (!soundOn) return;
@@ -6719,7 +6667,7 @@ function playWin() {
 }
 function setSoundOn(on) {
   soundOn = on;
-  localStorage.setItem(SOUND_KEY, on ? "on" : "off");
+  try { localStorage.setItem(SOUND_KEY, on ? "on" : "off"); } catch (e) {}
   const btn = document.getElementById("soundToggle");
   if (btn) {
     btn.setAttribute("aria-pressed", String(on));
@@ -12844,7 +12792,6 @@ function asset(url) {
 }
 var aidRole = "עזרים";
 var pendingFiles = [];
-var sessionItems = [];
 var aidPan = null;
 var aidZoom = 1;
 var viewingAid = null;
@@ -12952,9 +12899,6 @@ function setAidZoom(next) {
   }
   var readout = document.getElementById("aidZoomReadout");
   if (readout) readout.textContent = Math.round(aidZoom * 100) + "%";
-}
-function materialsUrl() {
-  return "/api/materials?sugya=" + encodeURIComponent(quizSugya || "a");
 }
 function closeAidShow() {
   var stage = document.getElementById("aidShowStage");
@@ -13104,10 +13048,16 @@ function openAidLinkOrLomda(row) {
   showToast("אין קובץ או קישור ללומדה");
   return true;
 }
+window.addEventListener("message", function (event) {
+  var data = event.data;
+  if (!data || (data.type !== "aid-html-close" && data !== "aid-html-close")) return;
+  var frame = document.querySelector("#aidShowStage iframe.aid-html-frame");
+  if (!frame || event.source !== frame.contentWindow) return;
+  closeAidShow();
+});
 function addUrlAid(type, titleSel, urlSel) {
-  var user = currentUser();
-  if (!user) {
-    showToast("צריך להתחבר כמורה");
+  if (!isOwner() || !window.YHAccounts || !YHAccounts.user()) {
+    showToast("צריך להתחבר");
     return;
   }
   if (!quizSugya) {
@@ -13120,31 +13070,18 @@ function addUrlAid(type, titleSel, urlSel) {
     return;
   }
   var title = String(document.getElementById(titleSel).value || "").trim() || urlHost(url) || (type === "lomda" ? "לומדה" : "קישור");
-  var item = {
-    id: type + "-" + user + "-" + Date.now(),
-    username: user,
+  YHAccounts.addAid("kiddushin", {
     name: title,
     role: type === "lomda" ? "לומדות" : "עזרים",
     kind: type === "lomda" ? "לומדה" : "קישור לאתר",
     type: type,
     url: url,
-    sugya: quizSugya,
-    personal: true
-  };
-  writeLocalLinks(readLocalLinks().concat([item]));
-  document.getElementById(urlSel).value = "";
-  document.getElementById(titleSel).value = "";
-  sessionItems.push(item);
-  var save = window.TefillinAccounts ? TefillinAccounts.saveFile(item) : Promise.resolve();
-  save.then(function () {
-    if (isAdmin() && window.TefillinStore && TefillinStore.canSave() && TefillinStore.addUrlItem) {
-      return TefillinStore.addUrlItem(quizSugya, url, title, type).catch(function () {});
-    }
-  }).then(function () {
+    sugya: quizSugya
+  }).then(function (item) {
+    if (!item) return;
+    document.getElementById(urlSel).value = "";
+    document.getElementById(titleSel).value = "";
     showToast("נשמר");
-    renderAids();
-  }).catch(function () {
-    showToast("נשמר במכשיר");
     renderAids();
   });
 }
@@ -13157,6 +13094,7 @@ function openAid(row) {
   stage.innerHTML = "";
   stage.classList.toggle("is-quote", row.type === "quote");
   syncPrintButton(row);
+  var sheet = null;
   if (row.type === "quote") {
     aidZoom = 1;
     var board = document.createElement("div");
@@ -13191,6 +13129,15 @@ function openAid(row) {
     if (row.poster) video.poster = row.poster;
     video.src = row.file;
     stage.appendChild(video);
+  } else if (row.type === "html") {
+    var htmlFrame = document.createElement("iframe");
+    htmlFrame.className = "aid-html-frame";
+    htmlFrame.title = row.name || "עזר";
+    var trustedBuiltin = !row.personal && !row.firestore && !row.browserOnly && !row.html && row.file;
+    if (!trustedBuiltin) htmlFrame.setAttribute("sandbox", "allow-scripts");
+    if (row.html) htmlFrame.srcdoc = row.html;
+    else if (row.file) htmlFrame.src = row.file;
+    stage.appendChild(htmlFrame);
   } else {
     var page = document.createElement("div");
     page.className = "aid-page";
@@ -13204,16 +13151,20 @@ function openAid(row) {
     page.style.transform = "scale(" + aidZoom + ")";
     stage.appendChild(page);
     bindAidPan(page);
+    sheet = page;
   }
   document.getElementById("aidShow").classList.add("is-open");
   if (typeof syncOverlayLock === "function") syncOverlayLock();
-  mountAidNotes(row, page);
+  mountAidNotes(row, sheet);
 }
 function currentUser() {
-  return window.TefillinAccounts ? TefillinAccounts.session() : "";
+  return currentUsername();
+}
+function isOwner() {
+  return !!(window.YHAccounts && YHAccounts.isOwner && YHAccounts.isOwner());
 }
 function isAdmin() {
-  return !!(window.TefillinAccounts && TefillinAccounts.isAdmin(currentUser()));
+  return isOwner();
 }
 function hydratePersonal(row) {
   var out = {};
@@ -13221,45 +13172,22 @@ function hydratePersonal(row) {
   if (row.pages && row.pages.length && typeof row.pages[0] !== "string") {
     out.pages = row.pages.map(function (blob) { return URL.createObjectURL(blob); });
   }
-  if (row.fileBlob instanceof Blob) {
+  if (row.fileBlob instanceof Blob && !out.file) {
     out.file = URL.createObjectURL(row.fileBlob);
   }
   out.personal = true;
   return out;
 }
-function fillQuestionSelect(sel) {
-  if (!sel) return;
-  sel.innerHTML = "";
-  TefillinAccounts.QUESTIONS.forEach(function (q) {
-    var opt = document.createElement("option");
-    opt.value = q;
-    opt.textContent = q;
-    sel.appendChild(opt);
-  });
-}
-function showAuthPanel(id) {
-  ["panelLogin", "panelRegister", "panelForgotUser", "panelForgotPin"].forEach(function (name) {
-    var el = document.getElementById(name);
-    if (el) el.hidden = name !== id;
-  });
-}
-function setTeacherMode(on) {
-  window.TEACHER_MODE = !!on;
-  document.documentElement.classList.toggle("teacher", !!on);
-}
-
 function migrateLegacyZonesToUser() {
   if (!currentUsername()) return;
-  if (localStorage.getItem(zonesKey())) return;
-  const legacy = localStorage.getItem("kiddushin-daf-zones-v5")
-    || localStorage.getItem("kiddushin-daf-zones-v4")
-    || localStorage.getItem("kiddushin-daf-zones-v3");
-  if (!legacy) return;
   try {
+    if (localStorage.getItem(zonesKey())) return;
+    const legacy = localStorage.getItem("kiddushin-daf-zones-v5")
+      || localStorage.getItem("kiddushin-daf-zones-v4")
+      || localStorage.getItem("kiddushin-daf-zones-v3");
+    if (!legacy) return;
     const parsed = JSON.parse(legacy);
-    if (Array.isArray(parsed) && parsed.length) {
-      localStorage.setItem(zonesKey(), legacy);
-    }
+    if (Array.isArray(parsed) && parsed.length) localStorage.setItem(zonesKey(), legacy);
   } catch (e) {}
 }
 
@@ -13274,20 +13202,36 @@ function reloadUserWorkspace() {
   if (typeof renderPageChrome === "function") renderPageChrome();
   else if (typeof goToPage === "function") goToPage(pageIndex);
 }
-function enterApp(name, pin) {
-  if (TefillinAccounts.isAdmin(name)) {
-    showToast("המנהל נכנס רק מאייקון המפתח");
-    return;
-  }
-  sessionItems = [];
-  TefillinAccounts.setSession(name);
-  TefillinAccounts.setRemember(name, pin);
+function syncSignedIn(on) {
+  document.documentElement.classList.toggle("is-signed-in", !!on);
+}
+window.YHAdoptLocalUser = function (username) {
+  var uid = currentUsername();
+  if (!uid || !username) return;
+  ["kiddushin-daf-zones-v5:", "kiddushin-content-v1:", "kiddushin-mastery-v1:", "kiddushin-word-dict-v1:", "kiddushin-migration-version:"].forEach(function (base) {
+    try {
+      var from = localStorage.getItem(base + username);
+      if (from && !localStorage.getItem(base + uid)) localStorage.setItem(base + uid, from);
+    } catch (e) {}
+  });
+};
+window.YH_AFTER_MIGRATE = function () {
+  reloadUserWorkspace();
+  if (typeof renderAids === "function") renderAids();
+};
+function setTeacherMode(on) {
+  window.TEACHER_MODE = !!on;
+  document.documentElement.classList.toggle("teacher", !!on);
+}
+function enterApp() {
+  var user = window.YHAccounts && YHAccounts.user && YHAccounts.user();
+  if (!user) return;
   document.getElementById("loginGate").classList.remove("is-open");
-  document.getElementById("loginErr").textContent = "";
-  document.getElementById("loginPin").value = "";
-  var user = TefillinAccounts.getUser(name);
-  document.getElementById("userChip").textContent = (user && user.name) ? user.name : name;
-  setTeacherMode(true);
+  var err = document.getElementById("loginErr");
+  if (err) err.textContent = "";
+  document.getElementById("userChip").textContent = user.name || user.email || "";
+  syncSignedIn(true);
+  setTeacherMode(isOwner());
   reloadUserWorkspace();
   if (window.PageNotes) PageNotes.onAuthChange();
   if (!sessionStorage.getItem("kiddushin-welcome-seen")) {
@@ -13302,138 +13246,29 @@ function enterApp(name, pin) {
     }
   } catch (e) {}
   if (typeof syncOverlayLock === "function") syncOverlayLock();
+  if (isOwner() && window.YHAccounts && YHAccounts.offerMigration) {
+    YHAccounts.offerMigration();
+  }
+  if (typeof renderSaveBox === "function") renderSaveBox();
 }
 function showLogin(clearSession) {
-  sessionItems = [];
-  if (clearSession && window.TefillinAccounts) TefillinAccounts.setSession("");
+  if (clearSession && window.YHAccounts && YHAccounts.signOut) YHAccounts.signOut();
   if (window.PageNotes) PageNotes.onAuthChange();
   setTeacherMode(false);
+  syncSignedIn(false);
   document.getElementById("userChip").textContent = "";
   document.getElementById("loginGate").classList.add("is-open");
-  document.getElementById("loginErr").textContent = "";
-  document.getElementById("loginPin").value = "";
-  var mem = TefillinAccounts.remember();
-  if (mem && mem.username && !TefillinAccounts.isAdmin(mem.username)) {
-    document.getElementById("loginUser").value = mem.username;
-  } else {
-    document.getElementById("loginUser").value = "";
-  }
-  showAuthPanel("panelLogin");
+  var err = document.getElementById("loginErr");
+  if (err) err.textContent = "";
   if (typeof syncOverlayLock === "function") syncOverlayLock();
 }
-function tryTeacherLogin() {
-  var name = document.getElementById("loginUser").value.trim();
-  var pin = document.getElementById("loginPin").value.trim();
-  var err = document.getElementById("loginErr");
-  if (!TefillinAccounts.validUser(name)) {
-    err.textContent = "שם משתמש באנגלית";
-    return false;
-  }
-  if (!TefillinAccounts.validPin(pin)) {
-    err.textContent = "סיסמה בת 4 ספרות";
-    return false;
-  }
-  if (TefillinAccounts.isAdmin(name)) {
-    err.textContent = "כניסת מנהל רק מאייקון המפתח";
-    return false;
-  }
-  var user = TefillinAccounts.findUser(name, pin);
-  if (!user || user.admin) {
-    err.textContent = "שם משתמש או סיסמה שגויים";
-    document.getElementById("loginPin").value = "";
-    return false;
-  }
-  enterApp(user.username, pin);
-  return true;
-}
-function renderUserList() {
-  var list = document.getElementById("userList");
-  list.innerHTML = "";
-  var teachers = TefillinAccounts.teachers();
-  if (!teachers.length) {
-    list.innerHTML = "<p style='margin:0;opacity:.7'>אין מורים רשומים עדיין.</p>";
-    return;
-  }
-  teachers.forEach(function (user) {
-    var row = document.createElement("div");
-    row.className = "user-row";
-    var label = document.createElement("span");
-    label.appendChild(document.createTextNode((user.name || "") + " "));
-    var meta = document.createElement("span");
-    meta.className = "user-meta";
-    meta.dir = "ltr";
-    meta.textContent = user.username;
-    label.appendChild(meta);
-    row.appendChild(label);
-    var tools = document.createElement("div");
-    tools.className = "admin-tools";
-    var reset = document.createElement("button");
-    reset.type = "button";
-    reset.className = "ghost-btn";
-    reset.style.cssText = "color:#1c140c;border-color:#c9a227";
-    reset.textContent = "אפס סיסמה";
-    reset.onclick = function () {
-      var pin = prompt("סיסמה חדשה בת 4 ספרות עבור " + (user.name || user.username));
-      if (!pin) return;
-      try {
-        TefillinAccounts.resetPin(user.username, pin);
-        showToast("הסיסמה עודכנה");
-      } catch (err) {
-        showToast("סיסמה חייבת להיות 4 ספרות");
-      }
-    };
-    var del = document.createElement("button");
-    del.type = "button";
-    del.className = "ghost-btn";
-    del.style.cssText = "color:#8a1c1c;border-color:#c9a227";
-    del.textContent = "מחק";
-    del.onclick = function () {
-      if (!confirm("למחוק את המורה " + (user.name || user.username) + "?")) return;
-      TefillinAccounts.removeUser(user.username);
-      renderUserList();
-    };
-    tools.appendChild(reset);
-    tools.appendChild(del);
-    row.appendChild(tools);
-    list.appendChild(row);
-  });
-}
-function showAdminManage() {
-  document.getElementById("loginGate").classList.add("is-open");
-  document.getElementById("adminLoginBox").hidden = true;
-  document.getElementById("adminManageBox").hidden = false;
-  document.getElementById("adminErr").textContent = "";
-  document.getElementById("adminNewUser").value = TefillinAccounts.ADMIN_USER;
-  document.getElementById("adminNewPin").value = "";
-  renderUserList();
+function openAdmin() {
+  if (!isAdmin()) return;
+  document.getElementById("adminGate").classList.add("is-open");
+  if (typeof syncOverlayLock === "function") syncOverlayLock();
 }
 function closeAdmin() {
   document.getElementById("adminGate").classList.remove("is-open");
-  document.getElementById("adminLoginBox").hidden = false;
-  document.getElementById("adminManageBox").hidden = true;
-  document.getElementById("adminErr").textContent = "";
-  document.getElementById("adminUser").value = "";
-  document.getElementById("adminPin").value = "";
-  if (typeof syncOverlayLock === "function") syncOverlayLock();
-}
-function unlockAdmin(name, pin) {
-  var user = TefillinAccounts.findUser(name, pin);
-  if (!user || !user.admin) return false;
-  TefillinAccounts.setAdminRemember(user.username, pin);
-  TefillinAccounts.setSession("");
-  if (window.PageNotes) PageNotes.onAuthChange();
-  setTeacherMode(false);
-  document.getElementById("userChip").textContent = "";
-  showAdminManage();
-  return true;
-}
-function openAdmin() {
-  document.getElementById("adminGate").classList.add("is-open");
-  document.getElementById("adminUser").value = "";
-  document.getElementById("adminPin").value = "";
-  document.getElementById("adminErr").textContent = "";
-  document.getElementById("adminLoginBox").hidden = false;
-  document.getElementById("adminManageBox").hidden = true;
   if (typeof syncOverlayLock === "function") syncOverlayLock();
 }
 function renderSaveBox() {
@@ -13492,21 +13327,6 @@ function youtubeIdFromUrl(url) {
   }
   return "";
 }
-function readLocalLinks() {
-  try { return JSON.parse(localStorage.getItem(ytStorageKey()) || "[]"); } catch (e) { return []; }
-}
-function writeLocalLinks(list) {
-  try { localStorage.setItem(ytStorageKey(), JSON.stringify(list)); } catch (e) {}
-}
-function quoteStorageKey() {
-  return "kiddushin-quotes:" + (currentUsername() || "_guest");
-}
-function readLocalQuotes() {
-  try { return JSON.parse(localStorage.getItem(quoteStorageKey()) || "[]"); } catch (e) { return []; }
-}
-function writeLocalQuotes(list) {
-  try { localStorage.setItem(quoteStorageKey(), JSON.stringify(list)); } catch (e) {}
-}
 function normalizeQuoteText(raw) {
   return String(raw || "").replace(/\u00a0/g, " ").replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
 }
@@ -13530,9 +13350,8 @@ function quoteBaseSize(text) {
   return 28;
 }
 function projectQuote() {
-  var user = currentUser();
-  if (!user) {
-    showToast("צריך להתחבר כמורה");
+  if (!isOwner() || !window.YHAccounts || !YHAccounts.user()) {
+    showToast("צריך להתחבר");
     return;
   }
   if (!quizSugya) {
@@ -13544,36 +13363,40 @@ function projectQuote() {
     showToast("הדביקו פסוק או טקסט");
     return;
   }
-  var existing = readLocalQuotes().filter(function (row) {
-    return row.sugya === quizSugya && normalizeQuoteText(row.text) === text;
-  })[0];
-  var item = existing || {
-    id: "q-" + user + "-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7),
-    username: user,
-    name: quoteTitleFrom(text, document.getElementById("quoteTitle").value),
-    role: "עזרים",
-    kind: "ציטוט",
-    type: "quote",
-    text: text,
-    sugya: quizSugya,
-    personal: true
-  };
-  if (!existing) {
-    writeLocalQuotes(readLocalQuotes().concat([item]));
-    sessionItems.push(item);
-  }
-  document.getElementById("quoteText").value = "";
-  document.getElementById("quoteTitle").value = "";
-  renderAids();
-  openAid(item);
+  YHAccounts.listAids("kiddushin", { sugya: quizSugya }).then(function (rows) {
+    var existing = (rows || []).filter(function (row) {
+      return row.type === "quote" && normalizeQuoteText(row.text) === text;
+    })[0];
+    if (existing) {
+      document.getElementById("quoteText").value = "";
+      document.getElementById("quoteTitle").value = "";
+      renderAids();
+      openAid(existing);
+      return;
+    }
+    return YHAccounts.addAid("kiddushin", {
+      name: quoteTitleFrom(text, document.getElementById("quoteTitle").value),
+      role: "עזרים",
+      kind: "ציטוט",
+      type: "quote",
+      text: text,
+      sugya: quizSugya
+    }).then(function (item) {
+      if (!item) return;
+      document.getElementById("quoteText").value = "";
+      document.getElementById("quoteTitle").value = "";
+      showToast("נשמר");
+      renderAids();
+      openAid(item);
+    });
+  }).catch(function () { showToast("השמירה נכשלה"); });
 }
 function belongsToCurrent(row) {
   return row && row.sugya === quizSugya;
 }
 function addYoutubeLink(url) {
-  var user = currentUser();
-  if (!user) {
-    showToast("צריך להתחבר כמורה");
+  if (!isOwner() || !window.YHAccounts || !YHAccounts.user()) {
+    showToast("צריך להתחבר");
     return;
   }
   if (!quizSugya) {
@@ -13585,71 +13408,53 @@ function addYoutubeLink(url) {
     showToast("לא זוהה קישור יוטיוב. הדביקו קישור מלא");
     return;
   }
-  if (readLocalLinks().some(function (row) { return row.youtubeId === vid && belongsToCurrent(row); })) {
-    showToast("הסרטון כבר שמור לסוגיא הזו");
-    return;
-  }
-  var item = {
-    id: "yt-" + vid + "-" + Date.now(),
-    username: user,
-    name: "סרטון יוטיוב",
-    role: "סרטונים",
-    kind: "סרטון",
-    type: "youtube",
-    youtubeId: vid,
-    url: "https://www.youtube.com/watch?v=" + vid,
-    sugya: quizSugya,
-    personal: true
-  };
-  writeLocalLinks(readLocalLinks().concat([item]));
-  document.getElementById("ytUrl").value = "";
-  function finish() {
-    showToast("נשמר");
-    openAid(item);
-  }
-  sessionItems.push(item);
-  var save = window.TefillinAccounts ? TefillinAccounts.saveFile(item) : Promise.resolve();
-  save.then(function () {
-    if (isAdmin() && window.TefillinStore && TefillinStore.canSave()) {
-      return TefillinStore.addYoutube(quizSugya, vid, item.name).catch(function () {});
+  YHAccounts.listAids("kiddushin", { sugya: quizSugya }).then(function (rows) {
+    if ((rows || []).some(function (row) { return row.youtubeId === vid; })) {
+      showToast("הסרטון כבר שמור לסוגיא הזו");
+      return;
     }
-  }).then(finish).catch(finish);
+    return YHAccounts.addAid("kiddushin", {
+      name: "סרטון יוטיוב",
+      role: "סרטונים",
+      kind: "סרטון",
+      type: "youtube",
+      youtubeId: vid,
+      url: "https://www.youtube.com/watch?v=" + vid,
+      sugya: quizSugya
+    }).then(function (item) {
+      if (!item) return;
+      document.getElementById("ytUrl").value = "";
+      showToast("נשמר");
+      renderAids();
+      openAid(item);
+    });
+  }).catch(function () { showToast("השמירה נכשלה"); });
 }
 function loadMaterials() {
-  var user = currentUser();
-  function withLocal(items) {
-    items = items ? items.slice().filter(belongsToCurrent) : [];
-    function mergeRow(row) {
+  var registry = fetch(asset("חומרים/רישום.json") + "?v=" + Date.now(), { cache: "no-store" }).then(function (res) {
+    if (!res.ok) throw new Error("registry");
+    return res.json();
+  }).then(function (data) {
+    return (data.items || []).filter(belongsToCurrent);
+  }).catch(function () { return []; });
+  var personal = (window.YHAccounts && YHAccounts.user && YHAccounts.user())
+    ? YHAccounts.listAids("kiddushin", { sugya: quizSugya }).catch(function () { return []; })
+    : Promise.resolve([]);
+  return Promise.all([registry, personal]).then(function (parts) {
+    var items = parts[0].slice();
+    (parts[1] || []).forEach(function (row) {
       if (!belongsToCurrent(row)) return;
-      if (items.some(function (x) { return (x.id && x.id === row.id) || (x.youtubeId && x.youtubeId === row.youtubeId); })) return;
-      items.push(row);
-    }
-    sessionItems.concat(readLocalLinks()).concat(readLocalQuotes()).forEach(mergeRow);
+      if (items.some(function (x) {
+        return (x.id && x.id === row.id) || (row.youtubeId && x.youtubeId === row.youtubeId);
+      })) return;
+      items.push(hydratePersonal(row));
+    });
     items.forEach(function (row) {
       if (row.pages) row.pages = row.pages.map(function (src) { return typeof src === "string" ? asset(src) : src; });
-      if (row.file && typeof row.file === "string") row.file = asset(row.file);
-      if (row.poster && typeof row.poster === "string") row.poster = asset(row.poster);
+      if (row.file && typeof row.file === "string" && !/^(https?:|blob:|data:)/i.test(row.file)) row.file = asset(row.file);
+      if (row.poster && typeof row.poster === "string" && !/^(https?:|blob:|data:)/i.test(row.poster)) row.poster = asset(row.poster);
     });
-    if (!window.TefillinAccounts || !user) return Promise.resolve({ items: items });
-    return TefillinAccounts.userFiles(user).then(function (personal) {
-      personal.forEach(function (row) { mergeRow(hydratePersonal(row)); });
-      return { items: items };
-    }).catch(function () { return { items: items }; });
-  }
-  return fetch(materialsUrl()).then(function (res) {
-    if (!res.ok) throw new Error("api");
-    return res.json();
-  }).catch(function () {
-    return fetch(asset("חומרים/רישום.json")).then(function (res) {
-      if (!res.ok) throw new Error("registry");
-      return res.json();
-    }).then(function (data) {
-      return { items: (data.items || []).filter(belongsToCurrent) };
-    });
-  }).then(function (data) {
-    return withLocal(data && data.items);
-  }).catch(function () {
-    return withLocal([]);
+    return { items: items };
   });
 }
 function renderAids() {
@@ -13712,41 +13517,37 @@ function renderAids() {
       badge.textContent = kindOf(row);
       cap.appendChild(badge);
       cap.appendChild(document.createTextNode(row.name || ""));
-      var del = document.createElement("button");
-      del.className = "aid-del";
-      del.type = "button";
-      del.textContent = "×";
-      del.onclick = function (e) {
-        e.stopPropagation();
-        var done = function () { renderAids(); };
-        if (row.type === "quote") {
-          writeLocalQuotes(readLocalQuotes().filter(function (x) { return x.id !== row.id; }));
-          sessionItems = sessionItems.filter(function (x) { return x.id !== row.id; });
-          done();
-          return;
-        }
-        if (row.youtubeId || row.type === "link" || row.type === "lomda") {
-          writeLocalLinks(readLocalLinks().filter(function (x) { return x.id !== row.id && !(row.youtubeId && x.youtubeId === row.youtubeId); }));
-        }
-        if (row.personal || (row.username && row.username === currentUser())) {
-          if (window.TefillinAccounts) {
-            TefillinAccounts.deleteFile(row.id).then(done).catch(done);
-          } else {
-            done();
+      if (row.browserOnly) {
+        var note = document.createElement("span");
+        note.className = "aid-local-note";
+        note.textContent = "רק בדפדפן הזה";
+        cap.appendChild(note);
+      }
+      if (isOwner()) {
+        var del = document.createElement("button");
+        del.className = "aid-del";
+        del.type = "button";
+        del.textContent = "×";
+        del.onclick = function (e) {
+          e.stopPropagation();
+          var done = function () { renderAids(); };
+          var mine = row.firestore || row.personal || row.browserOnly || row.legacyLocal;
+          if (mine && window.YHAccounts) {
+            YHAccounts.deleteAid(row.id, row.docPath).then(done).catch(done);
+            return;
           }
-          return;
-        }
-        if (isAdmin() && window.TefillinStore && TefillinStore.canSave()) {
-          TefillinStore.removeItem(row).then(done).catch(function () {
-            showToast("המחיקה מהאתר נכשלה");
-            done();
-          });
-          return;
-        }
-        showToast("אפשר למחוק רק עזרים שהוספתם");
-      };
+          if (window.TefillinStore && TefillinStore.canSave()) {
+            TefillinStore.removeItem(row).then(done).catch(function () {
+              showToast("המחיקה מהאתר נכשלה");
+              done();
+            });
+            return;
+          }
+          showToast("אפשר למחוק רק עזרים שהוספתם");
+        };
+        card.appendChild(del);
+      }
       card.appendChild(cap);
-      card.appendChild(del);
       card.onclick = function () { openAid(row); };
       grid.appendChild(card);
     });
@@ -13765,6 +13566,7 @@ function isLomdaFile(f) {
   return type === "text/html" || type.indexOf("zip") !== -1 || /\.(html?|zip)$/i.test(name);
 }
 function askKind(files) {
+  if (!isOwner()) return;
   var list = Array.from(files || []).filter(function (f) {
     var type = (f.type || "").toLowerCase();
     var name = (f.name || "").toLowerCase();
@@ -13778,9 +13580,8 @@ function askKind(files) {
   document.getElementById("kindPick").hidden = false;
 }
 function addFiles(files, kind) {
-  var user = currentUser();
-  if (!user) {
-    showToast("צריך להתחבר כמורה");
+  if (!isOwner() || !window.YHAccounts || !YHAccounts.user()) {
+    showToast("צריך להתחבר");
     return;
   }
   if (!quizSugya) {
@@ -13799,34 +13600,18 @@ function addFiles(files, kind) {
       if (kind !== "לומדה" && isLomdaFile(file)) {
         return Promise.reject(new Error("pick-lomda"));
       }
-      return TefillinAccounts.fileToPages(file, kind === "לומדה" ? { lomda: true } : null).then(function (parsed) {
-        var typ = kind === "לומדה" ? "lomda" : (parsed.type === "video" ? "video" : (parsed.type === "pages" ? "pages" : "file"));
-        var row = {
-          id: "u-" + user + "-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7),
-          username: user,
-          name: file.name,
-          role: aidRole,
-          kind: kind,
-          type: typ,
-          sugya: quizSugya,
-          pages: parsed.pages,
-          fileBlob: parsed.fileBlob,
-          personal: true
-        };
-        return TefillinAccounts.saveFile(row).then(function () {
-          if (isAdmin() && window.TefillinStore && TefillinStore.canSave()) {
-            return TefillinStore.uploadFile(quizSugya, aidRole, file, { kind: kind }).then(function (saved) {
-              if (saved) sessionItems.push(saved);
-            }).catch(function () {});
-          }
-        });
-      });
+      return YHAccounts.addAid("kiddushin", {
+        name: file.name,
+        role: aidRole,
+        kind: kind,
+        sugya: quizSugya
+      }, file);
     });
   });
   chain.then(function () {
     hideKindPick();
     renderAids();
-    showToast("נשמר");
+    if (window.YH_STORAGE_ENABLED) showToast("נשמר");
   }).catch(function (err) {
     if (err && err.message === "pick-lomda") showToast("קובץ HTML או ZIP יש לשמור כלומדה");
     else if (err && err.message === "type") showToast("אפשר לגרור תמונות, סרטונים, קובצי PDF, או HTML/ZIP של לומדה");
@@ -13886,163 +13671,32 @@ function addFiles(files, kind) {
     if (isWorksheetAid(viewingAid)) printAid(viewingAid);
   };
 })();
-fillQuestionSelect(document.getElementById("regQuestion"));
-function bindPinInput(id) {
-  var el = document.getElementById(id);
-  if (!el) return;
-  el.addEventListener("input", function () {
-    this.value = this.value.replace(/\D/g, "").slice(0, 4);
-  });
-}
-["loginPin", "adminPin", "newPin", "regPin", "fpPin", "adminNewPin"].forEach(bindPinInput);
-document.getElementById("loginGo").onclick = tryTeacherLogin;
-["loginUser", "loginPin"].forEach(function (id) {
-  document.getElementById(id).addEventListener("keydown", function (event) {
-    if (event.key === "Enter") {
-      event.preventDefault();
-      tryTeacherLogin();
+document.getElementById("loginGo").onclick = function () {
+  var err = document.getElementById("loginErr");
+  if (err) err.textContent = "";
+  if (!window.YHAccounts) return;
+  YHAccounts.signIn().then(function () {
+    if (YHAccounts.user()) enterApp();
+  }).catch(function (e) {
+    if (e && (e.code === "auth/popup-closed-by-user" || e.code === "auth/cancelled-popup-request")) return;
+    if (err && !(window.YHAccounts && YHAccounts.offline && YHAccounts.offline())) {
+      err.textContent = "הכניסה לא הושלמה. נסו שוב.";
     }
   });
-});
-document.getElementById("openRegister").onclick = function () {
-  document.getElementById("regErr").textContent = "";
-  showAuthPanel("panelRegister");
-};
-document.getElementById("openForgotUser").onclick = function () {
-  document.getElementById("fuErr").textContent = "";
-  document.getElementById("fuOk").textContent = "";
-  showAuthPanel("panelForgotUser");
-};
-document.getElementById("openForgotPin").onclick = function () {
-  document.getElementById("fpErr").textContent = "";
-  document.getElementById("fpOk").textContent = "";
-  document.getElementById("fpQuestion").textContent = "";
-  showAuthPanel("panelForgotPin");
-};
-document.getElementById("regBack").onclick = function () { showAuthPanel("panelLogin"); };
-document.getElementById("fuBack").onclick = function () { showAuthPanel("panelLogin"); };
-document.getElementById("fpBack").onclick = function () { showAuthPanel("panelLogin"); };
-document.getElementById("regGo").onclick = function () {
-  var err = document.getElementById("regErr");
-  err.textContent = "";
-  try {
-    TefillinAccounts.registerUser({
-      name: document.getElementById("regName").value,
-      username: document.getElementById("regUser").value,
-      pin: document.getElementById("regPin").value,
-      question: document.getElementById("regQuestion").value,
-      answer: document.getElementById("regAnswer").value
-    });
-    var registered = document.getElementById("regUser").value.trim();
-    document.getElementById("regName").value = "";
-    document.getElementById("regUser").value = "";
-    document.getElementById("regPin").value = "";
-    document.getElementById("regAnswer").value = "";
-    showAuthPanel("panelLogin");
-    document.getElementById("loginUser").value = registered;
-    document.getElementById("loginPin").value = "";
-    document.getElementById("loginPin").focus();
-    showToast("ההרשמה הצליחה. אפשר להתחבר");
-  } catch (e) {
-    if (e.message === "name") err.textContent = "הזינו שם מלא";
-    else if (e.message === "user") err.textContent = "שם משתמש באנגלית, מתחיל באות";
-    else if (e.message === "pin") err.textContent = "סיסמה בת 4 ספרות";
-    else if (e.message === "recovery") err.textContent = "בחרו שאלה והזינו תשובה";
-    else if (e.message === "taken" || e.message === "admin") err.textContent = "שם המשתמש תפוס";
-    else err.textContent = "לא ניתן להירשם";
-  }
-};
-document.getElementById("fuGo").onclick = function () {
-  var err = document.getElementById("fuErr");
-  var ok = document.getElementById("fuOk");
-  err.textContent = "";
-  ok.textContent = "";
-  var found = TefillinAccounts.recoverUsername(document.getElementById("fuName").value, document.getElementById("fuAnswer").value);
-  if (!found.length) {
-    err.textContent = "לא נמצא התאמה";
-    return;
-  }
-  ok.textContent = found.map(function (u) { return u.name + " · " + u.username; }).join(" | ");
-};
-document.getElementById("fpLoadQ").onclick = function () {
-  var q = TefillinAccounts.recoverQuestion(document.getElementById("fpUser").value);
-  document.getElementById("fpErr").textContent = q ? "" : "לא נמצא משתמש עם שאלת שחזור";
-  document.getElementById("fpQuestion").textContent = q || "";
-};
-document.getElementById("fpGo").onclick = function () {
-  var err = document.getElementById("fpErr");
-  var ok = document.getElementById("fpOk");
-  err.textContent = "";
-  ok.textContent = "";
-  try {
-    var user = TefillinAccounts.recoverPin(
-      document.getElementById("fpUser").value,
-      document.getElementById("fpAnswer").value,
-      document.getElementById("fpPin").value
-    );
-    ok.textContent = "הסיסמה עודכנה. אפשר להתחבר כ־" + user;
-    document.getElementById("loginUser").value = user;
-    document.getElementById("fpPin").value = "";
-    document.getElementById("fpAnswer").value = "";
-  } catch (e) {
-    if (e.message === "pin") err.textContent = "סיסמה חדשה בת 4 ספרות";
-    else if (e.message === "answer") err.textContent = "תשובה שגויה";
-    else err.textContent = "לא ניתן לעדכן";
-  }
 };
 document.getElementById("switchUserBtn").onclick = function () { showLogin(true); };
 document.getElementById("adminKey").onclick = openAdmin;
-document.getElementById("adminCancel").onclick = closeAdmin;
 document.getElementById("adminClose").onclick = closeAdmin;
-document.getElementById("adminGo").onclick = function () {
-  var name = document.getElementById("adminUser").value.trim();
-  var pin = document.getElementById("adminPin").value.trim();
-  if (!unlockAdmin(name, pin)) {
-    document.getElementById("adminErr").textContent = "כניסת מנהל שגויה";
-  }
-};
-["adminUser", "adminPin"].forEach(function (id) {
-  document.getElementById(id).addEventListener("keydown", function (event) {
-    if (event.key === "Enter") {
-      event.preventDefault();
-      document.getElementById("adminGo").click();
+if (window.YHAccounts && YHAccounts.ready) {
+  YHAccounts.ready().then(function () {
+    if (YHAccounts.offline && YHAccounts.offline()) {
+      var err = document.getElementById("loginErr");
+      if (err && !YHAccounts.user()) err.textContent = "";
     }
+    if (YHAccounts.user()) enterApp();
   });
-});
-document.getElementById("adminSaveAuth").onclick = function () {
-  try {
-    TefillinAccounts.setAdminAuth(document.getElementById("adminNewUser").value, document.getElementById("adminNewPin").value);
-    showToast("פרטי המנהל עודכנו");
-    renderUserList();
-  } catch (err) {
-    if (err.message === "user") showToast("שם מנהל באנגלית");
-    else if (err.message === "pin") showToast("סיסמה בת 4 ספרות");
-    else showToast("לא ניתן לעדכן מנהל");
-  }
-};
-document.getElementById("addUserBtn").onclick = function () {
-  try {
-    TefillinAccounts.registerUser({
-      name: document.getElementById("newName").value || document.getElementById("newUser").value,
-      username: document.getElementById("newUser").value,
-      pin: document.getElementById("newPin").value,
-      question: "צבע אהוב עליי",
-      answer: "temp"
-    });
-    document.getElementById("newName").value = "";
-    document.getElementById("newUser").value = "";
-    document.getElementById("newPin").value = "";
-    renderUserList();
-    showToast("המורה נוסף");
-  } catch (err) {
-    if (err.message === "user") showToast("שם באנגלית, מתחיל באות, בלי רווחים");
-    else if (err.message === "pin") showToast("סיסמה בת 4 ספרות");
-    else if (err.message === "admin" || err.message === "taken") showToast("שם משתמש תפוס");
-    else if (err.message === "name") showToast("הזינו שם מלא");
-    else showToast("לא ניתן להוסיף את המורה");
-  }
-};
-showLogin(true);
+}
+
 
 </script>
 </body>
