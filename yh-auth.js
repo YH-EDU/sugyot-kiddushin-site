@@ -4,16 +4,18 @@
    TODO: Later, optionally add a stronger custom password / additional sign-in step
    on top of Google sign-in. Not urgent.
 
-   Writes (users/{uid}, aids, Storage) succeed only for the owner account
-   yosefyotam@gmail.com with a verified email. Every other signed-in Google
-   account is read-only: listAids uses a collection-group query, and this file
-   never writes a profile doc or an aid for them (a denied write would surface
-   as an error). Aid reads are filtered by site in the query and by sugya /
+   Writes (users/{own uid}, aids, Storage) succeed only for the owner accounts
+   in OWNER_EMAILS, each with a verified email. Either owner may delete any aid;
+   the delete uses that aid's real path users/{creatorUid}/aids/{id}. Every other
+   signed-in Google account is read-only: listAids uses a collection-group query
+   so aids from both owners appear together, and this file never writes a profile
+   doc or an aid for anyone else (a denied write would surface as an error).
+   Aid reads are filtered by site in the query and by sugya /
    perek / mish on the client, so a composite site+sugya index is not required.
    A collection-group field index on aids.site may still be required; see the
    PR description. Do not read admins/{uid} for other accounts. */
 (function (global) {
-  var OWNER_EMAIL = "yosefyotam@gmail.com";
+  var OWNER_EMAILS = ["yosefyotam@gmail.com", "1003870383@jerschools.org.il"];
   var SDK_VERSION = "10.14.1";
   var HTML_MAX = 700 * 1024;
   var TEXT_MAX = 20000;
@@ -41,6 +43,7 @@
   var sdk = null;
   var offerLock = false;
   var indexToasted = false;
+  var aidPathById = {};
 
   function finishReady() {
     if (readyDone) return;
@@ -67,7 +70,25 @@
 
   function isOwnerUser(user) {
     if (!user || user.emailVerified !== true) return false;
-    return String(user.email || "").toLowerCase() === OWNER_EMAIL;
+    var email = String(user.email || "").toLowerCase();
+    return OWNER_EMAILS.indexOf(email) !== -1;
+  }
+
+  function rememberAidPath(id, path) {
+    if (id && path) aidPathById[String(id)] = path;
+  }
+
+  function pathFromSnap(docSnap) {
+    var path = docSnap && docSnap.ref && docSnap.ref.path;
+    if (!path) return "";
+    rememberAidPath(docSnap.id, path);
+    return path;
+  }
+
+  function creatorFromPath(path) {
+    var parts = String(path || "").split("/");
+    if (parts[0] === "users" && parts[2] === "aids" && parts[1]) return parts[1];
+    return "";
   }
 
   function isOwner() {
@@ -359,15 +380,26 @@
     var user = authUser();
     if (!sdk || !user || !isOwner()) return Promise.resolve({});
     var fs = sdk.fs;
-    return fs.getDocs(fs.collection(sdk.db, "users", user.uid, "aids")).then(function (snap) {
+    var sites = ["tefillin", "kiddushin", "berakhot"];
+    return Promise.all(sites.map(function (site) {
+      var q = fs.query(fs.collectionGroup(sdk.db, "aids"), fs.where("site", "==", site));
+      return fs.getDocs(q).then(function (snap) {
+        var set = {};
+        snap.forEach(function (docSnap) {
+          var data = docSnap.data() || {};
+          pathFromSnap(docSnap);
+          if (data.legacyId) set[String(data.legacyId)] = true;
+          set[docSnap.id] = true;
+        });
+        return set;
+      }).catch(function () { return {}; });
+    })).then(function (parts) {
       var set = {};
-      snap.forEach(function (docSnap) {
-        var data = docSnap.data() || {};
-        if (data.legacyId) set[String(data.legacyId)] = true;
-        set[docSnap.id] = true;
+      parts.forEach(function (part) {
+        Object.keys(part).forEach(function (key) { set[key] = true; });
       });
       return set;
-    }).catch(function () { return {}; });
+    });
   }
 
   function payloadFromRow(row) {
@@ -409,7 +441,15 @@
       updatedAt: fs.serverTimestamp()
     });
     return fs.setDoc(ref, body).then(function () {
-      return Object.assign({}, payload, { id: ref.id, personal: true, firestore: true });
+      var path = "users/" + user.uid + "/aids/" + ref.id;
+      rememberAidPath(ref.id, path);
+      return Object.assign({}, payload, {
+        id: ref.id,
+        docPath: path,
+        creatorUid: user.uid,
+        personal: true,
+        firestore: true
+      });
     });
   }
 
@@ -459,8 +499,12 @@
         updatedAt: fs.serverTimestamp()
       });
       return fs.setDoc(aidRef, payload).then(function () {
+        var path = "users/" + user.uid + "/aids/" + aidRef.id;
+        rememberAidPath(aidRef.id, path);
         var view = hydrateBlobRow(Object.assign({}, row, payload, {
           id: aidRef.id,
+          docPath: path,
+          creatorUid: user.uid,
           pages: pages,
           fileBlob: blob,
           personal: true,
@@ -639,8 +683,11 @@
       snap.forEach(function (docSnap) {
         var data = docSnap.data() || {};
         if (!matchesFilter(data, filter)) return;
+        var docPath = pathFromSnap(docSnap);
         var row = Object.assign({}, data, {
           id: docSnap.id,
+          docPath: docPath,
+          creatorUid: creatorFromPath(docPath),
           personal: true,
           firestore: true
         });
@@ -707,15 +754,17 @@
     }));
   }
 
-  function deleteAid(id) {
+  function deleteAid(id, docPath) {
     if (!isOwner() || !id) return Promise.resolve();
     var local = deleteBrowserAid(id);
-    if (!sdk) {
+    if (docPath) rememberAidPath(id, docPath);
+    var path = aidPathById[String(id)] || "";
+    if (!sdk || !path) {
       hideLegacy(id);
       return local;
     }
     var fs = sdk.fs;
-    var ref = fs.doc(sdk.db, "users", authUser().uid, "aids", id);
+    var ref = fs.doc(sdk.db, path);
     return fs.getDoc(ref).then(function (snap) {
       if (!snap.exists()) {
         hideLegacy(id);
@@ -743,7 +792,10 @@
     var user = authUser();
     if (!user || !sdk) return Promise.resolve();
     var fs = sdk.fs;
-    try { localStorage.setItem("yh-migrated:" + user.uid, "1"); } catch (e) {}
+    try {
+      localStorage.setItem("yh-migrated:" + user.uid, "1");
+      localStorage.setItem("yh-migrated-browser", user.uid);
+    } catch (e) {}
     try {
       if (hadFilesLeft) localStorage.setItem("yh-files-pending:" + user.uid, "1");
       else localStorage.removeItem("yh-files-pending:" + user.uid);
@@ -917,10 +969,13 @@
       var migrated = !!(snap && snap.exists && snap.exists() && snap.data() && snap.data().migratedAt);
       var flagged = false;
       var filesPending = false;
+      var browserOwner = "";
       try {
         flagged = localStorage.getItem("yh-migrated:" + user.uid) === "1";
         filesPending = localStorage.getItem("yh-files-pending:" + user.uid) === "1";
+        browserOwner = localStorage.getItem("yh-migrated-browser") || "";
       } catch (e) {}
+      if (browserOwner && browserOwner !== user.uid && !flagged) return;
       return collectLegacy().then(function (users) {
         var useful = users.filter(function (entry) {
           return (entry.cloud && entry.cloud.length) || (entry.files && entry.files.length) || entry.username;

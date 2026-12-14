@@ -13533,7 +13533,7 @@ function renderAids() {
           var done = function () { renderAids(); };
           var mine = row.firestore || row.personal || row.browserOnly || row.legacyLocal;
           if (mine && window.YHAccounts) {
-            YHAccounts.deleteAid(row.id).then(done).catch(done);
+            YHAccounts.deleteAid(row.id, row.docPath).then(done).catch(done);
             return;
           }
           if (window.TefillinStore && TefillinStore.canSave()) {
