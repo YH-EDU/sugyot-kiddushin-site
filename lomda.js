@@ -47,6 +47,32 @@
     if (a.length > 1 && b.every(function (x, i) { return x === a[i]; })) b.push(b.shift());
     return b;
   }
+  // הברייתא "איזהו מורא ואיזהו כיבוד" עברה מיחידה כו ליחידה כה:
+  // התשובה לשאלה 26-1 עוברת אל 25-7, ושאר שאלות כו מוזזות במספור אחד.
+  function migrateBoundary257() {
+    if (S.boundary257) return;
+    try {
+      var u26 = S.units["26"];
+      if (u26 && u26.ans) {
+        var moved = u26.ans["26-1"];
+        var next = {};
+        Object.keys(u26.ans).forEach(function (qid) {
+          var m = /^26-(\d+)$/.exec(qid);
+          if (m && +m[1] >= 2) next["26-" + (+m[1] - 1)] = u26.ans[qid];
+          else if (!m) next[qid] = u26.ans[qid];
+        });
+        u26.ans = next;
+        if (typeof u26.qi === "number" && u26.qi > 0) u26.qi -= 1;
+        if (moved) {
+          if (!S.units["25"]) S.units["25"] = { seed: (Date.now() ^ hash("25")) >>> 0, ans: {}, qi: 0, phase: "q" };
+          S.units["25"].ans = S.units["25"].ans || {};
+          if (!S.units["25"].ans["25-7"]) S.units["25"].ans["25-7"] = moved;
+        }
+      }
+      S.boundary257 = 1;
+      save();
+    } catch (e) {}
+  }
   function userKey() {
     var name = "_guest";
     try { if (typeof currentUsername === "function" && currentUsername()) name = currentUsername(); } catch (e) {}
@@ -56,6 +82,7 @@
     try { S = JSON.parse(localStorage.getItem(userKey()) || "null"); } catch (e) { S = null; }
     if (!S || S.v !== 2) S = { v: 2, units: {} };
     S.units = S.units || {};
+    migrateBoundary257();
   }
   function save() {
     try { localStorage.setItem(userKey(), JSON.stringify(S)); } catch (e) {}
