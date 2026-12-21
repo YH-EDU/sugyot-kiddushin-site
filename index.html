@@ -5753,6 +5753,7 @@ function applySugyaHead() {
 }
 function openSugya(id, tab, dh) {
   const s = SUGYOT[id];
+  if (quizSugya !== id && typeof clearQuoteForm === "function") clearQuoteForm();
   quizSugya = id;
   openLayer = (tab === "rashi" || tab === "tosafot") ? tab : "gemara";
   if (openLayer === "rashi" || openLayer === "tosafot") {
@@ -5780,6 +5781,7 @@ function openSugya(id, tab, dh) {
   });
 }
 function closeSugya() {
+  if (typeof clearQuoteForm === "function") clearQuoteForm();
   sugyaOverlay.classList.remove("is-open");
   const host = document.getElementById("sugyaGemara");
   if (host) {
@@ -12458,6 +12460,15 @@ function quoteDisplayName(row) {
 function normalizeQuoteText(raw) {
   return String(raw || "").replace(/\u00a0/g, " ").replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
 }
+// כללי Firestore: name עד 200 תווים
+function quoteNameFor(title, source) {
+  title = String(title || "");
+  source = String(source || "");
+  if (!source) return title.slice(0, 200);
+  var room = 200 - title.length - QUOTE_SRC_SEP.length;
+  if (room < 0) { title = title.slice(0, 200 - QUOTE_SRC_SEP.length); room = 0; }
+  return title + QUOTE_SRC_SEP + source.slice(0, room);
+}
 function quoteTitleFrom(text, given) {
   var title = String(given || "").replace(/⁣/g, "").trim();
   if (title) return title.slice(0, 80);
@@ -12527,17 +12538,18 @@ function saveQuote() {
     showToast("הטקסט ארוך מדי");
     return;
   }
-  var source = String(document.getElementById("quoteSource").value || "").replace(/⁣/g, "").trim().slice(0, 120);
+  var source = String(document.getElementById("quoteSource").value || "").replace(/⁣/g, "").trim().slice(0, 110);
   var title = quoteTitleFrom(text, document.getElementById("quoteTitle").value);
   var old = editingQuote;
   var here = quizSugya;
+  if (old && String(old.sugya || "") !== String(here)) { old = null; clearQuoteForm(); }
   YHAccounts.addAid("kiddushin", {
-    name: source ? title + QUOTE_SRC_SEP + source : title,
+    name: quoteNameFor(title, source),
     role: "עזרים",
     kind: "ציטוט",
     type: "quote",
     text: text,
-    sugya: (old && old.sugya) || here
+    sugya: here
   }).then(function (item) {
     if (!item) {
       showToast("השמירה נכשלה");
@@ -12557,8 +12569,9 @@ function saveQuote() {
     });
   }).catch(function () { showToast("השמירה נכשלה"); });
 }
-function belongsToCurrent(row) {
-  return row && row.sugya === quizSugya;
+function belongsToCurrent(row, target) {
+  var here = target === undefined ? quizSugya : target;
+  return !!(row && here && row.sugya != null && row.sugya !== "" && String(row.sugya) === String(here));
 }
 function addYoutubeLink(url) {
   if (!isOwner() || !window.YHAccounts || !YHAccounts.user()) {
@@ -12596,20 +12609,21 @@ function addYoutubeLink(url) {
     });
   }).catch(function () { showToast("השמירה נכשלה"); });
 }
-function loadMaterials() {
+function loadMaterials(target) {
+  var here = target === undefined ? quizSugya : target;
   var registry = fetch(asset("חומרים/רישום.json") + "?v=" + Date.now(), { cache: "no-store" }).then(function (res) {
     if (!res.ok) throw new Error("registry");
     return res.json();
   }).then(function (data) {
-    return (data.items || []).filter(belongsToCurrent);
+    return (data.items || []).filter(function (row) { return belongsToCurrent(row, here); });
   }).catch(function () { return []; });
-  var personal = (window.YHAccounts && YHAccounts.user && YHAccounts.user())
-    ? YHAccounts.listAids("kiddushin", { sugya: quizSugya }).catch(function () { return []; })
+  var personal = (window.YHAccounts && YHAccounts.user && YHAccounts.user() && here)
+    ? YHAccounts.listAids("kiddushin", { sugya: here }).catch(function () { return []; })
     : Promise.resolve([]);
   return Promise.all([registry, personal]).then(function (parts) {
     var items = parts[0].slice();
     (parts[1] || []).forEach(function (row) {
-      if (!belongsToCurrent(row)) return;
+      if (!belongsToCurrent(row, here)) return;
       if (items.some(function (x) {
         return (x.id && x.id === row.id) || (row.youtubeId && x.youtubeId === row.youtubeId);
       })) return;
@@ -12623,10 +12637,15 @@ function loadMaterials() {
     return { items: items };
   });
 }
+var aidsRenderToken = 0;
 function renderAids() {
   var grid = document.getElementById("aidsGrid");
   if (!grid) return;
-  loadMaterials().then(function (data) {
+  var tok = ++aidsRenderToken;
+  var targetSugya = quizSugya;
+  grid.innerHTML = "<p style='grid-column:1/-1;opacity:.7'>טוען עזרים…</p>";
+  loadMaterials(targetSugya).then(function (data) {
+    if (tok !== aidsRenderToken || String(quizSugya || "") !== String(targetSugya || "")) return;
     var rows = data.items || [];
     grid.innerHTML = "";
     if (!rows.length) {
