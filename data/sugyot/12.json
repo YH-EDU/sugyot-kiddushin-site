@@ -1,9 +1,74 @@
 {
   "sugya": "12",
-  "title": "נושא א: הגנת התורה מפני היצר הרע",
-  "daf": "ל ע״ב",
+  "title": "חלוקת הזמן בלימוד מקצועות התורה",
+  "daf": "ל ע״א",
   "refs": [
-    "Kiddushin.30b"
+    "Kiddushin 30a"
   ],
-  "tokens": []
+  "tokens": [
+    {
+      "surface": "מַאי",
+      "prefix": "",
+      "lemmaId": "מאי",
+      "ctxGloss": "מה",
+      "confidence": 1,
+      "row": 0,
+      "occurrence": 0,
+      "base": "מאי",
+      "prefixGloss": "",
+      "prefixNote": "",
+      "explain": "",
+      "source": "hand",
+      "start": 61,
+      "end": 65
+    },
+    {
+      "surface": "דִּכְתִיב",
+      "prefix": "ד",
+      "lemmaId": "כתיב",
+      "ctxGloss": "שנאמר",
+      "confidence": 1,
+      "row": 0,
+      "occurrence": 0,
+      "base": "כתיב",
+      "prefixGloss": "ש",
+      "prefixNote": "דִּ = ש + כתיב = נאמר",
+      "explain": "",
+      "source": "hand",
+      "start": 66,
+      "end": 75
+    },
+    {
+      "surface": "קְרָא",
+      "prefix": "",
+      "lemmaId": "קרא",
+      "ctxGloss": "הכתוב",
+      "confidence": 1,
+      "row": 1,
+      "occurrence": 0,
+      "base": "קרא",
+      "prefixGloss": "",
+      "prefixNote": "",
+      "explain": "",
+      "source": "hand",
+      "start": 53,
+      "end": 58
+    },
+    {
+      "surface": "לָא",
+      "prefix": "",
+      "lemmaId": "לא",
+      "ctxGloss": "לא",
+      "confidence": 1,
+      "row": 3,
+      "occurrence": 0,
+      "base": "לא",
+      "prefixGloss": "",
+      "prefixNote": "",
+      "explain": "",
+      "source": "hand",
+      "start": 0,
+      "end": 3
+    }
+  ]
 }

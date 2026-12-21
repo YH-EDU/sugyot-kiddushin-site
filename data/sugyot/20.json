@@ -1,58 +1,58 @@
 {
   "sugya": "20",
-  "title": "כיבוד הורים ומוראם בחייהם ולאחר מיתתם",
-  "daf": "לא ע״ב",
+  "title": "מצוות כיבוד הורים מקדשת את שם ה' בעולם",
+  "daf": "לא ע״א",
   "refs": [
-    "Kiddushin.31b"
+    "31a"
   ],
   "tokens": [
     {
-      "surface": "הָא",
+      "surface": "מַאי",
       "prefix": "",
-      "lemmaId": "הא",
-      "ctxGloss": "הרי",
+      "lemmaId": "מאי",
+      "ctxGloss": "מה",
       "confidence": 1,
-      "row": 6,
+      "row": 0,
       "occurrence": 0,
-      "base": "הא",
+      "base": "מאי",
       "prefixGloss": "",
       "prefixNote": "",
       "explain": "",
       "source": "hand",
-      "start": 5,
-      "end": 8
+      "start": 53,
+      "end": 57
     },
     {
-      "surface": "הֲוָה",
-      "prefix": "",
-      "lemmaId": "הוה",
-      "ctxGloss": "היה",
+      "surface": "דִּכְתִיב",
+      "prefix": "ד",
+      "lemmaId": "כתיב",
+      "ctxGloss": "שנאמר",
       "confidence": 1,
-      "row": 6,
+      "row": 0,
       "occurrence": 0,
-      "base": "הוה",
-      "prefixGloss": "",
-      "prefixNote": "",
+      "base": "כתיב",
+      "prefixGloss": "ש",
+      "prefixNote": "דִּ = ש + כתיב = נאמר",
       "explain": "",
       "source": "hand",
-      "start": 37,
-      "end": 42
+      "start": 58,
+      "end": 67
     },
     {
-      "surface": "הָכִי",
+      "surface": "״אִמְרֵי",
       "prefix": "",
-      "lemmaId": "הכי",
-      "ctxGloss": "כך",
+      "lemmaId": "אמרי",
+      "ctxGloss": "אומרים",
       "confidence": 1,
-      "row": 6,
+      "row": 0,
       "occurrence": 0,
-      "base": "הכי",
+      "base": "אמרי",
       "prefixGloss": "",
       "prefixNote": "",
       "explain": "",
       "source": "hand",
-      "start": 113,
-      "end": 118
+      "start": 169,
+      "end": 177
     }
   ]
 }

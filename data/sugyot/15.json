@@ -1,58 +1,38 @@
 {
   "sugya": "15",
-  "title": "אב ואם - כבוד מי קודם?",
-  "daf": "לא ע״א",
+  "title": "הגנתה של התורה מפני יצר הרע",
+  "daf": "ל ע״ב",
   "refs": [
-    "Kiddushin.31a"
+    "30b"
   ],
   "tokens": [
     {
-      "surface": "וְאִימָּא",
-      "prefix": "ו",
-      "lemmaId": "אימא",
-      "ctxGloss": "שמא תאמר",
+      "surface": "סַם",
+      "prefix": "",
+      "lemmaId": "סם",
+      "ctxGloss": "רפואה",
       "confidence": 1,
       "row": 0,
       "occurrence": 0,
-      "base": "אימא",
-      "prefixGloss": "ו",
-      "prefixNote": "",
-      "explain": "",
-      "source": "hand",
-      "start": 86,
-      "end": 95
-    },
-    {
-      "surface": "אֲמַר לֵיהּ",
-      "prefix": "",
-      "lemmaId": "ליה",
-      "ctxGloss": "אמר לו",
-      "confidence": 1,
-      "row": 0,
-      "occurrence": 0,
-      "base": "ליה",
+      "base": "סם",
       "prefixGloss": "",
       "prefixNote": "",
       "explain": "",
-      "source": "hand",
-      "start": 148,
-      "end": 159
+      "source": "auto-aligned"
     },
     {
-      "surface": "אֲמַר לֵיהּ",
+      "surface": "מִתְגַּבֵּר",
       "prefix": "",
-      "lemmaId": "ליה",
-      "ctxGloss": "אמר לו",
+      "lemmaId": "מתגבר",
+      "ctxGloss": "מתגבר",
       "confidence": 1,
-      "row": 1,
+      "row": 5,
       "occurrence": 0,
-      "base": "ליה",
+      "base": "מתגבר",
       "prefixGloss": "",
       "prefixNote": "",
       "explain": "",
-      "source": "hand",
-      "start": 89,
-      "end": 100
+      "source": "auto-aligned"
     }
   ]
 }

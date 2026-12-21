@@ -1,0 +1,80 @@
+{
+  "sugya": "46",
+  "title": "דיני הרחקה מעריות",
+  "daf": "פב ע״א",
+  "refs": [
+    "Kiddushin 82a"
+  ],
+  "tokens": [
+    {
+      "surface": "מַאי",
+      "prefix": "",
+      "lemmaId": "מאי",
+      "ctxGloss": "מה",
+      "confidence": 1,
+      "row": 1,
+      "occurrence": 0,
+      "base": "מאי",
+      "prefixGloss": "",
+      "prefixNote": "",
+      "explain": "",
+      "source": "auto-aligned"
+    },
+    {
+      "surface": "טַעְמָא",
+      "prefix": "",
+      "lemmaId": "טעמא",
+      "ctxGloss": "הטעם",
+      "confidence": 1,
+      "row": 1,
+      "occurrence": 0,
+      "base": "טעמא",
+      "prefixGloss": "",
+      "prefixNote": "",
+      "explain": "",
+      "source": "auto-aligned"
+    },
+    {
+      "surface": "אִילֵּימָא",
+      "prefix": "",
+      "lemmaId": "אילימא",
+      "ctxGloss": "אם תאמר",
+      "confidence": 1,
+      "row": 1,
+      "occurrence": 0,
+      "base": "אילימא",
+      "prefixGloss": "",
+      "prefixNote": "",
+      "explain": "",
+      "source": "auto-aligned"
+    },
+    {
+      "surface": "יָנוֹקֵי",
+      "prefix": "",
+      "lemmaId": "ינוקי",
+      "ctxGloss": "ילדים, תינוקות",
+      "confidence": 1,
+      "row": 1,
+      "occurrence": 0,
+      "base": "ינוקי",
+      "prefixGloss": "",
+      "prefixNote": "",
+      "explain": "",
+      "source": "auto-aligned"
+    },
+    {
+      "surface": "אֲבָהָתָא",
+      "prefix": "",
+      "lemmaId": "אבהתא",
+      "ctxGloss": "אבות",
+      "confidence": 1,
+      "row": 1,
+      "occurrence": 0,
+      "base": "אבהתא",
+      "prefixGloss": "",
+      "prefixNote": "",
+      "explain": "",
+      "source": "auto-aligned"
+    }
+  ]
+}

@@ -1,9 +1,9 @@
 {
   "sugya": "04",
-  "title": "מקור חיוב פדיון הבן",
+  "title": "מקור חיוב האב למול את בנו",
   "daf": "כט ע״א",
   "refs": [
-    "Kiddushin.29a"
+    "29a"
   ],
   "tokens": [
     {
@@ -19,8 +19,8 @@
       "prefixNote": "",
       "explain": "",
       "source": "hand",
-      "start": 13,
-      "end": 20
+      "start": 11,
+      "end": 18
     },
     {
       "surface": "דִּכְתִיב",
@@ -35,8 +35,8 @@
       "prefixNote": "דִּ = ש + כתיב = נאמר",
       "explain": "",
       "source": "hand",
-      "start": 22,
-      "end": 31
+      "start": 20,
+      "end": 29
     },
     {
       "surface": "דִּכְתִיב",
@@ -51,24 +51,40 @@
       "prefixNote": "דִּ = ש + כתיב = נאמר",
       "explain": "",
       "source": "hand",
-      "start": 67,
-      "end": 76
+      "start": 75,
+      "end": 84
     },
     {
-      "surface": "מְנָלַן",
-      "prefix": "",
-      "lemmaId": "מנלנ",
-      "ctxGloss": "מניין לנו",
+      "surface": "דִּכְתִיב",
+      "prefix": "ד",
+      "lemmaId": "כתיב",
+      "ctxGloss": "שנאמר",
       "confidence": 1,
       "row": 2,
       "occurrence": 0,
+      "base": "כתיב",
+      "prefixGloss": "ש",
+      "prefixNote": "דִּ = ש + כתיב = נאמר",
+      "explain": "",
+      "source": "hand",
+      "start": 79,
+      "end": 88
+    },
+    {
+      "surface": "מְנָלַן",
+      "prefix": "",
+      "lemmaId": "מנלנ",
+      "ctxGloss": "מניין לנו",
+      "confidence": 1,
+      "row": 3,
+      "occurrence": 0,
       "base": "מנלנ",
       "prefixGloss": "",
       "prefixNote": "",
       "explain": "",
       "source": "hand",
-      "start": 9,
-      "end": 16
+      "start": 7,
+      "end": 14
     },
     {
       "surface": "דִּכְתִיב",
@@ -76,7 +92,7 @@
       "lemmaId": "כתיב",
       "ctxGloss": "שנאמר",
       "confidence": 1,
-      "row": 3,
+      "row": 4,
       "occurrence": 0,
       "base": "כתיב",
       "prefixGloss": "ש",
@@ -92,15 +108,15 @@
       "lemmaId": "מנלנ",
       "ctxGloss": "מניין לנו",
       "confidence": 1,
-      "row": 4,
+      "row": 5,
       "occurrence": 0,
       "base": "מנלנ",
       "prefixGloss": "",
       "prefixNote": "",
       "explain": "",
       "source": "hand",
-      "start": 9,
-      "end": 16
+      "start": 30,
+      "end": 37
     },
     {
       "surface": "דִּכְתִיב",
@@ -108,47 +124,31 @@
       "lemmaId": "כתיב",
       "ctxGloss": "שנאמר",
       "confidence": 1,
-      "row": 5,
+      "row": 7,
       "occurrence": 0,
       "base": "כתיב",
       "prefixGloss": "ש",
       "prefixNote": "דִּ = ש + כתיב = נאמר",
       "explain": "",
       "source": "hand",
-      "start": 0,
-      "end": 9
-    },
-    {
-      "surface": "דְּאָמַר",
-      "prefix": "ד",
-      "lemmaId": "אמר",
-      "ctxGloss": "שאמר",
-      "confidence": 1,
-      "row": 7,
-      "occurrence": 0,
-      "base": "אמר",
-      "prefixGloss": "ש",
-      "prefixNote": "דְּ = ש + אמר = אמר",
-      "explain": "",
-      "source": "hand",
-      "start": 0,
-      "end": 8
-    },
-    {
-      "surface": "קְרָא",
-      "prefix": "",
-      "lemmaId": "קרא",
-      "ctxGloss": "הכתוב",
-      "confidence": 1,
-      "row": 7,
-      "occurrence": 0,
-      "base": "קרא",
-      "prefixGloss": "",
-      "prefixNote": "",
-      "explain": "",
-      "source": "hand",
       "start": 9,
-      "end": 14
+      "end": 18
+    },
+    {
+      "surface": "דִּכְתִיב",
+      "prefix": "ד",
+      "lemmaId": "כתיב",
+      "ctxGloss": "שנאמר",
+      "confidence": 1,
+      "row": 8,
+      "occurrence": 0,
+      "base": "כתיב",
+      "prefixGloss": "ש",
+      "prefixNote": "דִּ = ש + כתיב = נאמר",
+      "explain": "",
+      "source": "hand",
+      "start": 20,
+      "end": 29
     }
   ]
 }
