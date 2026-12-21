@@ -656,6 +656,51 @@
     });
   }
 
+
+  /* In-memory caches: the cloud list per user+site and Storage download URLs.
+     Cleared when this tab saves/deletes an aid, and when the signed-in user changes. */
+  var cloudListCache = {};
+  var cloudListInflight = {};
+  var downloadUrlCache = {};
+  var CLOUD_CACHE_MS = 120000;
+  function clearAidCaches() { cloudListCache = {}; cloudListInflight = {}; downloadUrlCache = {}; }
+  function cachedCloudList(key, loader) {
+    var hit = cloudListCache[key];
+    if (hit && Date.now() - hit.at < CLOUD_CACHE_MS) return Promise.resolve(hit.rows);
+    if (cloudListInflight[key]) return cloudListInflight[key];
+    var job = loader().then(function (rows) {
+      if (cloudListInflight[key] === job) {
+        if (rows) cloudListCache[key] = { at: Date.now(), rows: rows };
+        delete cloudListInflight[key];
+      }
+      return rows;
+    }, function (err) {
+      if (cloudListInflight[key] === job) delete cloudListInflight[key];
+      throw err;
+    });
+    cloudListInflight[key] = job;
+    return job;
+  }
+  function cachedDownloadUrl(path, loader) {
+    if (downloadUrlCache[path]) return downloadUrlCache[path];
+    var job = loader().then(function (url) {
+      if (!url) delete downloadUrlCache[path];
+      return url;
+    }, function (err) { delete downloadUrlCache[path]; throw err; });
+    downloadUrlCache[path] = job;
+    return job;
+  }
+  function wrapClear(name) {
+    var orig = global.YHAccounts[name];
+    if (typeof orig !== "function") return;
+    global.YHAccounts[name] = function () {
+      var out = orig.apply(this, arguments);
+      if (out && typeof out.then === "function") return out.then(function (v) { clearAidCaches(); return v; }, function (e) { clearAidCaches(); throw e; });
+      clearAidCaches();
+      return out;
+    };
+  }
+
   function storageUrls(row) {
     if (!STORAGE_ENABLED || !sdk || !sdk.storage || !row || !row.storagePath || row.browserOnly) {
       return Promise.resolve(row);
@@ -667,7 +712,7 @@
       pages.push(folder + "/p" + String(i).padStart(2, "0") + ".jpg");
     }
     function urlOf(path) {
-      return sdk.st.getDownloadURL(sdk.st.ref(sdk.storage, path)).catch(function () { return ""; });
+      return cachedDownloadUrl(path, function () { return sdk.st.getDownloadURL(sdk.st.ref(sdk.storage, path)); }).catch(function () { return ""; });
     }
     return Promise.all([urlOf(row.storagePath)].concat(pages.map(urlOf))).then(function (urls) {
       var out = Object.assign({}, row);
@@ -722,7 +767,14 @@
     }
     var fs = sdk.fs;
     var q = fs.query(fs.collectionGroup(sdk.db, "aids"), fs.where("site", "==", site));
-    return fs.getDocs(q).then(function (snap) {
+    return cachedCloudList(user.uid + "|" + site, function () {
+      return fs.getDocs(q).then(function (snap) {
+        var docs = [];
+        snap.forEach(function (docSnap) { docs.push({ id: docSnap.id, data: docSnap.data() || {}, path: pathFromSnap(docSnap) }); });
+        return docs;
+      });
+    }).then(function (docs) {
+      var snap = { forEach: function (cb) { (docs || []).forEach(function (d) { cb({ id: d.id, data: function () { return d.data; }, ref: { path: d.path } }); }); } };
       var rows = [];
       var taken = {};
       snap.forEach(function (docSnap) {
@@ -1055,6 +1107,7 @@
   }
 
   function signOut() {
+    clearAidCaches();
     offerLock = false;
     if (!sdk) return Promise.resolve();
     return sdk.authMod.signOut(sdk.auth).catch(function () {});
@@ -1112,6 +1165,7 @@
     sdk = { app: app, auth: auth, db: db, storage: storage, authMod: authMod, fs: fsMod, st: stMod };
     authMod.getRedirectResult(auth).catch(function () {});
     authMod.onAuthStateChanged(auth, function (user) {
+      clearAidCaches();
       if (!user) offerLock = false;
       var done = function () { finishReady(); };
       if (user && isOwnerUser(user)) ensureProfile(user).then(done, done);
@@ -1186,6 +1240,7 @@
     offline: function () { return offline; },
     fileToPages: fileToPages
   };
+  ["addAid", "deleteAid", "signOut"].forEach(wrapClear);
 
   boot();
 })(window);
