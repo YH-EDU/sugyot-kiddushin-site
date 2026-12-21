@@ -460,6 +460,11 @@
     });
   }
 
+  function htmlContentType(name, type) {
+    if (/\.html?$/i.test(String(name || "")) && (!type || type === "application/octet-stream")) return "text/html";
+    return type;
+  }
+
   function uploadAidFiles(site, row, parsed, fileLike) {
     var fs = sdk.fs;
     var user = authUser();
@@ -470,7 +475,7 @@
     var blob = parsed.fileBlob instanceof Blob ? parsed.fileBlob : null;
     var jobs = [];
     var originalPath = folder + "/" + fileName;
-    if (blob) jobs.push(uploadBlob(originalPath, blob, (fileLike && fileLike.type) || blob.type));
+    if (blob) jobs.push(uploadBlob(originalPath, blob, htmlContentType(fileName, (fileLike && fileLike.type) || blob.type)));
     pages.forEach(function (pageBlob, index) {
       var pageName = "p" + String(index + 1).padStart(2, "0") + ".jpg";
       jobs.push(uploadBlob(folder + "/" + pageName, pageBlob, "image/jpeg"));
@@ -491,7 +496,7 @@
         kind: row.kind || pair[1],
         name: row.name || fileName,
         storagePath: storagePath,
-        contentType: (fileLike && fileLike.type) || (blob && blob.type) || (pages.length ? "image/jpeg" : ""),
+        contentType: htmlContentType(fileName, (fileLike && fileLike.type) || (blob && blob.type)) || (pages.length ? "image/jpeg" : ""),
         size: (fileLike && fileLike.size) || (blob && blob.size) || 0,
         pageCount: pages.length,
         legacyId: row.legacyId || row.id,
@@ -576,20 +581,49 @@
     return type.indexOf("zip") !== -1 || /\.zip$/.test(name);
   }
 
-  function addFileAid(site, row, file) {
-    if (isSmallHtmlFile(file) && row.kind !== "דף עבודה" && row.kind !== "מבחן" && row.kind !== "תמונה" && row.kind !== "סרטון") {
-      return file.text().then(function (html) {
-        return addCloudAid(site, Object.assign({}, row, {
-          type: "html",
-          html: html,
-          role: row.role || "לומדות",
-          kind: row.kind || "לומדה"
-        }));
-      }).catch(function () {
-        toast("השמירה נכשלה");
-        return null;
-      });
+  function isHtmlUpload(file) {
+    if (!file) return false;
+    var name = String(file.name || "").toLowerCase();
+    var type = String(file.type || "").toLowerCase();
+    return (type === "text/html" || /\.html?$/.test(name)) && !rowLomdaZip(name, type);
+  }
+  // Firestore counts UTF-16 code units (max 700000); keep a margin.
+  function htmlFitsDoc(html) {
+    return byteLength(html) <= HTML_MAX && String(html).length <= 690000;
+  }
+  function storeHtmlInStorage(site, row, file) {
+    var asLomda = row.kind === "לומדה" || row.type === "lomda";
+    var next = Object.assign({}, row, { type: asLomda ? "lomda" : "html" });
+    if (!STORAGE_ENABLED || !sdk || !sdk.storage) {
+      toast("העלאת קבצים תופעל בקרוב");
+      return saveBrowserAid(site, next, { type: next.type, pages: [], fileBlob: file }, file);
     }
+    return uploadAidFiles(site, next, { type: next.type, pages: [], fileBlob: file }, file).catch(function () {
+      toast("השמירה נכשלה");
+      return null;
+    });
+  }
+  // HTML files: small ones are kept in the Firestore document, larger ones (images, design)
+  // go to Firebase Storage as type "html" so they open from any computer.
+  function addHtmlAid(site, row, file) {
+    if (file.size > HTML_MAX) return Promise.resolve(storeHtmlInStorage(site, row, file));
+    return file.text().then(function (html) {
+      if (!htmlFitsDoc(html)) return storeHtmlInStorage(site, row, file);
+      var asLomda = row.kind === "לומדה";
+      return addCloudAid(site, Object.assign({}, row, {
+        type: "html",
+        html: html,
+        role: row.role || (asLomda ? "לומדות" : "עזרים"),
+        kind: row.kind || "לומדה"
+      }));
+    }).catch(function () {
+      toast("השמירה נכשלה");
+      return null;
+    });
+  }
+
+  function addFileAid(site, row, file) {
+    if (isHtmlUpload(file)) return addHtmlAid(site, row, file);
     var lomda = row.kind === "לומדה" || row.type === "lomda" || row.lomda;
     return fileToPages(file, lomda ? { lomda: true } : null).then(function (parsed) {
       var type = row.type;

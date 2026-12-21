@@ -3130,6 +3130,26 @@
     }
     .aid-loading { margin: 40px auto; font-weight: 700; color: #5a4718; }
 
+
+    /* ===== AidView: projector display for worksheets (HTML / PDF / images) ===== */
+    .aid-show-stage.is-html { padding: 0 !important; overflow: hidden; align-items: stretch; justify-content: stretch; background: #fff; }
+    .aid-show-stage.is-html iframe.aid-html-frame {
+      display: block; width: 100% !important; height: 100% !important; min-height: 0;
+      border: 0 !important; border-radius: 0 !important; background: #fff !important; padding: 0; margin: 0; flex: 1 1 auto;
+    }
+    .aid-show-stage.aid-proj-stage { padding: 8px 10px 14px; background: #f6f1e6; }
+    body.aid-fit-width .aid-page, body.aid-fit-page .aid-page { align-items: center; }
+    body.aid-fit-width .aid-page img,
+    body.aid-fit-width .aid-page canvas.pdf-sheet,
+    body.aid-fit-page .aid-page img,
+    body.aid-fit-page .aid-page canvas.pdf-sheet {
+      width: var(--aid-w, 92vw) !important;
+      max-width: none;
+      height: auto;
+      box-shadow: 0 2px 10px rgba(40, 24, 8, 0.16);
+    }
+    body.aid-fit-width .aid-page .note-sheet, body.aid-fit-page .aid-page .note-sheet { width: var(--aid-w, 92vw); }
+    .aid-show-tools .aid-view-btn { padding: 6px 12px; font-size: 0.9rem; }
   </style>
 </head>
 <body>
@@ -3368,7 +3388,7 @@
           </div>
           <div class="aid-add-pane" data-pane="file">
             <div class="dropzone" id="dropzone">גררו לכאן קובץ, או לחצו לבחירה
-              <small>תמונה, PDF, סרטון, או HTML/ZIP של לומדה</small>
+              <small>HTML, PDF, תמונה, סרטון או ZIP</small>
               <input type="file" id="aidFiles" accept="image/*,video/*,application/pdf,.pdf,text/html,.html,.htm,.zip,application/zip" multiple hidden />
             </div>
             <div class="kind-pick" id="kindPick" hidden>
@@ -3478,6 +3498,16 @@
   <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
   <script src="vendor/pdfjs/pdf.min.js"></script>
   <script src="pdf-sheets.js?v=20261109"></script>
+  <script src="aid-view.js?v=20261221"></script>
+<script>
+if (window.AidView) AidView.init({
+  toast: function (t) { if (window.showToast) showToast(t); },
+  toolbar: function () { var t = document.querySelector("#aidShow .aid-show-tools"); return t; },
+  toolbarBefore: function () { return document.querySelector("#aidShow .aid-show-tools").firstElementChild; },
+  pagesHost: function () { return document.querySelector("#aidShowStage .aid-page"); },
+  zoomReadout: function () { return document.getElementById("aidZoomReadout"); }
+});
+</script>
   <script src="notes.js?v=20261111c"></script>
   <script src="yh-firebase-config.js"></script>
   <script src="yh-auth.js"></script>
@@ -11856,7 +11886,9 @@ function mountDafNotes() {
 }
 // Worksheets whose pages could not be converted to images: drawn here with pdf.js.
 function isPdfAidRow(row) {
-  if (!row || (row.pages && row.pages.length)) return false;
+  if (!row) return false;
+  var hasOriginalPdf = !!(row.file || row.fileBlob) && (row.type === "pdf" || /pdf/i.test((row.fileBlob && row.fileBlob.type) || row.contentType || "") || /\.pdf($|[?#])/i.test(String(row.file || "")) || /\.pdf$/i.test(String(row.name || "")));
+  if (row.pages && row.pages.length && !(hasOriginalPdf && window.PdfSheets && PdfSheets.available())) return false;
   var blobType = row.fileBlob && row.fileBlob.type ? row.fileBlob.type : "";
   return row.type === "pdf" || /pdf/i.test(blobType) || /\.pdf($|[?#])/i.test(String(row.file || ""));
 }
@@ -11966,6 +11998,7 @@ function kindOf(row) {
 function isWorksheetAid(row) {
   if (!row) return false;
   if (row.type === "youtube" || row.type === "video" || row.type === "quote" || row.type === "link" || row.type === "lomda") return false;
+  if (window.AidView && AidView.isHtmlWorksheet(row)) return true;
   return kindOf(row) === "דף עבודה";
 }
 function worksheetPdfUrl(row) {
@@ -11985,6 +12018,10 @@ function syncPrintButton(row) {
 function printAid(row) {
   if (!isWorksheetAid(row)) {
     showToast("אפשר להדפיס רק דפי עבודה");
+    return;
+  }
+  if (window.AidView && AidView.isHtmlFileAid(row) && !AidView.isZipAid(row)) {
+    AidView.printHtml(row);
     return;
   }
   var pdf = worksheetPdfUrl(row);
@@ -12040,6 +12077,10 @@ function printAid(row) {
 }
 
 function setAidZoom(next) {
+  if (window.AidView && AidView.zoom(AidView.zoomValue() + (next - aidZoom))) {
+    aidZoom = AidView.zoomValue();
+    return;
+  }
   aidZoom = Math.max(0.45, Math.min(2.4, next));
   var page = document.querySelector(".aid-page");
   if (page) page.style.transform = "scale(" + aidZoom + ")";
@@ -12056,8 +12097,9 @@ function closeAidShow() {
   if (!stage) return;
   stage.querySelectorAll("video").forEach(function (v) { try { v.pause(); } catch (e) {} });
   stage.innerHTML = "";
-  stage.classList.remove("is-quote");
-  document.getElementById("aidShow").classList.remove("is-open", "can-print-aid");
+  stage.classList.remove("is-quote", "is-html", "aid-proj-stage");
+  document.getElementById("aidShow").classList.remove("is-open", "can-print-aid", "is-html-aid");
+  if (window.AidView) AidView.reset();
   if (typeof syncOverlayLock === "function") syncOverlayLock();
   mountDafNotes();
 }
@@ -12237,13 +12279,37 @@ function addUrlAid(type, titleSel, urlSel) {
   });
 }
 
+function openHtmlWorksheetAid(row) {
+  viewingAid = row;
+  var stage = document.getElementById("aidShowStage");
+  stage.innerHTML = "";
+  stage.classList.remove("is-quote");
+  stage.classList.add("is-html");
+  document.getElementById("aidShowTitle").textContent = row.name || "דף עבודה";
+  aidZoom = 1;
+  var frame = document.createElement("iframe");
+  frame.className = "aid-html-frame";
+  frame.title = row.name || "דף עבודה";
+  stage.appendChild(frame);
+  syncPrintButton(row);
+  document.getElementById("aidShow").classList.add("is-open");
+  if (typeof syncOverlayLock === "function") syncOverlayLock();
+  if (window.PageNotes) PageNotes.mount(null, null);
+  AidView.showHtml(row, frame);
+}
 function openAid(row) {
+  // HTML saved as a worksheet / test / aid is shown as a projector worksheet.
+  if (window.AidView && AidView.isHtmlWorksheet(row) && (row.html || row.file || row.fileBlob)) {
+    return openHtmlWorksheetAid(row);
+  }
   if (openAidLinkOrLomda(row)) return;
   viewingAid = row;
   var stage = document.getElementById("aidShowStage");
   document.getElementById("aidShowTitle").textContent = quoteDisplayName(row) || "עזר";
   stage.innerHTML = "";
   stage.classList.toggle("is-quote", row.type === "quote");
+  stage.classList.remove("is-html");
+  aidZoom = 1;
   syncPrintButton(row);
   var sheet = null;
   if (row.type === "quote") {
@@ -12289,13 +12355,13 @@ function openAid(row) {
     stage.appendChild(video);
   } else if (row.type === "html") {
     var htmlFrame = document.createElement("iframe");
-    htmlFrame.className = "aid-html-frame";
+    htmlFrame.className = "aid-html-frame lomda-frame";
     htmlFrame.title = row.name || "עזר";
-    var trustedBuiltin = !row.personal && !row.firestore && !row.browserOnly && !row.html && row.file;
-    if (!trustedBuiltin) htmlFrame.setAttribute("sandbox", "allow-scripts");
-    if (row.html) htmlFrame.srcdoc = row.html;
-    else if (row.file) htmlFrame.src = row.file;
+    stage.classList.add("is-html");
     stage.appendChild(htmlFrame);
+    if (window.AidView) AidView.showHtml(row, htmlFrame, { lomda: true });
+    else if (row.html) htmlFrame.srcdoc = row.html;
+    else if (row.file) htmlFrame.src = row.file;
   } else {
     var page = document.createElement("div");
     page.className = "aid-page";
@@ -12314,6 +12380,10 @@ function openAid(row) {
   document.getElementById("aidShow").classList.add("is-open");
   if (typeof syncOverlayLock === "function") syncOverlayLock();
   mountAidNotes(row, sheet);
+  if (window.AidView) {
+    if (sheet) AidView.shownPages(row);
+    else if (!(row.type === "html")) AidView.shownOther(row);
+  }
 }
 function currentUser() {
   return currentUsername();
@@ -12754,6 +12824,7 @@ function renderAids() {
         }
       }
       card.appendChild(cap);
+      if (window.AidView) AidView.decorateCard(card, row);
       card.onclick = function () { openAid(row); };
       grid.appendChild(card);
     });
@@ -12777,20 +12848,25 @@ function hideKindPick() {
   var el = document.getElementById("kindPick");
   if (el) el.hidden = true;
 }
-function isLomdaFile(f) {
+function isHtmlUploadFile(f) {
+      var type = (f.type || "").toLowerCase();
+      var name = (f.name || "").toLowerCase();
+      return type === "text/html" || /\.html?$/i.test(name);
+    }
+    function isLomdaFile(f) {
   var type = (f.type || "").toLowerCase();
   var name = (f.name || "").toLowerCase();
-  return type === "text/html" || type.indexOf("zip") !== -1 || /\.(html?|zip)$/i.test(name);
+  return type.indexOf("zip") !== -1 || /\.zip$/i.test(name);
 }
 function askKind(files) {
   if (!isOwner()) return;
   var list = Array.from(files || []).filter(function (f) {
     var type = (f.type || "").toLowerCase();
     var name = (f.name || "").toLowerCase();
-    return type.indexOf("image/") === 0 || type.indexOf("video/") === 0 || type.indexOf("pdf") !== -1 || name.slice(-4) === ".pdf" || isLomdaFile(f);
+    return type.indexOf("image/") === 0 || type.indexOf("video/") === 0 || type.indexOf("pdf") !== -1 || name.slice(-4) === ".pdf" || isLomdaFile(f) || isHtmlUploadFile(f);
   });
   if (!list.length) {
-    showToast("אפשר לגרור תמונות, סרטונים, קובצי PDF, או HTML/ZIP של לומדה");
+    showToast("אפשר להעלות HTML, PDF, תמונה, סרטון או ZIP");
     return;
   }
   pendingFiles = list;
@@ -12830,8 +12906,8 @@ function addFiles(files, kind) {
     renderAids();
     if (window.YH_STORAGE_ENABLED) showToast("נשמר");
   }).catch(function (err) {
-    if (err && err.message === "pick-lomda") showToast("קובץ HTML או ZIP יש לשמור כלומדה");
-    else if (err && err.message === "type") showToast("אפשר לגרור תמונות, סרטונים, קובצי PDF, או HTML/ZIP של לומדה");
+    if (err && err.message === "pick-lomda") showToast("קובץ ZIP יש לשמור כלומדה");
+    else if (err && err.message === "type") showToast("אפשר להעלות HTML, PDF, תמונה, סרטון או ZIP");
     else showToast("השמירה נכשלה");
   });
 }
