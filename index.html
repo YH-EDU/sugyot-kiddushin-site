@@ -2738,9 +2738,9 @@
       object-fit: contain;
     }
     .quote-box {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 6px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
       align-items: stretch;
       border: 1px solid #e4d3ae;
       background: #fffdf8;
@@ -2777,15 +2777,12 @@
       color: #1c140c;
     }
     .quote-box textarea {
-      grid-column: 1;
-      min-height: 52px;
-      height: 52px;
       resize: vertical;
+      min-height: 96px;
       font-family: "Frank Ruhl Libre", "Times New Roman", serif;
-      font-size: 1rem;
-      line-height: 1.4;
+      font-size: 1.15rem;
+      line-height: 1.6;
     }
-    .quote-box input { grid-column: 1 / -1; }
     .quote-actions { display: flex; }
     .quote-actions .ghost-btn { height: 100%; padding: 6px 12px; white-space: nowrap; }
     .aid-quote-preview {
@@ -2828,6 +2825,107 @@
       font-size: 1em;
       line-height: 1.65;
       white-space: pre-wrap;
+    }
+    .aid-add {
+      border: 1px solid #e4d3ae;
+      background: #fffdf8;
+      border-radius: 14px;
+      padding: 10px;
+      margin: 16px 0 0;
+    }
+    .aid-add[hidden] { display: none !important; }
+    html:not(.teacher) .aid-add { display: none !important; }
+    .aid-add-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0 0 10px;
+    }
+    .aid-add-tab {
+      border: 1px solid #c9a227;
+      background: #fff8dc;
+      color: #1c140c;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .aid-add-tab.is-on {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #fff8dc;
+    }
+    .aid-add-pane .yt-row { margin-bottom: 0; }
+    .aid-add-pane .dropzone { margin-bottom: 0; display: flex; flex-direction: column; gap: 4px; }
+    .aid-add-pane .dropzone small { font-weight: 600; opacity: 0.85; }
+    .aid-add-pane .kind-pick { margin: 10px 0 0; }
+    .link-kind {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px;
+      border: 1px solid #d8c6a0;
+      border-radius: 10px;
+      background: #fff;
+    }
+    .link-kind span { font-weight: 700; font-size: 0.85rem; padding: 0 6px; color: #5a4718; }
+    .link-kind button {
+      border: 0;
+      background: transparent;
+      color: #1c140c;
+      border-radius: 8px;
+      padding: 5px 12px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .link-kind button.is-on { background: var(--navy); color: #fff8dc; }
+    .quote-fields { display: flex; gap: 8px; }
+    .quote-fields input { flex: 1; min-width: 0; }
+    .quote-actions { align-items: center; gap: 8px; flex-wrap: wrap; }
+    .quote-note { font-weight: 700; color: #5a4718; font-size: 0.85rem; }
+    .aid-card .aid-quote-preview {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+      background: linear-gradient(180deg, #fffdf8 0%, #f6ecd2 100%);
+      border-bottom: 1px solid #e4d3ae;
+    }
+    .aid-quote-preview .aqp-text {
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .aid-quote-preview .aqp-source { font-size: 0.78rem; font-weight: 800; color: #5a4718; }
+    .aid-edit {
+      position: absolute;
+      top: 6px;
+      left: 38px;
+      height: 26px;
+      padding: 0 9px;
+      border: 0;
+      border-radius: 999px;
+      background: rgba(20, 15, 10, 0.72);
+      color: #fff;
+      font: 700 0.72rem inherit;
+      cursor: pointer;
+      z-index: 2;
+    }
+    html:not(.teacher) .aid-edit { display: none !important; }
+    .aid-quote-source {
+      margin: 0.9em 0 0;
+      font-family: "Frank Ruhl Libre", "Times New Roman", serif;
+      font-weight: 800;
+      font-size: 0.5em;
+      color: #5a4718;
+      text-align: center;
+    }
+    @media (max-width: 720px) {
+      .quote-fields { flex-direction: column; }
+      .aid-add-tab { flex: 1 1 45%; padding: 6px 8px; font-size: 0.9rem; }
     }
     .yt-row {
       display: flex;
@@ -3057,7 +3155,7 @@
         </div>
         <div class="admin-section">
           <h3>שמירה באתר</h3>
-          <p>מפתח הגיטהאב נמצא בלשונית העזרים, ומוצג רק לבעל החשבון.</p>
+          <p>העזרים נשמרים בשרת אחרי כניסה עם חשבון Google של בעל האתר.</p>
         </div>
       </div>
     </div>
@@ -3260,43 +3358,61 @@
       </div>
       <div class="sugya-diagram" id="sugyaDiagram" hidden></div>
       <div class="quiz" id="sugyaAids" hidden>
-        <div class="save-box" id="saveBox"></div>
         <div class="aids-grid" id="aidsGrid"></div>
-        <div class="quote-box" id="quoteBox">
-          <h3>פסוק או ציטוט להקרנה</h3>
-          <p>הדביקו פסוק או טקסט — נשמר לסוגיא ומוקרן.</p>
-          <textarea id="quoteText" rows="2" placeholder="הדביקו כאן את הפסוק או את הציטוט"></textarea>
-          <div class="quote-actions">
-            <button type="button" class="ghost-btn" id="quoteProject" style="color:#1c140c;border-color:#c9a227;background:#fff8dc">הקרן</button>
+        <div class="aid-add" id="aidAdd">
+          <div class="aid-add-tabs" id="aidAddTabs" role="tablist" aria-label="הוספת עזר">
+            <button type="button" class="aid-add-tab is-on" role="tab" aria-selected="true" data-add="file">קובץ / דף עבודה</button>
+            <button type="button" class="aid-add-tab" role="tab" aria-selected="false" data-add="video">סרטון</button>
+            <button type="button" class="aid-add-tab" role="tab" aria-selected="false" data-add="link">קישור (אתר או לומדה)</button>
+            <button type="button" class="aid-add-tab" role="tab" aria-selected="false" data-add="quote">פסוק / מקור להקרנה</button>
           </div>
-          <input id="quoteTitle" type="text" placeholder="כותרת לזיהוי, לא חובה" />
-        </div>
-        <div class="yt-row">
-          <input id="ytUrl" type="url" placeholder="קישור יוטיוב" />
-          <button type="button" class="ghost-btn" id="ytAdd" style="color:#1c140c;border-color:#c9a227;background:#fff8dc">הוסף</button>
-        </div>
-        <div class="yt-row add-extra" id="siteRow">
-          <input id="siteTitle" type="text" placeholder="כותרת הקישור" />
-          <input id="siteUrl" type="url" dir="ltr" placeholder="https://..." />
-          <button type="button" class="ghost-btn" id="siteAdd" style="color:#1c140c;border-color:#c9a227;background:#fff8dc">הוסף קישור לאתר</button>
-        </div>
-        <div class="yt-row add-extra" id="lomdaRow">
-          <input id="lomdaTitle" type="text" placeholder="שם הלומדה" />
-          <input id="lomdaUrl" type="url" dir="ltr" placeholder="קישור ללומדה, אם יש" />
-          <button type="button" class="ghost-btn" id="lomdaAdd" style="color:#1c140c;border-color:#c9a227;background:#fff8dc">הוסף לומדה</button>
-        </div>
-        <p class="add-hint">אפשר גם לגרור קובץ HTML או ZIP של לומדה לתיבה למטה.</p>
-        <div class="dropzone" id="dropzone">גררו לכאן קובץ
-          <input type="file" id="aidFiles" accept="image/*,video/*,application/pdf,.pdf,text/html,.html,.htm,.zip,application/zip" multiple hidden />
-        </div>
-        <div class="kind-pick" id="kindPick" hidden>
-          <span>מה לשמור?</span>
-          <button type="button" class="ghost-btn" data-kind="דף עבודה" style="color:#1c140c;border-color:#c9a227;background:#fff8dc">דף עבודה</button>
-          <button type="button" class="ghost-btn" data-kind="סרטון" style="color:#1c140c;border-color:#c9a227;background:#fff8dc">סרטון</button>
-          <button type="button" class="ghost-btn" data-kind="תמונה" style="color:#1c140c;border-color:#c9a227;background:#fff8dc">תמונה</button>
-          <button type="button" class="ghost-btn" data-kind="מבחן" style="color:#1c140c;border-color:#c9a227;background:#fff8dc">מבחן</button>
-          <button type="button" class="ghost-btn" data-kind="לומדה" style="color:#1c140c;border-color:#c9a227;background:#fff8dc">לומדה</button>
-          <button type="button" class="ghost-btn" id="kindCancel" style="color:#1c140c;border-color:#c9a227">ביטול</button>
+          <div class="aid-add-pane" data-pane="file">
+            <div class="dropzone" id="dropzone">גררו לכאן קובץ, או לחצו לבחירה
+              <small>תמונה, PDF, סרטון, או HTML/ZIP של לומדה</small>
+              <input type="file" id="aidFiles" accept="image/*,video/*,application/pdf,.pdf,text/html,.html,.htm,.zip,application/zip" multiple hidden />
+            </div>
+            <div class="kind-pick" id="kindPick" hidden>
+              <span>מה לשמור?</span>
+              <button type="button" class="ghost-btn" data-kind="דף עבודה" style="color:#1c140c;border-color:#c9a227;background:#fff8dc">דף עבודה</button>
+              <button type="button" class="ghost-btn" data-kind="סרטון" style="color:#1c140c;border-color:#c9a227;background:#fff8dc">סרטון</button>
+              <button type="button" class="ghost-btn" data-kind="תמונה" style="color:#1c140c;border-color:#c9a227;background:#fff8dc">תמונה</button>
+              <button type="button" class="ghost-btn" data-kind="מבחן" style="color:#1c140c;border-color:#c9a227;background:#fff8dc">מבחן</button>
+              <button type="button" class="ghost-btn" data-kind="לומדה" style="color:#1c140c;border-color:#c9a227;background:#fff8dc">לומדה</button>
+              <button type="button" class="ghost-btn" id="kindCancel" style="color:#1c140c;border-color:#c9a227">ביטול</button>
+            </div>
+          </div>
+          <div class="aid-add-pane" data-pane="video" hidden>
+            <div class="yt-row" id="ytRow">
+              <input id="ytUrl" type="url" dir="ltr" placeholder="הדביקו קישור יוטיוב" />
+              <button type="button" class="ghost-btn" id="ytAdd" style="color:#1c140c;border-color:#c9a227;background:#fff8dc">הוסף סרטון</button>
+            </div>
+          </div>
+          <div class="aid-add-pane" data-pane="link" hidden>
+            <div class="yt-row add-extra" id="siteRow">
+              <input id="siteTitle" type="text" placeholder="כותרת הקישור" />
+              <input id="siteUrl" type="url" dir="ltr" placeholder="https://..." />
+              <div class="link-kind" id="linkKind" role="radiogroup" aria-label="סוג הקישור">
+                <span>להציג כ:</span>
+                <button type="button" role="radio" aria-checked="true" class="is-on" data-link-type="link">אתר</button>
+                <button type="button" role="radio" aria-checked="false" data-link-type="lomda">לומדה</button>
+              </div>
+              <button type="button" class="ghost-btn" id="siteAdd" style="color:#1c140c;border-color:#c9a227;background:#fff8dc">הוסף קישור</button>
+            </div>
+          </div>
+          <div class="aid-add-pane" data-pane="quote" hidden>
+            <div class="quote-box" id="quoteBox">
+              <div class="quote-fields">
+                <input id="quoteTitle" type="text" placeholder="כותרת, לא חובה" />
+                <input id="quoteSource" type="text" placeholder="שם המקור / מראה מקום, למשל: תהלים כג, א" />
+              </div>
+              <textarea id="quoteText" rows="4" placeholder="הדביקו כאן את הפסוק או את המקור"></textarea>
+              <div class="quote-actions">
+                <button type="button" class="ghost-btn" id="quoteSave" style="color:#1c140c;border-color:#c9a227;background:#fff8dc">שמור והקרן</button>
+                <button type="button" class="ghost-btn" id="quoteCancelEdit" style="color:#1c140c;border-color:#c9a227" hidden>ביטול עריכה</button>
+                <span class="quote-note" id="quoteEditNote" hidden>עריכת פסוק / מקור קיים</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -4228,10 +4344,58 @@ const LEGACY_ID_MAP = {
   "38": "s5", "39": "s6", "40": "s7", "41": "s8",
   "42": "41", "43": "42", "44": "43"
 };
+// מעבר מזהים ישנים (01–44, 12a) למזהי החוברת המעודכנת.
+// אזורי מיקוד: ההמרה נעשית לפי תוכן הרשימה (ולא לפי דגל חד־פעמי), כדי שגם רשימה
+// שהועתקה ממפתח ישן ("kiddushin-daf-zones-v5" בלי סיומת, או ":_guest") תומר.
+// כל המרה נשמרת בארכיון, וסימון שהוחזר (undo) לא יומר שוב.
+const LEGACY_ZONES_ARCHIVE = "kiddushin-daf-zones-legacy-archive-v20261221";
+const RESTORED_ZONES_ARCHIVE = "kiddushin-daf-zones-restored-v20261221";
+function isLegacyZoneList(arr) {
+  return Array.isArray(arr) && arr.some(function (z) {
+    if (!z || typeof z !== "object") return false;
+    const sid = String(z.sugya || "");
+    return sid === "01" || sid === "12a" || /^[a-m]$/.test(sid) || sid === "mid";
+  });
+}
+function remapLegacyZoneList(arr) {
+  return arr.map(function (z) {
+    if (!z || typeof z !== "object") return z;
+    const oldS = String(z.sugya || "");
+    const newS = LEGACY_ID_MAP[oldS] || oldS;
+    const copy = Object.assign({}, z, { sugya: newS });
+    if (oldS !== newS && typeof copy.id === "string" && copy.id.indexOf(oldS) === 0) {
+      copy.id = newS + copy.id.slice(oldS.length);
+    }
+    return copy;
+  });
+}
+function migrateLegacyZoneKey(key) {
+  try {
+    const raw = localStorage.getItem(key);
+    if (!raw) return false;
+    const arr = JSON.parse(raw);
+    if (!isLegacyZoneList(arr)) return false;
+    let restored = [];
+    try { restored = JSON.parse(localStorage.getItem(RESTORED_ZONES_ARCHIVE) || "[]") || []; } catch (e) {}
+    if (restored.indexOf(raw) >= 0) return false;
+    let archive = {};
+    try { archive = JSON.parse(localStorage.getItem(LEGACY_ZONES_ARCHIVE) || "{}") || {}; } catch (e) {}
+    if (!archive[key]) archive[key] = raw;
+    localStorage.setItem(LEGACY_ZONES_ARCHIVE, JSON.stringify(archive));
+    localStorage.setItem(key, JSON.stringify(remapLegacyZoneList(arr)));
+    return true;
+  } catch (e) { return false; }
+}
+function migrateAllLegacyZoneKeys() {
+  const keys = [zonesKey(), STORE_KEY_BASE + ":_guest", STORE_KEY_BASE,
+    "kiddushin-daf-zones-v4", "kiddushin-daf-zones-v3", "kiddushin-daf-zones-v2"];
+  keys.forEach(migrateLegacyZoneKey);
+}
 function migrateLegacyKiddushinIds() {
   const uid = currentUsername() || "_guest";
   const flagKey = "kiddushin-id-migration-v20261221:" + uid;
   try {
+    migrateAllLegacyZoneKeys();
     if (localStorage.getItem(flagKey) === "done") return;
     function remapObjKeys(obj) {
       if (!obj || typeof obj !== "object" || Array.isArray(obj)) return obj;
@@ -4241,24 +4405,6 @@ function migrateLegacyKiddushinIds() {
         if (!(nk in out)) out[nk] = obj[k];
       });
       return out;
-    }
-    // 1. Zones
-    const zRaw = localStorage.getItem(zonesKey());
-    if (zRaw) {
-      const zArr = JSON.parse(zRaw);
-      if (Array.isArray(zArr)) {
-        const remapped = zArr.map(function (z) {
-          if (!z || typeof z !== "object") return z;
-          const oldS = z.sugya;
-          const newS = LEGACY_ID_MAP[oldS] || oldS;
-          const copy = Object.assign({}, z, { sugya: newS });
-          if (oldS !== newS && typeof copy.id === "string" && copy.id.indexOf(oldS) === 0) {
-            copy.id = newS + copy.id.slice(oldS.length);
-          }
-          return copy;
-        });
-        localStorage.setItem(zonesKey(), JSON.stringify(remapped));
-      }
     }
     // 2. Content overrides
     const cRaw = localStorage.getItem(contentKey());
@@ -4907,9 +5053,10 @@ function cloneZones(list) {
 }
 function loadZones() {
   try {
+    migrateAllLegacyZoneKeys();
     let saved = JSON.parse(localStorage.getItem(zonesKey()) || "null");
     // אם למשתמש אין עדיין שמירה — קודם ננסה את המיקומים המדויקים הישנים מהמחשב (v5 וכו'), ואם אין — את מה שנשלח באתר.
-    if (!Array.isArray(saved) || !saved.length) {
+    if (!Array.isArray(saved)) {
       saved = JSON.parse(localStorage.getItem("kiddushin-daf-zones-v5") || "null")
         || JSON.parse(localStorage.getItem("kiddushin-daf-zones-v4") || "null")
         || JSON.parse(localStorage.getItem("kiddushin-daf-zones-v3") || "null")
@@ -4993,6 +5140,7 @@ function loadZones() {
       saved.forEach(function (z) {
         if (!z || !z.id || mapped.some(function (m) { return m.id === z.id; })) return;
         if ((z.part || "gemara") !== "gemara" || !z.sugya || !z.page) return;
+        if (!SUGYOT[z.sugya]) return; // אזור של סוגיה שאינה קיימת (שארית ישנה) — לא נטען
         const extra = Object.assign({}, z, { part: "gemara", dh: "" });
         extra.rects = Array.isArray(z.rects) ? z.rects.map(clampBox) : (z.width > 0 && z.height > 0 ? [clampBox(z)] : []);
         syncPrimary(extra);
@@ -5000,7 +5148,7 @@ function loadZones() {
       });
       return mapped.filter(function (z) {
         if (!z || (z.part || "gemara") !== "gemara") return true;
-        if (z.sugya === "l" && z.page === "37a") return false;
+        if (!SUGYOT[z.sugya]) return false;
         const pages = pagesFromDaf((SUGYOT[z.sugya] || {}).daf);
         if (!pages.length) return true;
         return pages.indexOf(z.page) >= 0;
@@ -5063,16 +5211,10 @@ function pageIndexOf(pageId) {
   const i = PAGES.findIndex(function (p) { return p.id === pageId; });
   return i < 0 ? 99 : i;
 }
+// עמודי הגמרא של סוגיה נקבעים לפי הדף והעמוד המתועדים שלה (s.daf) בלבד,
+// כדי שסימון שנעשה בעבר על עמוד אחר לא ישייך את הסוגיה לעמוד הלא נכון.
 function pagesOfSugya(id) {
-  const fromDaf = pagesFromDaf((SUGYOT[id] || {}).daf);
-  const fromZones = ZONES.filter(function (z) {
-    return z.sugya === id && (z.part || "gemara") === "gemara";
-  }).map(function (z) { return z.page; });
-  const out = [];
-  PAGES.forEach(function (p) {
-    if (fromDaf.indexOf(p.id) >= 0 || fromZones.indexOf(p.id) >= 0) out.push(p.id);
-  });
-  return out.length ? out : fromDaf.slice();
+  return pagesFromDaf((SUGYOT[id] || {}).daf);
 }
 function gemaraZonesOf(sugyaId) {
   return ZONES.filter(function (z) {
@@ -5283,7 +5425,8 @@ function renderZones() {
 function pickZoneForEditing(zone) {
   if (!zone) return;
   measureOpenSugya = zone.sugya;
-  if (zoneRects(zone).length && zone.page !== currentPage().id) {
+  // גם אזור שעוד לא סומן נפתח על העמוד שלו, כדי שהסימון יישמר בעמוד הנכון של הסוגיה.
+  if (zone.page && zone.page !== currentPage().id && PAGES.some(function (p) { return p.id === zone.page; })) {
     goToPage(PAGES.findIndex(function (p) { return p.id === zone.page; }));
   }
   drawSlot = 0;
@@ -5533,6 +5676,15 @@ function applyDrawnBox(zone, box) {
   if (!zone) return null;
   const pageId = currentPage().id;
   if ((zone.part || "gemara") === "gemara" && zone.page !== pageId) {
+    const own = pagesOfSugya(zone.sugya);
+    if (own.length && own.indexOf(pageId) < 0) {
+      const target = own.indexOf(zone.page) >= 0 ? zone.page : own[0];
+      showToast(sugyaTitleLine(sugyaOf(zone)) + " נמצאת ב" + own.map(pageLabelOf).join(" – ") + " — עברו לעמוד שלה כדי לסמן", 3400);
+      goToPage(PAGES.findIndex(function (p) { return p.id === target; }));
+      const again = ZONES.find(function (z) { return z.sugya === zone.sugya && (z.part || "gemara") === "gemara" && z.page === target; });
+      if (again) selectZone(again.id);
+      return null;
+    }
     zone = ensureGemaraZoneOnPage(zone.sugya, pageId);
   }
   if (zone.page && zone.page !== pageId) {
@@ -7939,8 +8091,7 @@ function setSugyaTab(which) {
   }
   else if (which === "aids") {
     if (typeof hideKindPick === "function") hideKindPick();
-    if (typeof renderSaveBox === "function") renderSaveBox();
-    if (typeof renderAids === "function") renderAids();
+      if (typeof renderAids === "function") renderAids();
   }
   else if (which === "diagram") renderDiagram();
   else renderAramaic();
@@ -9523,8 +9674,7 @@ function refreshOpenSugyaView() {
       renderAramaic();
     } else if (keepTab === "aids") {
       if (typeof hideKindPick === "function") hideKindPick();
-      if (typeof renderSaveBox === "function") renderSaveBox();
-      if (typeof renderAids === "function") renderAids();
+          if (typeof renderAids === "function") renderAids();
     }
     updateSugyaTeacherTools();
   } finally {
@@ -11159,7 +11309,7 @@ function goToPage(index) {
     const keepZ = ZONES.find(function (z) { return z.id === keepSel; });
     if (keepZ && (keepZ.part || "gemara") === "gemara" && pagesOfSugya(keepZ.sugya).indexOf(p.id) >= 0) {
       selectedZoneId = ensureGemaraZoneOnPage(keepZ.sugya, p.id).id;
-    } else if (keepZ && !zoneRects(keepZ).length) {
+    } else if (keepZ && !zoneRects(keepZ).length && keepZ.page === p.id) {
       selectedZoneId = keepSel;
     }
   }
@@ -11802,7 +11952,7 @@ var KIND_ROLE = {
   "לומדה": "לומדות"
 };
 function kindOf(row) {
-  if (row && row.type === "quote") return "ציטוט";
+  if (row && row.type === "quote") return "פסוק / מקור";
   if (row && (row.type === "link" || row.kind === "קישור לאתר")) return "קישור לאתר";
   if (row && (row.type === "lomda" || row.kind === "לומדה" || row.role === "לומדות")) return "לומדה";
   if (row && row.kind) return row.kind;
@@ -12089,7 +12239,7 @@ function openAid(row) {
   if (openAidLinkOrLomda(row)) return;
   viewingAid = row;
   var stage = document.getElementById("aidShowStage");
-  document.getElementById("aidShowTitle").textContent = row.name || "עזר";
+  document.getElementById("aidShowTitle").textContent = quoteDisplayName(row) || "עזר";
   stage.innerHTML = "";
   stage.classList.toggle("is-quote", row.type === "quote");
   syncPrintButton(row);
@@ -12105,6 +12255,13 @@ function openAid(row) {
     body.className = "aid-quote-text";
     body.textContent = row.text || "";
     board.appendChild(body);
+    var qSource = quoteParts(row).source;
+    if (qSource) {
+      var srcLine = document.createElement("p");
+      srcLine.className = "aid-quote-source";
+      srcLine.textContent = "(" + qSource + ")";
+      board.appendChild(srcLine);
+    }
     stage.appendChild(board);
     var readout = document.getElementById("aidZoomReadout");
     if (readout) readout.textContent = "100%";
@@ -12248,7 +12405,6 @@ function enterApp() {
   if (isOwner() && window.YHAccounts && YHAccounts.offerMigration) {
     YHAccounts.offerMigration();
   }
-  if (typeof renderSaveBox === "function") renderSaveBox();
 }
 function showLogin(clearSession) {
   if (clearSession && window.YHAccounts && YHAccounts.signOut) YHAccounts.signOut();
@@ -12270,46 +12426,6 @@ function closeAdmin() {
   document.getElementById("adminGate").classList.remove("is-open");
   if (typeof syncOverlayLock === "function") syncOverlayLock();
 }
-function renderSaveBox() {
-  var box = document.getElementById("saveBox");
-  if (!box) return;
-  box.innerHTML = "";
-  if (!isAdmin()) return;
-  if (window.TefillinStore && TefillinStore.canSave()) {
-    var ok = document.createElement("span");
-    ok.className = "save-ok";
-    ok.textContent = "שמירה באתר פעילה";
-    var clear = document.createElement("button");
-    clear.type = "button";
-    clear.className = "ghost-btn";
-    clear.style.cssText = "color:#1c140c;border-color:#c9a227";
-    clear.textContent = "נתק מפתח";
-    clear.onclick = function () { TefillinStore.setToken(""); renderSaveBox(); };
-    box.appendChild(ok);
-    box.appendChild(clear);
-    return;
-  }
-  var input = document.createElement("input");
-  input.type = "password";
-  input.placeholder = "מפתח גיטהאב לשמירה באתר (פעם אחת)";
-  input.autocomplete = "off";
-  var btn = document.createElement("button");
-  btn.type = "button";
-  btn.className = "ghost-btn";
-  btn.style.cssText = "color:#1c140c;border-color:#c9a227;background:#fff8dc";
-  btn.textContent = "הפעל שמירה באתר";
-  btn.onclick = function () {
-    if (!input.value.trim()) {
-      showToast("צריך מפתח GitHub עם הרשאת repo");
-      return;
-    }
-    TefillinStore.setToken(input.value.trim());
-    renderSaveBox();
-    showToast("מעכשיו גרירה וקישורים יישמרו באתר");
-  };
-  box.appendChild(input);
-  box.appendChild(btn);
-}
 function youtubeIdFromUrl(url) {
   url = String(url || "").replace(/[\u200e\u200f\u202a-\u202e]/g, "").trim();
   if (/^[\w-]{11}$/.test(url)) return url;
@@ -12326,13 +12442,26 @@ function youtubeIdFromUrl(url) {
   }
   return "";
 }
+// פסוק / מקור: שם המקור נשמר בתוך name אחרי מפריד בלתי־נראה (כללי Firestore לא מתירים שדה source).
+var QUOTE_SRC_SEP = "⁣";
+function quoteParts(row) {
+  var raw = String((row && row.name) || "");
+  var i = raw.indexOf(QUOTE_SRC_SEP);
+  if (i < 0) return { title: raw, source: "" };
+  return { title: raw.slice(0, i), source: raw.slice(i + QUOTE_SRC_SEP.length) };
+}
+function quoteDisplayName(row) {
+  if (!row || row.type !== "quote") return (row && row.name) || "";
+  var p = quoteParts(row);
+  return p.title || p.source || "פסוק / מקור";
+}
 function normalizeQuoteText(raw) {
   return String(raw || "").replace(/\u00a0/g, " ").replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
 }
 function quoteTitleFrom(text, given) {
-  var title = String(given || "").trim();
+  var title = String(given || "").replace(/⁣/g, "").trim();
   if (title) return title.slice(0, 80);
-  var line = text.split("\n").map(function (s) { return s.trim(); }).filter(Boolean)[0] || "ציטוט";
+  var line = text.split("\n").map(function (s) { return s.trim(); }).filter(Boolean)[0] || "פסוק / מקור";
   return line.length > 42 ? line.slice(0, 42) + "…" : line;
 }
 function quoteIsProse(text) {
@@ -12348,7 +12477,39 @@ function quoteBaseSize(text) {
   if (n < 320) return 36;
   return 28;
 }
-function projectQuote() {
+var editingQuote = null;
+function canEditQuote(row) {
+  return !!(row && row.type === "quote" && (row.firestore || row.personal || row.browserOnly || row.legacyLocal));
+}
+function setQuoteEditState(row) {
+  editingQuote = row || null;
+  var cancel = document.getElementById("quoteCancelEdit");
+  var note = document.getElementById("quoteEditNote");
+  var save = document.getElementById("quoteSave");
+  if (cancel) cancel.hidden = !editingQuote;
+  if (note) note.hidden = !editingQuote;
+  if (save) save.textContent = editingQuote ? "שמור שינויים והקרן" : "שמור והקרן";
+}
+function clearQuoteForm() {
+  ["quoteTitle", "quoteSource", "quoteText"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.value = "";
+  });
+  setQuoteEditState(null);
+}
+function startQuoteEdit(row) {
+  if (!isOwner() || !canEditQuote(row)) return;
+  var parts = quoteParts(row);
+  showAddPane("quote");
+  document.getElementById("quoteTitle").value = parts.title;
+  document.getElementById("quoteSource").value = parts.source;
+  document.getElementById("quoteText").value = row.text || "";
+  setQuoteEditState(row);
+  var box = document.getElementById("quoteBox");
+  if (box && box.scrollIntoView) box.scrollIntoView({ block: "nearest" });
+  document.getElementById("quoteText").focus();
+}
+function saveQuote() {
   if (!isOwner() || !window.YHAccounts || !YHAccounts.user()) {
     showToast("צריך להתחבר");
     return;
@@ -12359,32 +12520,38 @@ function projectQuote() {
   }
   var text = normalizeQuoteText(document.getElementById("quoteText").value);
   if (!text) {
-    showToast("הדביקו פסוק או טקסט");
+    showToast("הדביקו פסוק או מקור");
     return;
   }
-  YHAccounts.listAids("kiddushin", { sugya: quizSugya }).then(function (rows) {
-    var existing = (rows || []).filter(function (row) {
-      return row.type === "quote" && normalizeQuoteText(row.text) === text;
-    })[0];
-    if (existing) {
-      document.getElementById("quoteText").value = "";
-      document.getElementById("quoteTitle").value = "";
-      renderAids();
-      openAid(existing);
+  if (text.length > 20000) {
+    showToast("הטקסט ארוך מדי");
+    return;
+  }
+  var source = String(document.getElementById("quoteSource").value || "").replace(/⁣/g, "").trim().slice(0, 120);
+  var title = quoteTitleFrom(text, document.getElementById("quoteTitle").value);
+  var old = editingQuote;
+  var here = quizSugya;
+  YHAccounts.addAid("kiddushin", {
+    name: source ? title + QUOTE_SRC_SEP + source : title,
+    role: "עזרים",
+    kind: "ציטוט",
+    type: "quote",
+    text: text,
+    sugya: (old && old.sugya) || here
+  }).then(function (item) {
+    if (!item) {
+      showToast("השמירה נכשלה");
       return;
     }
-    return YHAccounts.addAid("kiddushin", {
-      name: quoteTitleFrom(text, document.getElementById("quoteTitle").value),
-      role: "עזרים",
-      kind: "ציטוט",
-      type: "quote",
-      text: text,
-      sugya: quizSugya
-    }).then(function (item) {
-      if (!item) return;
-      document.getElementById("quoteText").value = "";
-      document.getElementById("quoteTitle").value = "";
-      showToast("נשמר");
+    clearQuoteForm();
+    var after = Promise.resolve();
+    if (old) {
+      after = YHAccounts.deleteAid(old.id, old.docPath).catch(function () {
+        showToast("הגרסה הקודמת לא נמחקה");
+      });
+    }
+    return after.then(function () {
+      showToast(old ? "השינויים נשמרו" : "נשמר");
       renderAids();
       openAid(item);
     });
@@ -12486,7 +12653,17 @@ function renderAids() {
       } else if (row.type === "quote") {
         var preview = document.createElement("div");
         preview.className = "aid-quote-preview";
-        preview.textContent = row.text || "";
+        var qt = document.createElement("div");
+        qt.className = "aqp-text";
+        qt.textContent = row.text || "";
+        preview.appendChild(qt);
+        var cardSource = quoteParts(row).source;
+        if (cardSource) {
+          var qs = document.createElement("div");
+          qs.className = "aqp-source";
+          qs.textContent = "(" + cardSource + ")";
+          preview.appendChild(qs);
+        }
         card.appendChild(preview);
       } else if (row.type === "link" || row.type === "lomda") {
         var box = document.createElement("div");
@@ -12515,7 +12692,7 @@ function renderAids() {
       badge.className = "aid-kind";
       badge.textContent = kindOf(row);
       cap.appendChild(badge);
-      cap.appendChild(document.createTextNode(row.name || ""));
+      cap.appendChild(document.createTextNode(quoteDisplayName(row)));
       if (row.browserOnly) {
         var note = document.createElement("span");
         note.className = "aid-local-note";
@@ -12545,6 +12722,17 @@ function renderAids() {
           showToast("אפשר למחוק רק עזרים שהוספתם");
         };
         card.appendChild(del);
+        if (row.type === "quote" && canEditQuote(row)) {
+          var edit = document.createElement("button");
+          edit.className = "aid-edit";
+          edit.type = "button";
+          edit.textContent = "עריכה";
+          edit.onclick = function (e) {
+            e.stopPropagation();
+            startQuoteEdit(row);
+          };
+          card.appendChild(edit);
+        }
       }
       card.appendChild(cap);
       card.onclick = function () { openAid(row); };
@@ -12553,6 +12741,17 @@ function renderAids() {
   }).catch(function () {
     showToast("יש לפתוח את התוכנה דרך פתח.bat כדי לשמור עזרים בתיקייה");
   });
+}
+function showAddPane(which) {
+  document.querySelectorAll("#aidAddTabs [data-add]").forEach(function (b) {
+    var on = b.getAttribute("data-add") === which;
+    b.classList.toggle("is-on", on);
+    b.setAttribute("aria-selected", on ? "true" : "false");
+  });
+  document.querySelectorAll("#aidAdd [data-pane]").forEach(function (pane) {
+    pane.hidden = pane.getAttribute("data-pane") !== which;
+  });
+  if (which !== "file") hideKindPick();
 }
 function hideKindPick() {
   pendingFiles = [];
@@ -12642,11 +12841,12 @@ function addFiles(files, kind) {
   document.getElementById("aidShowClose").onclick = closeAidShow;
   document.getElementById("aidZoomIn").onclick = function () { setAidZoom(aidZoom + 0.15); };
   document.getElementById("aidZoomOut").onclick = function () { setAidZoom(aidZoom - 0.15); };
-  document.getElementById("quoteProject").onclick = projectQuote;
+  document.getElementById("quoteSave").onclick = saveQuote;
+  document.getElementById("quoteCancelEdit").onclick = clearQuoteForm;
   document.getElementById("quoteText").addEventListener("keydown", function (event) {
     if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) {
       event.preventDefault();
-      projectQuote();
+      saveQuote();
     }
   });
   document.getElementById("ytAdd").onclick = function () {
@@ -12658,13 +12858,24 @@ function addFiles(files, kind) {
       addYoutubeLink(document.getElementById("ytUrl").value);
     }
   });
-  document.getElementById("siteAdd").onclick = function () { addUrlAid("link", "siteTitle", "siteUrl"); };
+  var linkAddType = "link";
+  function addChosenLink() { addUrlAid(linkAddType, "siteTitle", "siteUrl"); }
+  document.getElementById("siteAdd").onclick = addChosenLink;
   document.getElementById("siteUrl").addEventListener("keydown", function (event) {
-    if (event.key === "Enter") { event.preventDefault(); addUrlAid("link", "siteTitle", "siteUrl"); }
+    if (event.key === "Enter") { event.preventDefault(); addChosenLink(); }
   });
-  document.getElementById("lomdaAdd").onclick = function () { addUrlAid("lomda", "lomdaTitle", "lomdaUrl"); };
-  document.getElementById("lomdaUrl").addEventListener("keydown", function (event) {
-    if (event.key === "Enter") { event.preventDefault(); addUrlAid("lomda", "lomdaTitle", "lomdaUrl"); }
+  document.querySelectorAll("#linkKind [data-link-type]").forEach(function (btn) {
+    btn.onclick = function () {
+      linkAddType = btn.getAttribute("data-link-type") === "lomda" ? "lomda" : "link";
+      document.querySelectorAll("#linkKind [data-link-type]").forEach(function (b) {
+        var on = b === btn;
+        b.classList.toggle("is-on", on);
+        b.setAttribute("aria-checked", on ? "true" : "false");
+      });
+    };
+  });
+  document.querySelectorAll("#aidAddTabs [data-add]").forEach(function (btn) {
+    btn.onclick = function () { showAddPane(btn.getAttribute("data-add")); };
   });
   document.getElementById("aidPrintBtn").onclick = function () {
     if (isWorksheetAid(viewingAid)) printAid(viewingAid);
