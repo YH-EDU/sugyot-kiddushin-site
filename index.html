@@ -3150,6 +3150,18 @@
     }
     body.aid-fit-width .aid-page .note-sheet, body.aid-fit-page .aid-page .note-sheet { width: var(--aid-w, 92vw); }
     .aid-show-tools .aid-view-btn { padding: 6px 12px; font-size: 0.9rem; }
+    #aidShow .aid-show-tools #aidFsBtn { width: auto; padding: 0 12px; gap: 6px; display: inline-flex; align-items: center; font: inherit; font-weight: 800; font-size: 0.9rem; white-space: nowrap; }
+    #aidShow .aid-show-tools #aidFsBtn .aid-fs-label { font-weight: 800; }
+
+    /* Compact Google profile avatar replaces the user name chip and the "החלף מורה" button. */
+    #userChip, #switchUserBtn, html.is-signed-in #switchUserBtn, html:not(.teacher) #switchUserBtn { display: none !important; }
+    html:not(.is-signed-in) #userAvatarBtn { display: none !important; }
+    .user-avatar { flex: 0 0 auto; width: 36px; height: 36px; padding: 0; border-radius: 50%; border: 2px solid rgba(255, 248, 220, 0.75); background: #c9a227; color: #1c140c; display: inline-flex; align-items: center; justify-content: center; overflow: hidden; cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,0.35); }
+    .user-avatar:hover, .user-avatar:focus-visible { border-color: #fff8dc; outline: none; box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.45); }
+    .user-avatar .user-avatar-img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 50%; }
+    .user-avatar .user-avatar-img[hidden] { display: none; }
+    .user-avatar .user-avatar-fallback { font: 800 1rem/1 inherit; color: #1c140c; display: inline-flex; align-items: center; justify-content: center; }
+    .user-avatar .user-avatar-fallback svg { width: 20px; height: 20px; }
   </style>
 </head>
 <body>
@@ -3188,8 +3200,9 @@
     </div>
     <div class="header-actions">
       <div class="header-start">
-        <span class="user-chip" id="userChip"></span>
-        <button class="ghost-btn" id="switchUserBtn" type="button">החלף מורה</button>
+        <span class="user-chip" id="userChip" hidden></span>
+        <button class="ghost-btn" id="switchUserBtn" type="button" hidden>החלף מורה</button>
+        <button type="button" class="user-avatar" id="userAvatarBtn" title="החלף חשבון" aria-label="החלף חשבון"><img class="user-avatar-img" alt="" referrerpolicy="no-referrer" hidden><span class="user-avatar-fallback" aria-hidden="true"></span></button>
         <div class="header-learn">
           <button class="ghost-btn" id="legendToggle" type="button" aria-pressed="false">רשימת הסוגיות</button>
           <button class="ghost-btn" id="clearColorsBtn" type="button">ניקוי צבעים</button>
@@ -3455,7 +3468,7 @@
         <button class="fs-win-btn" id="aidFsBtn" type="button" title="מסך מלא" aria-label="מסך מלא" aria-pressed="false">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/>
-          </svg>
+          </svg><span class="aid-fs-label">מסך מלא</span>
         </button>
       </div>
     </div>
@@ -11813,6 +11826,10 @@ document.addEventListener("keydown", function (event) {
       event.preventDefault();
       return;
     }
+    if (document.getElementById("aidShow") && document.getElementById("aidShow").classList.contains("is-open") && (document.fullscreenElement || document.webkitFullscreenElement || document.body.classList.contains("fs-fallback"))) {
+      setFullscreen(false);
+      return;
+    }
     if (document.getElementById("aidShow") && document.getElementById("aidShow").classList.contains("is-open")) {
       if (typeof closeAidShow === "function") closeAidShow();
       return;
@@ -13004,5 +13021,47 @@ if (window.YHAccounts && YHAccounts.ready) {
 
 
 </script>
+  <script>
+    (function () {
+      var btn = document.getElementById("userAvatarBtn");
+      var chip = document.getElementById("userChip");
+      var sw = document.getElementById("switchUserBtn");
+      if (!btn || !chip || !sw) return;
+      var img = btn.querySelector(".user-avatar-img");
+      var fb = btn.querySelector(".user-avatar-fallback");
+      var USER_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>';
+      var failedSrc = "";
+      function render() {
+        var u = window.YHAccounts && YHAccounts.user && YHAccounts.user();
+        var chipText = (chip.textContent || "").trim();
+        var name = (u && (u.name || u.email)) || chipText || "";
+        var offline = !u;
+        var label = (offline ? (chipText || "מצב לא מקוון") : name) + " · החלף חשבון";
+        btn.title = label;
+        btn.setAttribute("aria-label", label);
+        var photo = (!offline && u.photoURL && u.photoURL !== failedSrc) ? u.photoURL : "";
+        if (photo) {
+          if (img.getAttribute("src") !== photo) img.setAttribute("src", photo);
+          img.hidden = false;
+          fb.hidden = true;
+          fb.style.display = "none";
+        } else {
+          img.hidden = true;
+          img.removeAttribute("src");
+          fb.hidden = false;
+          fb.style.display = "";
+          var letter = offline ? "" : (Array.from(name.replace(/^\s+/, ""))[0] || "");
+          if (letter) fb.textContent = letter;
+          else fb.innerHTML = USER_ICON;
+        }
+      }
+      img.addEventListener("error", function () { failedSrc = img.getAttribute("src") || ""; render(); });
+      btn.addEventListener("click", function () { sw.click(); });
+      new MutationObserver(render).observe(chip, { childList: true, characterData: true, subtree: true });
+      window.addEventListener("yh-auth", function () { setTimeout(render, 0); });
+      render();
+      window.YHSyncUserAvatar = render;
+    })();
+  </script>
 </body>
 </html>

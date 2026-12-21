@@ -95,13 +95,24 @@
     return isOwnerUser(authUser());
   }
 
+
+  function photoOf(u) {
+    if (!u) return "";
+    if (u.photoURL) return u.photoURL;
+    var list = u.providerData || [];
+    for (var i = 0; i < list.length; i++) {
+      if (list[i] && list[i].photoURL) return list[i].photoURL;
+    }
+    return "";
+  }
   function publicUser(user) {
     if (!user) return null;
     return {
       uid: user.uid,
       name: user.displayName || "",
       email: user.email || "",
-      emailVerified: user.emailVerified === true
+      emailVerified: user.emailVerified === true,
+      photoURL: photoOf(user)
     };
   }
 
