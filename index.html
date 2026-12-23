@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Frank+Ruhl+Libre:wght@500;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="notes.css?v=20261111c" />
-  <link rel="stylesheet" href="lomda.css?v=20261207g" />
+  <link rel="stylesheet" href="lomda.css?v=20261223a" />
   <style>
     :root {
       --ink: #1c140c;
@@ -1878,6 +1878,34 @@
       font-family: inherit; font-weight: 700; font-size: 0.95rem;
       padding: 8px 12px; border-radius: 10px; border: 1px solid #d8cfc0; background: #fff;
     }
+    .edit-add-row .passage-pick { min-width: min(100%, 22rem); flex: 1; }
+    .passage-group {
+      margin: 14px 0 6px; padding: 6px 2px 2px;
+      color: var(--navy); font-weight: 800; font-size: 0.95rem;
+      border-bottom: 1px solid #eadfcd;
+    }
+    .editor-card.is-dragging { opacity: 0.45; }
+    .editor-card.drag-over { border-color: var(--gold); box-shadow: 0 0 0 2px #f3e2b0; }
+    .quiz-play {
+      position: fixed; inset: 0; z-index: 80; background: rgba(28, 20, 12, 0.45);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .quiz-play[hidden] { display: none !important; }
+    .quiz-play-card {
+      width: min(40rem, 100%); max-height: min(86vh, 46rem); overflow: auto;
+      background: #fffdf8; border-radius: 18px; padding: 18px 18px 14px;
+      box-shadow: 0 18px 40px rgba(28, 20, 12, 0.22);
+    }
+    .quiz-play-card h3 { margin: 0 0 8px; color: var(--navy); }
+    .quiz-play-card .play-q { font-weight: 800; font-size: 1.15rem; margin: 0 0 12px; }
+    .quiz-play-opts { display: grid; gap: 8px; }
+    .quiz-play-opts button {
+      text-align: right; font-family: inherit; font-weight: 700; font-size: 1rem;
+      border: 2px solid #e7dfd2; background: #fff; border-radius: 12px; padding: 10px 12px; cursor: pointer;
+    }
+    .quiz-play-opts button.is-right { border-color: #166534; background: #dcfce7; }
+    .quiz-play-opts button.is-wrong { border-color: #9a3412; background: #ffedd5; }
+    .quiz-play-note { margin: 10px 0 0; font-weight: 700; color: #3f3a34; }
     .word-grid {
       width: 100%; border-collapse: collapse; background: #fff;
       border: 1px solid #e4dccf; border-radius: 10px; overflow: hidden;
@@ -3538,8 +3566,8 @@ if (window.AidView) AidView.init({
   <script src="data/kiddushin-sugyot.js?v=20261221b"></script>
   <script src="data/kiddushin-words.js?v=20261221b"></script>
   <script src="data/sugya-diagrams.js?v=20261221b"></script>
-  <script src="data/kiddushin-lomda.js?v=20261221b"></script>
-  <script src="lomda.js?v=20261221b"></script>
+  <script src="data/kiddushin-lomda.js?v=20261223a"></script>
+  <script src="lomda.js?v=20261223c"></script>
   <script>
 const STORE_KEY_BASE = "kiddushin-daf-zones-v5";
 const CONTENT_KEY_BASE = "kiddushin-content-v1";
@@ -6793,9 +6821,17 @@ const QUIZ_SRC_LABEL = { gemara: "לשון הגמרא", rashi: "רש״י", tosaf
 function srcOf(item) { return item.src || "gemara"; }
 function quizListFor(src) {
   const all = (QUESTIONS[quizSugya] || []).filter(function (q) { return srcOf(q) === src; });
-  if (src === "gemara") return all;
+  const ordered = all.map(function (item, i) { return { item: item, i: i }; }).sort(function (a, b) {
+    const ar = questionPassage(a.item); const br = questionPassage(b.item);
+    return (ar == null ? 9999 : ar) - (br == null ? 9999 : br) || a.i - b.i;
+  }).map(function (row) { return row.item; });
+  if (src === "gemara") {
+    const lomdaOn = openLayer === "gemara" && window.KIDDUSHIN_LOMDA && KIDDUSHIN_LOMDA[quizSugya] && KIDDUSHIN_LOMDA[quizSugya].length;
+    if (!lomdaOn) return ordered;
+    return ordered.filter(function (q) { return questionPassage(q) == null || !String(q.q || "").trim(); });
+  }
   if (!openDh) return [];
-  return all.filter(function (q) { return q.dh === openDh; });
+  return ordered.filter(function (q) { return q.dh === openDh; });
 }
 function quizList() {
   return quizListFor(quizSrc);
@@ -10680,12 +10716,144 @@ const QUIZ_TYPE_DEFS = [
   { type: "stage", label: "זיהוי שלב", make: function () { return { type: "stage", q: "זהו את שלב הסוגיא", phrase: "", choices: ["דין", "קושיה", "תירוץ"], answer: 1, note: "" }; } },
   { type: "typein", label: "כתיבת תשובה", make: function () { return { type: "typein", q: "כתבו את התשובה", sentence: "", answer: "", accept: [], note: "" }; } }
 ];
+function questionPassage(item) {
+  const rows = quizCiteRowsOf(item);
+  if (!rows.length) return null;
+  return Math.min.apply(null, rows);
+}
+function passageCaption(sugyaId, rowIndex) {
+  if (rowIndex == null) return "שאלות שעוד לא שויכו לקטע";
+  const rows = ((SUGYOT[sugyaId] || {}).rows) || [];
+  const row = rows[rowIndex];
+  if (!row) return "קטע " + (rowIndex + 1);
+  const plain = String(row.html || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+  return "קטע " + (rowIndex + 1) + (row.tag ? " · " + row.tag : "") + " · " + plain.slice(0, 46) + (plain.length > 46 ? "…" : "");
+}
+function sameQuestionBank(a, b) {
+  if (srcOf(a) !== srcOf(b)) return false;
+  if (srcOf(a) === "gemara") return true;
+  return (a.dh || "") === (b.dh || "");
+}
+function insertQuestionAtPassage(all, item) {
+  const row = questionPassage(item);
+  let last = -1;
+  let later = -1;
+  all.forEach(function (q, i) {
+    if (!sameQuestionBank(q, item)) return;
+    const other = questionPassage(q);
+    if (row == null) { last = i; return; }
+    if (other == null || other <= row) last = i;
+    else if (later < 0) later = i;
+  });
+  const at = later >= 0 ? later : (last >= 0 ? last + 1 : all.length);
+  all.splice(at, 0, item);
+}
+function moveQuestionToItsPassage(all, item) {
+  const i = all.indexOf(item);
+  if (i < 0) return;
+  all.splice(i, 1);
+  insertQuestionAtPassage(all, item);
+}
+function sortBankByPassage(all, src, dh) {
+  const mine = [];
+  all.forEach(function (q, i) {
+    if (srcOf(q) !== src) return;
+    if (src !== "gemara" && dh && q.dh !== dh) return;
+    mine.push({ q: q, i: i, row: questionPassage(q) });
+  });
+  const sorted = mine.slice().sort(function (a, b) {
+    const ar = a.row == null ? 9999 : a.row;
+    const br = b.row == null ? 9999 : b.row;
+    return ar - br || a.i - b.i;
+  });
+  mine.forEach(function (slot, n) { all[slot.i] = sorted[n].q; });
+}
+function closeQuizPlay() {
+  const box = document.getElementById("quizPlay");
+  if (box) box.hidden = true;
+}
+function playQuizItem(item) {
+  let box = document.getElementById("quizPlay");
+  if (!box) {
+    box = document.createElement("div");
+    box.id = "quizPlay";
+    box.className = "quiz-play";
+    box.hidden = true;
+    box.addEventListener("click", function (event) { if (event.target === box) closeQuizPlay(); });
+    document.body.appendChild(box);
+  }
+  const card = document.createElement("div");
+  card.className = "quiz-play-card";
+  const title = document.createElement("h3");
+  title.textContent = "משחק בשאלה";
+  const q = document.createElement("p");
+  q.className = "play-q";
+  q.textContent = item.q || "שאלה בלי לשון";
+  card.appendChild(title);
+  card.appendChild(q);
+  const note = document.createElement("p");
+  note.className = "quiz-play-note";
+  note.hidden = true;
+  if (item.type === "mc" || item.type === "tf" || item.type === "cloze" || item.type === "stage") {
+    const opts = document.createElement("div");
+    opts.className = "quiz-play-opts";
+    const choices = item.type === "tf" ? ["נכון", "לא נכון"] : (item.choices || []);
+    const correct = item.type === "tf" ? (item.answer ? 0 : 1) : item.answer;
+    choices.forEach(function (text, i) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = text || ("אפשרות " + (i + 1));
+      btn.addEventListener("click", function () {
+        Array.from(opts.children).forEach(function (b, n) {
+          b.disabled = true;
+          if (n === correct) b.classList.add("is-right");
+          else if (n === i) b.classList.add("is-wrong");
+        });
+        note.hidden = false;
+        note.textContent = (i === correct ? "נכון. " : "לא נכון. ") + (item.note || "");
+      });
+      opts.appendChild(btn);
+    });
+    card.appendChild(opts);
+  } else {
+    const info = document.createElement("p");
+    info.className = "quiz-play-note";
+    info.textContent = "אפשר לשחק בסוג הזה בלשונית השאלות. כאן מופיעה התשובה לבדיקה.";
+    card.appendChild(info);
+    note.hidden = false;
+    note.textContent = playAnswerText(item);
+  }
+  card.appendChild(note);
+  const close = document.createElement("button");
+  close.type = "button";
+  close.className = "edit-btn";
+  close.textContent = "סגירה";
+  close.style.marginTop = "12px";
+  close.addEventListener("click", closeQuizPlay);
+  card.appendChild(close);
+  box.innerHTML = "";
+  box.appendChild(card);
+  box.hidden = false;
+}
+function playAnswerText(item) {
+  if (item.type === "typein") return "התשובה: " + (item.answer || "");
+  if (item.type === "order") return "הסדר: " + (item.items || []).join(" ← ");
+  if (item.type === "match") return (item.pairs || []).map(function (p) { return (p.ar || "") + " — " + (p.he || ""); }).join(" · ");
+  if (item.type === "table" || item.type === "flow") return (item.rows || []).map(function (r) { return (r.label || "") + ": " + (r.answer || ""); }).join(" · ");
+  if (item.type === "multi") return (item.rows || []).filter(function (r) { return r.ok; }).map(function (r) { return r.text; }).join(" · ");
+  if (item.type === "pick") return (item.lines || []).map(function (line) { return (line.choices || [])[line.answer] || ""; }).join(" · ");
+  return item.note || "";
+}
 function renderEditorQuiz() {
   const host = document.getElementById("editorQuiz");
   if (!host) return;
   host.innerHTML = "";
   const all = ensureQuestions(editSugyaId);
   let list = all.filter(function (item) { return srcOf(item) === editSrc; });
+  list = list.map(function (item, i) { return { item: item, i: i }; }).sort(function (a, b) {
+    const ar = questionPassage(a.item); const br = questionPassage(b.item);
+    return (ar == null ? 9999 : ar) - (br == null ? 9999 : br) || a.i - b.i;
+  }).map(function (row) { return row.item; });
   if (editSrc !== "gemara" && openDh) {
     list = list.filter(function (item) { return item.dh === openDh; });
   }
@@ -10705,7 +10873,7 @@ function renderEditorQuiz() {
   intro.className = "hint";
   intro.style.margin = "0 0 10px";
   if (editAddOnly) {
-    intro.textContent = "כל השאלות על " + focusLabel + ". בחרו סוג ולחצו ״שאלה חדשה״ כדי להוסיף.";
+    intro.textContent = "בחרו קטע, ואז סוג שאלה. השאלה נכנסת ליד הקטע שלה, ואפשר לגרור אותה למקום אחר ולשחק בה.";
   } else if (editFocusOnly) {
     intro.textContent = "עריכת השאלה שמוצגת כעת על " + focusLabel + ".";
   } else {
@@ -10715,6 +10883,19 @@ function renderEditorQuiz() {
 
   const addBar = document.createElement("div");
   addBar.className = "edit-add-row";
+  const passageSel = document.createElement("select");
+  passageSel.className = "passage-pick";
+  passageSel.setAttribute("aria-label", "קטע לשיוך השאלה");
+  const passageNone = document.createElement("option");
+  passageNone.value = "";
+  passageNone.textContent = "בחרו קטע";
+  passageSel.appendChild(passageNone);
+  (((SUGYOT[editSugyaId] || {}).rows) || []).forEach(function (row, i) {
+    const opt = document.createElement("option");
+    opt.value = String(i);
+    opt.textContent = passageCaption(editSugyaId, i);
+    passageSel.appendChild(opt);
+  });
   const typeSel = document.createElement("select");
   QUIZ_TYPE_DEFS.forEach(function (def) {
     const opt = document.createElement("option");
@@ -10734,7 +10915,8 @@ function renderEditorQuiz() {
       const dhs = dhOptionsForSrc();
       item.dh = openDh && dhs.indexOf(openDh) >= 0 ? openDh : (dhs[0] || openDh || "");
     }
-    all.push(item);
+    if (passageSel.value !== "") item.citeRow = parseInt(passageSel.value, 10);
+    insertQuestionAtPassage(all, item);
     editFocusQuizItem = item;
     persistAndRefresh();
     renderEditorQuiz();
@@ -10744,8 +10926,19 @@ function renderEditorQuiz() {
       if (last) last.scrollIntoView({ behavior: "smooth", block: "start" });
     });
   });
+  addBar.appendChild(passageSel);
   addBar.appendChild(typeSel);
   addBar.appendChild(addBtn);
+  const sortBtn = document.createElement("button");
+  sortBtn.type = "button";
+  sortBtn.className = "edit-btn";
+  sortBtn.textContent = "סדרו לפי הקטעים";
+  sortBtn.addEventListener("click", function () {
+    sortBankByPassage(all, editSrc, editSrc === "gemara" ? "" : openDh);
+    persistAndRefresh();
+    renderEditorQuiz();
+  });
+  addBar.appendChild(sortBtn);
   if (editQuizAllowAdd || editAddOnly) host.appendChild(addBar);
   if (!list.length) {
     const empty = document.createElement("p");
@@ -10756,10 +10949,54 @@ function renderEditorQuiz() {
     host.appendChild(empty);
   }
 
+  let lastPassage = "start";
   list.forEach(function (item, visIndex) {
     const index = all.indexOf(item);
+    const passage = questionPassage(item);
+    const passageKey = passage == null ? "none" : String(passage);
+    if (!(editFocusOnly && !editAddOnly) && passageKey !== lastPassage) {
+      const group = document.createElement("div");
+      group.className = "passage-group";
+      group.textContent = passageCaption(editSugyaId, passage);
+      host.appendChild(group);
+      lastPassage = passageKey;
+    }
     const card = document.createElement("div");
     card.className = "editor-card";
+    card.draggable = !(editFocusOnly && !editAddOnly);
+    card.dataset.qi = String(index);
+    card.addEventListener("dragstart", function (event) {
+      card.classList.add("is-dragging");
+      event.dataTransfer.setData("text/plain", String(index));
+      event.dataTransfer.effectAllowed = "move";
+    });
+    card.addEventListener("dragend", function () { card.classList.remove("is-dragging"); });
+    card.addEventListener("dragover", function (event) {
+      event.preventDefault();
+      card.classList.add("drag-over");
+    });
+    card.addEventListener("dragleave", function () { card.classList.remove("drag-over"); });
+    card.addEventListener("drop", function (event) {
+      event.preventDefault();
+      card.classList.remove("drag-over");
+      const from = parseInt(event.dataTransfer.getData("text/plain"), 10);
+      const to = index;
+      if (isNaN(from) || from === to || !all[from] || !all[to]) return;
+      const moved = all[from];
+      all.splice(from, 1);
+      const dest = all.indexOf(item);
+      all.splice(dest < 0 ? all.length : dest, 0, moved);
+      const targetPassage = questionPassage(item);
+      if (targetPassage == null) {
+        delete moved.citeRow;
+        delete moved.citeRows;
+      } else {
+        delete moved.citeRows;
+        moved.citeRow = targetPassage;
+      }
+      persistAndRefresh();
+      renderEditorQuiz();
+    });
 
     const head = document.createElement("div");
     head.className = "editor-card-head";
@@ -10792,6 +11029,12 @@ function renderEditorQuiz() {
     down.textContent = "למטה";
     down.disabled = visIndex === list.length - 1 || (editFocusOnly && !editAddOnly);
     down.addEventListener("click", function () { move(1); });
+    const play = document.createElement("button");
+    play.type = "button";
+    play.className = "edit-btn";
+    play.textContent = "שחקו";
+    play.addEventListener("click", function () { playQuizItem(item); });
+    actions.appendChild(play);
     const del = document.createElement("button");
     del.type = "button";
     del.className = "edit-btn danger";
@@ -10856,7 +11099,7 @@ function renderEditorQuiz() {
     const citeField = document.createElement("label");
     citeField.className = "editor-field";
     const citeCap = document.createElement("span");
-    citeCap.textContent = "ציטוט מהגמרא מעל השאלה";
+    citeCap.textContent = "שייכו לקטע";
     const citeSel = document.createElement("select");
     const noneOpt = document.createElement("option");
     noneOpt.value = "";
@@ -10893,7 +11136,9 @@ function renderEditorQuiz() {
       const parts = citeSel.value.split(",").map(function (n) { return parseInt(n, 10); }).filter(function (n) { return !isNaN(n); });
       if (parts.length > 1) item.citeRows = parts;
       else if (parts.length === 1) item.citeRow = parts[0];
+      moveQuestionToItsPassage(all, item);
       persistAndRefresh();
+      renderEditorQuiz();
     });
     citeField.appendChild(citeCap);
     citeField.appendChild(citeSel);

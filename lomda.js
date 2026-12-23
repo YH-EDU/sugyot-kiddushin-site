@@ -8,7 +8,7 @@
   var AREAS = { flow: "מהלך", terms: "מושג", reason: "נימוק", end: "מסקנה", apply: "יישום" };
   var KINDS = {
     mc: "רב־ברירה", tf: "נכון / לא נכון", order: "סידור", match: "התאמה",
-    sort: "מיון", bank: "מחסן מילים", fill: "השלמה", open: "כתיבה"
+    sort: "מיון", bins: "גרירה לקבוצות", bank: "מחסן מילים", fill: "השלמה", open: "כתיבה", quiz: "שאלה"
   };
   var PC = ["#1e3a5f", "#9a3412", "#6b21a8", "#0f766e", "#a16207", "#1d4ed8", "#be185d"];
   var FIN = { "ך": "כ", "ם": "מ", "ן": "נ", "ף": "פ", "ץ": "צ" };
@@ -88,7 +88,60 @@
     try { localStorage.setItem(userKey(), JSON.stringify(S)); } catch (e) {}
   }
   function sugyaId() { return typeof quizSugya === "string" ? quizSugya : ""; }
-  function list(id) { return (DATA[id] || []).slice(); }
+  function rowOfQuote(id, quote) {
+    var bank = (typeof SUGYOT !== "undefined" && SUGYOT) ? SUGYOT : window.SUGYOT;
+    var rows = (bank && bank[id] && bank[id].rows) || [];
+    var q = nz(quote || "");
+    if (!q) return 999;
+    for (var i = 0; i < rows.length; i++) {
+      var plain = nz(String(rows[i].html || "").replace(/<[^>]+>/g, " "));
+      if (plain && (plain.indexOf(q) >= 0 || q.indexOf(plain) >= 0)) return i;
+    }
+    return 999;
+  }
+  function passageOfQuiz(item) {
+    if (!item) return null;
+    if (Array.isArray(item.citeRows) && item.citeRows.length) return Math.min.apply(null, item.citeRows);
+    if (typeof item.citeRow === "number") return item.citeRow;
+    return null;
+  }
+  function teacherItems(id) {
+    var bank = (typeof QUESTIONS !== "undefined" && QUESTIONS) ? QUESTIONS : window.QUESTIONS;
+    var all = (bank && bank[id]) || [];
+    var out = [];
+    all.forEach(function (item, i) {
+      if (item.src && item.src !== "gemara") return;
+      var row = passageOfQuiz(item);
+      if (row == null || !String(item.q || "").trim()) return;
+      out.push({
+        id: "tq-" + id + "-" + i,
+        k: "quiz",
+        area: "apply",
+        q: item.q,
+        quote: "",
+        why: item.note || "",
+        row: row,
+        quiz: item
+      });
+    });
+    return out;
+  }
+  function list(id) {
+    var base = (DATA[id] || []).slice();
+    var extra = teacherItems(id);
+    if (!extra.length) return base;
+    var out = base.slice();
+    extra.forEach(function (q) {
+      var at = out.length;
+      var placed = false;
+      for (var i = 0; i < out.length; i++) {
+        var row = out[i].k === "quiz" ? out[i].row : rowOfQuote(id, out[i].quote);
+        if (row !== 999 && row > q.row) { at = i; break; }
+      }
+      out.splice(at, 0, q);
+    });
+    return out;
+  }
   function unit(id) {
     id = id || sugyaId();
     if (!S.units[id]) S.units[id] = { seed: (Date.now() ^ hash(id)) >>> 0, ans: {}, qi: 0, phase: "q" };
@@ -178,7 +231,7 @@
       "<p class=\"lomda-q\">" + esc(q.q) + "</p><div id=\"lomdaBody\"></div><div class=\"lomda-nav\" id=\"lomdaAct\"></div>" +
       "<div id=\"lomdaFb\"></div>" + nav(!!a.done) + "</article>";
     bindNav(q);
-    var fn = { mc: qMC, tf: qMC, bank: qBank, match: qMatch, sort: qSort, order: qOrder, open: qOpen, fill: qFill }[q.k];
+    var fn = { mc: qMC, tf: qMC, bank: qBank, match: qMatch, sort: qSort, bins: qBins, order: qOrder, open: qOpen, fill: qFill, quiz: qQuiz }[q.k];
     if (fn) fn(q, a, $("lomdaBody"), $("lomdaAct"));
     else $("lomdaBody").innerHTML = "<p>סוג שאלה לא מוכר.</p>";
   }
@@ -367,6 +420,118 @@
       if (Object.keys(a.v).length < q.items.length) return null;
       return q.items.every(function (it, i) { return a.v[i] === it[1]; });
     }, function () { marks = 1; draw(); }, function () { q.items.forEach(function (it, i) { a.v[i] = it[1]; }); draw(); });
+  }
+
+  function qBins(q, a, body, act) {
+    var chips = shuf(q.items.map(function (x, i) { return i; }), "bin-" + q.id);
+    a.v = a.v || {};
+    var sel = null, marks = null;
+    function draw() {
+      var h = "<div class=\"lomda-binbank\"><span class=\"lbl\">גררו כל מצווה אל הקבוצה שלה</span><div class=\"lomda-binchips\">";
+      chips.forEach(function (i) {
+        if (a.v[i] !== undefined) return;
+        h += "<button type=\"button\" class=\"lomda-binchip" + (sel === i ? " is-sel" : "") + "\" draggable=\"true\" data-chip=\"" + i + "\">" + esc(q.items[i][0]) + "</button>";
+      });
+      h += "</div></div><div class=\"lomda-bins\">" + q.cats.map(function (c, ci) {
+        var inside = chips.filter(function (i) { return a.v[i] === ci; });
+        return "<div class=\"lomda-bin\" data-bin=\"" + ci + "\"><h4>" + esc(c) + "</h4><div class=\"lomda-binchips\">" +
+          inside.map(function (i) {
+            var m = marks ? (a.v[i] === q.items[i][1] ? " is-ok" : " is-bad") : "";
+            return "<button type=\"button\" class=\"lomda-binchip is-in" + m + "\" data-chip=\"" + i + "\">" + esc(q.items[i][0]) + "</button>";
+          }).join("") + "</div></div>";
+      }).join("") + "</div><p class=\"lomda-sub\">אפשר גם ללחוץ על מצווה ואחר כך על הקבוצה. לחיצה על מצווה שכבר שובצה מחזירה אותה.</p>";
+      body.innerHTML = h;
+      function place(i, ci) {
+        if (a.done) return;
+        a.v[i] = ci; sel = null; marks = null; save(); draw();
+      }
+      body.querySelectorAll("[data-chip]").forEach(function (b) {
+        b.onclick = function () {
+          if (a.done) return;
+          var i = +b.getAttribute("data-chip");
+          if (a.v[i] !== undefined) { delete a.v[i]; sel = null; marks = null; save(); draw(); return; }
+          sel = sel === i ? null : i; draw();
+        };
+        b.ondragstart = function (e) { e.dataTransfer.setData("text/plain", b.getAttribute("data-chip")); };
+      });
+      body.querySelectorAll("[data-bin]").forEach(function (bin) {
+        bin.ondragover = function (e) { e.preventDefault(); bin.classList.add("is-over"); };
+        bin.ondragleave = function () { bin.classList.remove("is-over"); };
+        bin.ondrop = function (e) {
+          e.preventDefault(); bin.classList.remove("is-over");
+          place(+e.dataTransfer.getData("text/plain"), +bin.getAttribute("data-bin"));
+        };
+        bin.onclick = function (e) {
+          if (e.target.closest("[data-chip]")) return;
+          if (sel === null) return;
+          place(sel, +bin.getAttribute("data-bin"));
+        };
+      });
+    }
+    draw();
+    twoTry(q, a, act, function () {
+      if (Object.keys(a.v).length < q.items.length) return null;
+      return q.items.every(function (it, i) { return a.v[i] === it[1]; });
+    }, function () { marks = 1; draw(); }, function () { q.items.forEach(function (it, i) { a.v[i] = it[1]; }); draw(); });
+  }
+
+  function qQuiz(q, a, body, act) {
+    var item = q.quiz || {};
+    if (item.type === "tf" || item.type === "mc" || item.type === "cloze" || item.type === "stage") {
+      var fake = {
+        id: q.id, k: item.type === "tf" ? "tf" : "mc",
+        a: !!item.answer,
+        opts: item.type === "tf" ? null : (item.choices || []).slice(),
+        why: q.why, hint: item.hint
+      };
+      if (item.type !== "tf") {
+        var correct = item.choices && item.choices[item.answer];
+        fake.opts = (item.choices || []).slice();
+        fake._correctText = correct;
+      }
+      if (item.type === "tf") return qMC(fake, a, body, act);
+      var opts = shuf(fake.opts.map(function (x, i) { return i; }), "o-" + q.id);
+      a.pick = a.done ? a.pick : null;
+      body.innerHTML = "<div class=\"lomda-opts\">" + opts.map(function (orig, i) {
+        return "<button type=\"button\" class=\"lomda-opt\" data-i=\"" + orig + "\"><span class=\"L\">" + "אבגד"[i] + "</span><span>" + esc(fake.opts[orig]) + "</span></button>";
+      }).join("") + "</div>";
+      var bs = body.querySelectorAll(".lomda-opt");
+      function paint() {
+        bs.forEach(function (b) {
+          if (!a.done) return;
+          b.disabled = true;
+          var orig = +b.getAttribute("data-i");
+          if (orig === item.answer) b.classList.add("is-right");
+          else if (orig === a.pick) b.classList.add("is-wrong");
+        });
+      }
+      paint();
+      if (a.done) fb(a.sc > 0 ? "ok" : "bad", (a.sc > 0 ? "נכון." : "לא נכון.") + whyH(q));
+      bs.forEach(function (b) {
+        b.onclick = function () {
+          if (a.done) return;
+          a.pick = +b.getAttribute("data-i");
+          finish(q, a, a.pick === item.answer ? 1 : 0);
+          paint();
+          fb(a.sc > 0 ? "ok" : "bad", (a.sc > 0 ? "נכון." : "לא נכון.") + whyH(q));
+          act.innerHTML = "";
+          unlock();
+          var again = $("lomdaRetry");
+          if (again) again.hidden = false;
+        };
+      });
+      return;
+    }
+    body.innerHTML = "<p class=\"lomda-sub\">השאלה הזו נמצאת גם בשאלות הנוספות, לפי סוג התרגיל שלה.</p>";
+    if (!a.done) {
+      act.innerHTML = "<button type=\"button\" class=\"lomda-check\" id=\"lomdaQuizDone\">סימנתי שסיימתי</button>";
+      $("lomdaQuizDone").onclick = function () {
+        finish(q, a, 1);
+        act.innerHTML = "";
+        unlock();
+        fb("info", "אפשר להמשיך." + whyH(q));
+      };
+    } else fb("ok", "סומן." + whyH(q));
   }
 
   function qOrder(q, a, body, act) {
