@@ -1188,6 +1188,8 @@
       });
     }
     if (type.indexOf("pdf") !== -1 || name.slice(-4) === ".pdf") {
+      var pdfReady = global.pdfjsLib ? Promise.resolve() : (global.YHLibs && YHLibs.pdf ? YHLibs.pdf().catch(function () {}) : Promise.resolve());
+      return pdfReady.then(function () {
       if (!global.pdfjsLib) {
         return file.arrayBuffer().then(function (buf) {
           return { type: "file", pages: [], fileBlob: new Blob([buf], { type: "application/pdf" }) };
@@ -1214,6 +1216,7 @@
             return { type: "pages", pages: pages.filter(Boolean), fileBlob: new Blob([copy], { type: "application/pdf" }) };
           });
         });
+      });
       });
     }
     if (opts && opts.lomda) {
