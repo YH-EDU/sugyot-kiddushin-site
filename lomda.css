@@ -149,6 +149,25 @@
 .lomda-srow.is-bad, .lomda-oitem.is-bad { border-color: #9a3412; background: #ffedd5; }
 .lomda-srow .t, .lomda-oitem .t { flex: 1; font-weight: 700; min-width: 8em; }
 .lomda-cats { display: flex; flex-wrap: wrap; gap: 6px; }
+.lomda-binbank { background: #fffaf0; border: 1px dashed #e0d3bc; border-radius: 14px; padding: 10px; margin-bottom: 10px; }
+.lomda-binbank .lbl { display: block; font-weight: 800; color: #6b6460; margin-bottom: 8px; }
+.lomda-bins { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.lomda-bin {
+  min-height: 8.5rem; border: 2px solid #e4d3b4; border-radius: 16px; background: #fff;
+  padding: 10px; display: flex; flex-direction: column; gap: 8px;
+}
+.lomda-bin h4 { margin: 0; color: var(--navy); font-size: 1.02rem; }
+.lomda-bin.is-over { border-color: var(--gold); background: #fff8e8; }
+.lomda-binchips { display: flex; flex-wrap: wrap; gap: 8px; }
+.lomda-binchip {
+  appearance: none; border: 2px solid #d8cfc0; background: #fff; border-radius: 999px;
+  font-family: inherit; font-weight: 800; font-size: 1rem; padding: 8px 12px; cursor: grab;
+}
+.lomda-binchip.is-sel { border-color: var(--navy); background: #eef3f8; }
+.lomda-binchip.is-in { background: #f7f1e6; }
+.lomda-binchip.is-ok { border-color: #166534; background: #dcfce7; }
+.lomda-binchip.is-bad { border-color: #9a3412; background: #ffedd5; }
+@media (max-width: 720px) { .lomda-bins { grid-template-columns: 1fr; } }
 .lomda-cb {
   border: 1px solid #d8cfc0; background: #f4eee4; border-radius: 999px;
   font-weight: 800; padding: 6px 10px; font-size: 0.92rem;
