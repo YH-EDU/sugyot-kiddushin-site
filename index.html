@@ -3601,7 +3601,7 @@ if (window.AidView) AidView.init({
   <script src="data/lexicon.js?v=20261221b"></script>
   <script src="data/kiddushin-sugyot.js?v=20261223d"></script>
   <script src="data/kiddushin-words.js?v=20261221b"></script>
-  <script src="data/sugya-diagrams.js?v=20261221b"></script>
+  <script src="data/sugya-diagrams.js?v=20261227a"></script>
   <script src="data/kiddushin-lomda.js?v=20261223a"></script>
   <script src="lomda.js?v=20261223c"></script>
   <script>
@@ -6975,20 +6975,29 @@ let diagramObserver = null;
 let diagramWirePts = [];
 const diagramUndoStack = [];
 const diagramRedoStack = [];
-const DIAGRAM_STORE = "kiddushin-diagram-v3";
+const DIAGRAM_STORE = "kiddushin-diagram-v4";
 const DIAGRAM_CATS = [
+  ["פתיחה – משנה", "pticha"],
+  ["פתיחה – ברייתא", "pticha"],
+  ["פתיחה – מימרא", "pticha"],
   ["פתיחה", "pticha"],
+  ["המשך הברייתא", "pticha"],
   ["שאלה", "sheela"],
   ["הצעה", "hatzaa"],
   ["קושיה", "kushya"],
   ["דחייה", "dchiya"],
   ["תשובה", "teshuvah"],
   ["תירוץ", "terutz"],
+  ["תירוץ – אוקימתא", "terutz"],
   ["סיוע", "siyua"],
+  ["סיוע מברייתא", "siyua"],
+  ["סיוע מפסוק", "siyua"],
   ["הסבר", "hesber"],
+  ["נימוק", "hesber"],
   ["דעות", "deot"],
   ["מעשה", "maase"],
-  ["מסקנה", "maskana"]
+  ["מסקנה", "maskana"],
+  ["הלכה", "maskana"]
 ];
 const DIAGRAM_NS = "http://www.w3.org/2000/svg";
 let diagramUnit = "";
@@ -7755,16 +7764,27 @@ function diagramBuildTools(board) {
   kind.setAttribute("aria-label", "קטגוריה");
   DIAGRAM_CATS.forEach(function (pair) {
     const opt = document.createElement("option");
-    opt.value = pair[1];
+    opt.value = pair[0];
     opt.textContent = pair[0];
-    if (pair[1] === node.kind) opt.selected = true;
+    if (pair[0] === node.tag) opt.selected = true;
     kind.appendChild(opt);
   });
+  if (node.tag && !DIAGRAM_CATS.some(function (pair) { return pair[0] === node.tag; })) {
+    const extra = document.createElement("option");
+    extra.value = node.tag;
+    extra.textContent = node.tag;
+    extra.selected = true;
+    kind.appendChild(extra);
+  }
   kind.addEventListener("change", function () {
     const before = diagramSnapshot();
-    const pair = DIAGRAM_CATS.filter(function (item) { return item[1] === kind.value; })[0];
-    node.kind = pair[1];
-    node.tag = pair[0];
+    const pair = DIAGRAM_CATS.filter(function (item) { return item[0] === kind.value; })[0];
+    if (pair) {
+      node.kind = pair[1];
+      node.tag = pair[0];
+    } else {
+      node.tag = kind.value;
+    }
     diagramRemember(before);
     diagramPersist();
     const card = board.querySelector('.d-node[data-id="' + node.id + '"]');
