@@ -5,16 +5,17 @@
   <link rel="icon" href="data:,">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>סוגיות קידושין על הדף · מסכת קידושין (פרק א׳ ופרק ד׳)</title>
-  <script src="data/lexicon.js?v=20261221b"></script>
   <script>
     (function () {
       window.TEACHER_MODE = false;
       document.documentElement.classList.remove("teacher");
     })();
   </script>
+  <link rel="preload" as="image" href="dapim/kiddushin-29a.webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Frank+Ruhl+Libre:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Frank+Ruhl+Libre:wght@500;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Frank+Ruhl+Libre:wght@500;700;800&display=swap" rel="stylesheet" /></noscript>
   <link rel="stylesheet" href="notes.css?v=20261111c" />
   <link rel="stylesheet" href="lomda.css?v=20261223a" />
   <style>
@@ -3283,7 +3284,7 @@
     </aside>
     <main class="stage">
       <div class="page" id="page">
-        <img src="dapim/kiddushin-29a.png" alt="דף גמרא, קידושין כט ע״א" id="talmudImage" />
+        <img src="dapim/kiddushin-29a.webp" alt="דף גמרא, קידושין כט ע״א" id="talmudImage" />
         <div class="zones" id="zones"></div>
         <div class="dev-rect" id="devRect"></div>
       </div>
@@ -3546,8 +3547,42 @@
     </div>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
-  <script src="vendor/pdfjs/pdf.min.js"></script>
+  <script>
+    window.YHLibs = (function () {
+      var pending = {};
+      function load(src) {
+        if (pending[src]) return pending[src];
+        pending[src] = new Promise(function (resolve, reject) {
+          var s = document.createElement("script");
+          s.src = src;
+          s.onload = function () { resolve(); };
+          s.onerror = function () { pending[src] = null; reject(new Error(src)); };
+          document.head.appendChild(s);
+        });
+        return pending[src];
+      }
+      return {
+        pdf: function () {
+          if (window.pdfjsLib) {
+            window.pdfjsLib.GlobalWorkerOptions.workerSrc = "vendor/pdfjs/pdf.worker.min.js";
+            return Promise.resolve(window.pdfjsLib);
+          }
+          return load("vendor/pdfjs/pdf.min.js").then(function () {
+            if (!window.pdfjsLib) throw new Error("pdfjs");
+            window.pdfjsLib.GlobalWorkerOptions.workerSrc = "vendor/pdfjs/pdf.worker.min.js";
+            return window.pdfjsLib;
+          });
+        },
+        zip: function () {
+          if (window.JSZip) return Promise.resolve(window.JSZip);
+          return load("https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js").then(function () {
+            if (!window.JSZip) throw new Error("jszip");
+            return window.JSZip;
+          });
+        }
+      };
+    })();
+  </script>
   <script src="pdf-sheets.js?v=20261109"></script>
   <script src="aid-view.js?v=20261221"></script>
 <script>
@@ -3563,7 +3598,8 @@ if (window.AidView) AidView.init({
   <script src="yh-firebase-config.js"></script>
   <script src="yh-auth.js"></script>
   <script src="store.js"></script>
-  <script src="data/kiddushin-sugyot.js?v=20261221b"></script>
+  <script src="data/lexicon.js?v=20261221b"></script>
+  <script src="data/kiddushin-sugyot.js?v=20261223d"></script>
   <script src="data/kiddushin-words.js?v=20261221b"></script>
   <script src="data/sugya-diagrams.js?v=20261221b"></script>
   <script src="data/kiddushin-lomda.js?v=20261223a"></script>
@@ -6134,7 +6170,7 @@ function applySharedLexicon(data, via) {
   return true;
 }
 function fetchLexiconJson(url) {
-  return fetch(url, { cache: "no-cache" }).then(function (res) {
+  return fetch(url).then(function (res) {
     if (!res.ok) throw new Error("http " + res.status);
     return res.json();
   });
@@ -9958,7 +9994,10 @@ if (window.TefillinStore) {
     if (typeof refreshGlossTips === "function") refreshGlossTips();
   });
 }
-if (typeof loadSharedLexicon === "function") loadSharedLexicon();
+if (typeof loadSharedLexicon === "function") {
+  if (window.requestIdleCallback) requestIdleCallback(function () { loadSharedLexicon(); }, { timeout: 1800 });
+  else setTimeout(function () { loadSharedLexicon(); }, 400);
+}
 function renderEditorParts() {
   renderEditorContent();
 }
@@ -11600,7 +11639,10 @@ function goToPage(index) {
   syncDafPicker();
   const img = document.getElementById("talmudImage");
   img.alt = p.alt;
-  img.src = p.image;
+  if (img.getAttribute("src") !== p.image) {
+    document.getElementById("pageLabel").textContent = p.label + " · טוען";
+    img.src = p.image;
+  }
   const keepSel = selectedZoneId;
   selectedZoneId = null;
   drawSlot = 0;
@@ -12119,7 +12161,23 @@ document.addEventListener("keydown", function (event) {
   if (event.key === "ArrowRight") goToPage(pageIndex - 1);
 });
 
-document.getElementById("talmudImage").addEventListener("load", fitDafSize);
+document.getElementById("talmudImage").addEventListener("load", function () {
+  fitDafSize();
+  var p = currentPage();
+  var label = document.getElementById("pageLabel");
+  if (label && p) label.textContent = p.label;
+  [pageIndex - 1, pageIndex + 1].forEach(function (i) {
+    if (i < 0 || i >= PAGES.length) return;
+    var href = PAGES[i].image;
+    if (document.querySelector('link[data-daf-prefetch="' + href + '"]')) return;
+    var link = document.createElement("link");
+    link.rel = "prefetch";
+    link.as = "image";
+    link.href = href;
+    link.setAttribute("data-daf-prefetch", href);
+    document.head.appendChild(link);
+  });
+});
 window.addEventListener("resize", function () {
   fitDafSize();
   fitSugyaType();
@@ -12174,6 +12232,19 @@ function showAidPdfFrame(row, sheetEl) {
 }
 function renderAidPdf(row, sheetEl, key) {
   var token = ++aidNotesToken;
+  if (row.file && window.YHLibs && window.PdfSheets && !PdfSheets.available()) {
+    PageNotes.mount(key, [], { pending: true });
+    sheetEl.innerHTML = '<p class="aid-loading">טוען את דף העבודה…</p>';
+    YHLibs.pdf().then(function () {
+      if (token !== aidNotesToken) return;
+      renderAidPdf(row, sheetEl, key);
+    }).catch(function () {
+      if (token !== aidNotesToken) return;
+      PageNotes.mount(key, []);
+      showAidPdfFrame(row, sheetEl);
+    });
+    return;
+  }
   if (!row.file || !window.PdfSheets || !PdfSheets.available()) {
     PageNotes.mount(key, []);
     if (row.file) showAidPdfFrame(row, sheetEl);
@@ -12233,6 +12304,14 @@ fitDafSize();
 window.showToast = showToast;
 if (window.pdfjsLib) {
   window.pdfjsLib.GlobalWorkerOptions.workerSrc = "vendor/pdfjs/pdf.worker.min.js";
+}
+if (window.YHAccounts && YHAccounts.ready && window.YHLibs) {
+  YHAccounts.ready().then(function () {
+    setTimeout(function () {
+      YHLibs.pdf().catch(function () {});
+      YHLibs.zip().catch(function () {});
+    }, 200);
+  });
 }
 var BASE = (function () {
   var path = location.pathname || "/";
@@ -12453,6 +12532,11 @@ function rewritePackageHtml(html, blobs, baseDir) {
   });
 }
 function openZipLomda(blob) {
+  if (!window.JSZip && window.YHLibs) {
+    return YHLibs.zip().then(function () { return openZipLomda(blob); }).catch(function () {
+      showToast("לא ניתן לפתוח ארכיון ZIP בדפדפן הזה");
+    });
+  }
   if (!window.JSZip) {
     showToast("לא ניתן לפתוח ארכיון ZIP בדפדפן הזה");
     return Promise.resolve();

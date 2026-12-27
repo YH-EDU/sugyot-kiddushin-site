@@ -202,6 +202,13 @@
     var folder = "חומרים/" + place + "/" + folderRole + "/" + stamp + "-" + name.replace(/\.[^.]+$/, "");
     var kind = asLomda ? "lomda" : (isVideo ? "video" : (isPdf || isImage ? "pages" : "file"));
     showProgress("שומר באתר: " + name);
+    var libs = Promise.resolve();
+    if (asLomda && isZipName(ext, file) && !global.JSZip && global.YHLibs && YHLibs.zip) {
+      libs = YHLibs.zip().catch(function () {});
+    } else if (!asLomda && isPdf && !global.pdfjsLib && global.YHLibs && YHLibs.pdf) {
+      libs = YHLibs.pdf().catch(function () {});
+    }
+    return libs.then(function () {
     var pack = (asLomda && isZipName(ext, file) && global.JSZip)
       ? unpackZipToRepo(folder, file).then(function (entry) { return { pages: [], file: entry || name }; })
       : file.arrayBuffer().then(function (buf) {
@@ -240,6 +247,7 @@
               return saveRegistry(items, reg.sha, "עדכון רישום חומרים").then(function () { return publicItem(meta); });
             });
           });
+    });
     });
   }
 

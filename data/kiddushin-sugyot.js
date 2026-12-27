@@ -3,121 +3,121 @@ window.KIDDUSHIN = {
     {
       "id": "29a",
       "label": "קידושין כט ע״א",
-      "image": "dapim/kiddushin-29a.png",
+      "image": "dapim/kiddushin-29a.webp",
       "alt": "דף גמרא, קידושין כט ע״א"
     },
     {
       "id": "29b",
       "label": "קידושין כט ע״ב",
-      "image": "dapim/kiddushin-29b.png",
+      "image": "dapim/kiddushin-29b.webp",
       "alt": "דף גמרא, קידושין כט ע״ב"
     },
     {
       "id": "30a",
       "label": "קידושין ל ע״א",
-      "image": "dapim/kiddushin-30a.png",
+      "image": "dapim/kiddushin-30a.webp",
       "alt": "דף גמרא, קידושין ל ע״א"
     },
     {
       "id": "30b",
       "label": "קידושין ל ע״ב",
-      "image": "dapim/kiddushin-30b.png",
+      "image": "dapim/kiddushin-30b.webp",
       "alt": "דף גמרא, קידושין ל ע״ב"
     },
     {
       "id": "31a",
       "label": "קידושין לא ע״א",
-      "image": "dapim/kiddushin-31a.png",
+      "image": "dapim/kiddushin-31a.webp",
       "alt": "דף גמרא, קידושין לא ע״א"
     },
     {
       "id": "31b",
       "label": "קידושין לא ע״ב",
-      "image": "dapim/kiddushin-31b.png",
+      "image": "dapim/kiddushin-31b.webp",
       "alt": "דף גמרא, קידושין לא ע״ב"
     },
     {
       "id": "32a",
       "label": "קידושין לב ע״א",
-      "image": "dapim/kiddushin-32a.png",
+      "image": "dapim/kiddushin-32a.webp",
       "alt": "דף גמרא, קידושין לב ע״א"
     },
     {
       "id": "32b",
       "label": "קידושין לב ע״ב",
-      "image": "dapim/kiddushin-32b.png",
+      "image": "dapim/kiddushin-32b.webp",
       "alt": "דף גמרא, קידושין לב ע״ב"
     },
     {
       "id": "33a",
       "label": "קידושין לג ע״א",
-      "image": "dapim/kiddushin-33a.png",
+      "image": "dapim/kiddushin-33a.webp",
       "alt": "דף גמרא, קידושין לג ע״א"
     },
     {
       "id": "33b",
       "label": "קידושין לג ע״ב",
-      "image": "dapim/kiddushin-33b.png",
+      "image": "dapim/kiddushin-33b.webp",
       "alt": "דף גמרא, קידושין לג ע״ב"
     },
     {
       "id": "34a",
       "label": "קידושין לד ע״א",
-      "image": "dapim/kiddushin-34a.png",
+      "image": "dapim/kiddushin-34a.webp",
       "alt": "דף גמרא, קידושין לד ע״א"
     },
     {
       "id": "34b",
       "label": "קידושין לד ע״ב",
-      "image": "dapim/kiddushin-34b.png",
+      "image": "dapim/kiddushin-34b.webp",
       "alt": "דף גמרא, קידושין לד ע״ב"
     },
     {
       "id": "39b",
       "label": "קידושין לט ע״ב",
-      "image": "dapim/kiddushin-39b.png",
+      "image": "dapim/kiddushin-39b.webp",
       "alt": "דף גמרא, קידושין לט ע״ב"
     },
     {
       "id": "40a",
       "label": "קידושין מ ע״א",
-      "image": "dapim/kiddushin-40a.png",
+      "image": "dapim/kiddushin-40a.webp",
       "alt": "דף גמרא, קידושין מ ע״א"
     },
     {
       "id": "40b",
       "label": "קידושין מ ע״ב",
-      "image": "dapim/kiddushin-40b.png",
+      "image": "dapim/kiddushin-40b.webp",
       "alt": "דף גמרא, קידושין מ ע״ב"
     },
     {
       "id": "41a",
       "label": "קידושין מא ע״א",
-      "image": "dapim/kiddushin-41a.png",
+      "image": "dapim/kiddushin-41a.webp",
       "alt": "דף גמרא, קידושין מא ע״א"
     },
     {
       "id": "80b",
       "label": "קידושין פ ע״ב",
-      "image": "dapim/kiddushin-80b.png",
+      "image": "dapim/kiddushin-80b.webp",
       "alt": "דף גמרא, קידושין פ ע״ב"
     },
     {
       "id": "81a",
       "label": "קידושין פא ע״א",
-      "image": "dapim/kiddushin-81a.png",
+      "image": "dapim/kiddushin-81a.webp",
       "alt": "דף גמרא, קידושין פא ע״א"
     },
     {
       "id": "81b",
       "label": "קידושין פא ע״ב",
-      "image": "dapim/kiddushin-81b.png",
+      "image": "dapim/kiddushin-81b.webp",
       "alt": "דף גמרא, קידושין פא ע״ב"
     },
     {
       "id": "82a",
       "label": "קידושין פב ע״א",
-      "image": "dapim/kiddushin-82a.png",
+      "image": "dapim/kiddushin-82a.webp",
       "alt": "דף גמרא, קידושין פב ע״א"
     }
   ],
