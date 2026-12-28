@@ -17,7 +17,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Frank+Ruhl+Libre:wght@500;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Frank+Ruhl+Libre:wght@500;700;800&display=swap" rel="stylesheet" /></noscript>
   <link rel="stylesheet" href="notes.css?v=20261111c" />
-  <link rel="stylesheet" href="lomda.css?v=20261223a" />
+  <link rel="stylesheet" href="lomda.css?v=20261228a" />
   <style>
     :root {
       --ink: #1c140c;
@@ -3603,7 +3603,8 @@ if (window.AidView) AidView.init({
   <script src="data/kiddushin-words.js?v=20261221b"></script>
   <script src="data/sugya-diagrams.js?v=20261227a"></script>
   <script src="data/kiddushin-lomda.js?v=20261223a"></script>
-  <script src="lomda.js?v=20261223c"></script>
+  <script src="lomda-bank.js?v=20261228a"></script>
+  <script src="lomda.js?v=20261228a"></script>
   <script>
 const STORE_KEY_BASE = "kiddushin-daf-zones-v5";
 const CONTENT_KEY_BASE = "kiddushin-content-v1";
@@ -4297,6 +4298,15 @@ function saveContentEdits() {
     wordDict: window.TEACHER_WORD_DICT || {}
   }));
 }
+// שומר רק את בנק השאלות הישן, בלי לצלם את לשון כל הסוגיות.
+function saveQuestionBankOnly() {
+  var data = {};
+  try { data = JSON.parse(localStorage.getItem(contentKey()) || "null") || {}; } catch (e) { data = {}; }
+  if (!data || typeof data !== "object" || Array.isArray(data)) data = {};
+  data.questions = QUESTIONS;
+  try { localStorage.setItem(contentKey(), JSON.stringify(data)); } catch (e) {}
+}
+window.saveQuestionBankOnly = saveQuestionBankOnly;
 function isLegacyAramaicMatch(q) {
   if (!q || q.type !== "match") return false;
   if (q.kind === "concepts") return false;
@@ -4563,6 +4573,7 @@ function loadUserContent() {
   resetToShippedContent();
   try { applyContentSave(JSON.parse(localStorage.getItem(contentKey()) || "null")); } catch (e) {}
   if (typeof syncAllDiagramHeadings === "function") syncAllDiagramHeadings();
+  if (window.LomdaBank) LomdaBank.loadForCurrentUser();
 }
 Object.keys(SUGYOT).forEach(function (id) { migrateShaklaTags(SUGYOT[id].rows); });
 
@@ -5388,6 +5399,7 @@ let editFocusAramaic = false;
 let editFocusOnly = false;
 let editAddOnly = false;
 let editFocusQuizItem = null;
+let editLomdaFocusId = null;
 let editRowIndex = 0;
 let selectedZoneId = null;
 let drawSlot = 0;
@@ -6860,14 +6872,27 @@ let quizSrc = "gemara";
 const QUIZ_SRC_ORDER = ["gemara", "rashi", "tosafot"];
 const QUIZ_SRC_LABEL = { gemara: "לשון הגמרא", rashi: "רש״י", tosafot: "תוספות" };
 function srcOf(item) { return item.src || "gemara"; }
+function gemaraLomdaOn(id) {
+  id = id || quizSugya;
+  if (openLayer !== "gemara") return false;
+  const hasBase = !!(window.KIDDUSHIN_LOMDA && KIDDUSHIN_LOMDA[id] && KIDDUSHIN_LOMDA[id].length);
+  const hasEdit = !!(window.LomdaBank && LomdaBank.hasEdits(id));
+  return hasBase || hasEdit;
+}
 function quizListFor(src) {
-  const all = (QUESTIONS[quizSugya] || []).filter(function (q) { return srcOf(q) === src; });
+  const bank = QUESTIONS[quizSugya] || [];
+  const all = [];
+  bank.forEach(function (q, i) {
+    if (srcOf(q) !== src) return;
+    if (src === "gemara" && window.LomdaBank && LomdaBank.isAbsorbed(quizSugya, q, i)) return;
+    all.push(q);
+  });
   const ordered = all.map(function (item, i) { return { item: item, i: i }; }).sort(function (a, b) {
     const ar = questionPassage(a.item); const br = questionPassage(b.item);
     return (ar == null ? 9999 : ar) - (br == null ? 9999 : br) || a.i - b.i;
   }).map(function (row) { return row.item; });
   if (src === "gemara") {
-    const lomdaOn = openLayer === "gemara" && window.KIDDUSHIN_LOMDA && KIDDUSHIN_LOMDA[quizSugya] && KIDDUSHIN_LOMDA[quizSugya].length;
+    const lomdaOn = gemaraLomdaOn(quizSugya);
     if (!lomdaOn) return ordered;
     return ordered.filter(function (q) { return questionPassage(q) == null || !String(q.q || "").trim(); });
   }
@@ -6960,7 +6985,7 @@ function updateSugyaTeacherTools() {
   const diagramPrint = document.getElementById("printDiagramBtn");
   const diagramEdit = document.getElementById("diagramEditBtn");
   const resetBtn = document.getElementById("lomdaResetBtn");
-  const lomdaOn = which === "quiz" && openLayer === "gemara" && window.KIDDUSHIN_LOMDA && KIDDUSHIN_LOMDA[quizSugya] && KIDDUSHIN_LOMDA[quizSugya].length;
+  const lomdaOn = which === "quiz" && gemaraLomdaOn(quizSugya);
   if (flowBtn) flowBtn.hidden = which !== "gemara";
   if (showAllBtn) showAllBtn.hidden = which !== "diagram";
   if (diagramPrint) diagramPrint.hidden = which !== "diagram";
@@ -8270,11 +8295,12 @@ function setSugyaTab(which) {
   else if (which === "quiz") {
     const lomdaHost = document.getElementById("sugyaLomda");
     const more = document.getElementById("moreQuiz");
-    const showLomda = openLayer === "gemara" && window.KIDDUSHIN_LOMDA && KIDDUSHIN_LOMDA[quizSugya] && KIDDUSHIN_LOMDA[quizSugya].length;
+    const showLomda = gemaraLomdaOn(quizSugya);
     if (lomdaHost) lomdaHost.hidden = !showLomda;
     if (more) {
       more.classList.toggle("is-primary", !showLomda);
       more.open = !showLomda;
+      more.hidden = !!(showLomda && !quizListFor(openLayer).length);
     }
     if (showLomda && typeof renderLomda === "function") renderLomda();
     renderQuiz();
@@ -9859,6 +9885,15 @@ function refreshOpenSugyaView() {
     } else if (keepTab === "rashi" || keepTab === "tosafot") {
       renderMefarshim(keepTab);
     } else if (keepTab === "quiz") {
+      const lomdaHost = document.getElementById("sugyaLomda");
+      const more = document.getElementById("moreQuiz");
+      const showLomda = gemaraLomdaOn(quizSugya);
+      if (lomdaHost) lomdaHost.hidden = !showLomda;
+      if (more) {
+        more.classList.toggle("is-primary", !showLomda);
+        more.hidden = !!(showLomda && !quizListFor(openLayer).length);
+      }
+      if (showLomda && typeof renderLomda === "function") renderLomda();
       renderQuiz();
     } else if (keepTab === "aramaic") {
       renderAramaic();
@@ -10953,6 +10988,13 @@ function playAnswerText(item) {
 function renderEditorQuiz() {
   const host = document.getElementById("editorQuiz");
   if (!host) return;
+  if (editSrc === "gemara" && window.LomdaBank) {
+    LomdaBank.renderManager(host, {
+      sugyaId: editSugyaId,
+      focusId: (editFocusOnly && !editAddOnly) ? (editLomdaFocusId || "") : null
+    });
+    return;
+  }
   host.innerHTML = "";
   const all = ensureQuestions(editSugyaId);
   let list = all.filter(function (item) { return srcOf(item) === editSrc; });
@@ -11548,6 +11590,7 @@ function setEditor(on) {
   editFocusOnly = false;
   editAddOnly = false;
   editFocusQuizItem = null;
+  editLomdaFocusId = null;
   document.body.classList.add("editor-closing", "quiet-refresh");
   document.body.classList.remove("editing");
   overlay.classList.remove("is-focused", "is-add-quiz");
@@ -11570,6 +11613,7 @@ function openSugyaEditor(mode, src, opts) {
   editFocusOnly = opts.focusOnly !== false;
   editFocusAramaic = !!opts.focusAramaic;
   editFocusQuizItem = null;
+  editLomdaFocusId = opts.lomdaId || null;
   if (editMode === "quiz" && editFocusOnly && !editAddOnly) {
     const current = quizList()[quizIndex];
     editFocusQuizItem = current || null;
@@ -11995,7 +12039,13 @@ document.getElementById("editBtn").addEventListener("click", function () {
   const which = currentSugyaTab();
   if (which === "aids") return;
   if (which === "quiz") {
-    openSugyaEditor("quiz", contentSrcForTab(which), { allowAdd: false, focusOnly: true });
+    const src = contentSrcForTab(which);
+    if (src === "gemara") {
+      const cur = window.LOMDA && LOMDA.current && LOMDA.current();
+      openSugyaEditor("quiz", "gemara", { allowAdd: false, focusOnly: true, lomdaId: cur ? cur.id : "" });
+      return;
+    }
+    openSugyaEditor("quiz", src, { allowAdd: false, focusOnly: true });
     return;
   }
   if (which === "aramaic") {
@@ -12039,6 +12089,8 @@ document.getElementById("editorReset").addEventListener("click", function () {
     SUGYOT[id].rows = JSON.parse(JSON.stringify(origS.rows));
   }
   if (origQ) QUESTIONS[id] = JSON.parse(JSON.stringify(origQ));
+  else QUESTIONS[id] = [];
+  if (window.LomdaBank) LomdaBank.clearSugya(id);
   if (origA) ARAMAIC[id] = JSON.parse(JSON.stringify(origA));
   if (typeof DEFAULT_MEFARSHIM !== "undefined" && DEFAULT_MEFARSHIM[id]) {
     MEFARSHIM[id] = JSON.parse(JSON.stringify(DEFAULT_MEFARSHIM[id]));
@@ -12862,7 +12914,7 @@ function syncSignedIn(on) {
 window.YHAdoptLocalUser = function (username) {
   var uid = currentUsername();
   if (!uid || !username) return;
-  ["kiddushin-daf-zones-v5:", "kiddushin-content-v1:", "kiddushin-mastery-v1:", "kiddushin-word-dict-v1:", "kiddushin-migration-version:"].forEach(function (base) {
+  ["kiddushin-daf-zones-v5:", "kiddushin-content-v1:", "kiddushin-mastery-v1:", "kiddushin-word-dict-v1:", "kiddushin-migration-version:", "kiddushin-lomda-edits-v1:"].forEach(function (base) {
     try {
       var from = localStorage.getItem(base + username);
       if (from && !localStorage.getItem(base + uid)) localStorage.setItem(base + uid, from);
