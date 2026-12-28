@@ -56,12 +56,84 @@
   function isBlankCell(cell) {
     return !!(cell && typeof cell === "object" && !Array.isArray(cell) && Object.prototype.hasOwnProperty.call(cell, "blank"));
   }
+  function plainHtml(html) {
+    return String(html || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+  }
+  function rowWords(html) {
+    var text = plainHtml(html);
+    return text ? text.split(" ") : [];
+  }
+  function safeDivine(text) {
+    return String(text || "")
+      .replace(/יְהוָה|יהוה/g, "ה'")
+      .replace(/אֱלֹהֵיכֶם|אלהיכם|אלוהיכם/g, "א-להיכם")
+      .replace(/אֱלֹהֶיךָ|אלהיך|אלוהיך|אֱלֹקֶיךָ/g, "א-להיך")
+      .replace(/אֱלֹהָיו|אלהיו/g, "א-להיו")
+      .replace(/אֱלֹהִים|אלהים|אלוהים|אֱלֹקִים/g, "א-להים");
+  }
+  function gemaraParts(sugya) {
+    var sug = sugyotBank()[sugya];
+    var rows = (sug && sug.rows) || [];
+    return rows.map(function (row, i) {
+      var words = rowWords(row && row.html);
+      return {
+        row: i,
+        tag: (row && row.tag) || "חלק",
+        words: words,
+        text: words.join(" ")
+      };
+    });
+  }
+  function spanText(sugya, ref) {
+    if (!ref) return "";
+    var parts = gemaraParts(sugya);
+    function one(item) {
+      if (!item || item.row == null || !parts[item.row]) return "";
+      var startRow = item.row;
+      var endRow = item.endRow == null ? item.row : item.endRow;
+      var start = item.start || 0;
+      var end = item.end;
+      var out = [];
+      for (var r = startRow; r <= endRow; r++) {
+        if (!parts[r]) return "";
+        var words = parts[r].words;
+        var from = r === startRow ? start : 0;
+        var to = r === endRow ? (end == null ? words.length - 1 : end) : words.length - 1;
+        if (from < 0 || to >= words.length || from > to) return "";
+        out.push(words.slice(from, to + 1).join(" "));
+      }
+      return out.join(" ");
+    }
+    if (Array.isArray(ref.parts)) {
+      var bits = ref.parts.map(one);
+      if (bits.some(function (bit) { return !bit; })) return "";
+      return safeDivine(bits.join(" "));
+    }
+    return safeDivine(one(ref));
+  }
+  function sameQuote(a, b) {
+    function fold(s) {
+      return String(s || "").replace(/[\u0591-\u05C7]/g, "").replace(/[^\u05D0-\u05EA]/g, "");
+    }
+    return fold(a) && fold(a) === fold(b);
+  }
+  function resolveSource(sugya, q) {
+    var stored = q && q.source ? String(q.source) : "";
+    if (!q || !q.sourceRef) return { text: stored, stale: false };
+    var live = spanText(sugya, q.sourceRef);
+    if (live && (!stored || sameQuote(live, stored))) return { text: live, stale: false };
+    return { text: stored, stale: true };
+  }
+
   function normalize(q, sugya, index) {
     if (!q || typeof q !== "object") return q;
     var out = clone(q);
     if (!out.id) out.id = String(sugya || "") + "-" + ((index || 0) + 1);
     if (!out.k && out.type) out.k = out.type;
     if ((out.why == null || out.why === "") && out.exp) out.why = out.exp;
+    var resolved = resolveSource(sugya, out);
+    if (resolved.text) out.source = resolved.text;
+    out.sourceStale = !!resolved.stale;
     if (out.k === "table") {
       if (!Array.isArray(out.headers)) out.headers = [];
       if (!Array.isArray(out.rows)) out.rows = [];
@@ -564,11 +636,15 @@
     areaRow.appendChild(areaSel);
     box.appendChild(areaRow);
 
+    box.appendChild(passagePicker(sugya, q, rerender));
     box.appendChild(field("כותרת המקור (רשות)", q.sourceTitle, function (v) {
       commit(sugya, q.id, function (item) { item.sourceTitle = v; });
     }));
     box.appendChild(field("לשון המקור (רשות)", q.source, function (v) {
-      commit(sugya, q.id, function (item) { item.source = v; });
+      commit(sugya, q.id, function (item) {
+        item.source = v;
+        item.sourceRef = null;
+      });
     }, true));
     box.appendChild(field("לשון השאלה", q.q, function (v) {
       commit(sugya, q.id, function (item) {
@@ -600,6 +676,113 @@
       });
     }, true));
     return box;
+  }
+
+  function passagePicker(sugya, q, rerender) {
+    var wrap = el("div", "q-passage");
+    wrap.appendChild(el("span", "edit-cap", "קטע מהגמרא של הסוגיה"));
+    var parts = gemaraParts(sugya);
+    if (!parts.length) {
+      wrap.appendChild(el("p", "q-help", "אין חלוקה של לשון הגמרא בסוגיה הזו."));
+      return wrap;
+    }
+    if (q.sourceStale) {
+      wrap.appendChild(el("p", "q-passage-flag", "הקטע שנשמר כבר לא תואם את חלוקת הסוגיה. מוצג הנוסח השמור, ואפשר לבחור קטע מחדש."));
+    }
+    var sel = document.createElement("select");
+    sel.setAttribute("aria-label", "חלק מהגמרא");
+    var blank = document.createElement("option");
+    blank.value = "";
+    blank.textContent = "בחרו חלק מהסוגיה";
+    sel.appendChild(blank);
+    parts.forEach(function (part) {
+      var opt = document.createElement("option");
+      opt.value = String(part.row);
+      var preview = part.text.length > 42 ? part.text.slice(0, 42) + "…" : part.text;
+      opt.textContent = (part.row + 1) + ". " + part.tag + " — " + preview;
+      sel.appendChild(opt);
+    });
+    var current = q.sourceRef && q.sourceRef.row != null ? String(q.sourceRef.row) : "";
+    if (q.sourceRef && q.sourceRef.parts && q.sourceRef.parts[0]) current = String(q.sourceRef.parts[0].row);
+    sel.value = current;
+    wrap.appendChild(sel);
+
+    var startSel = document.createElement("select");
+    var endSel = document.createElement("select");
+    startSel.setAttribute("aria-label", "מילה ראשונה");
+    endSel.setAttribute("aria-label", "מילה אחרונה");
+    var range = el("div", "q-passage-range");
+    range.appendChild(el("span", "", "מתחילת המילה"));
+    range.appendChild(startSel);
+    range.appendChild(el("span", "", "עד המילה"));
+    range.appendChild(endSel);
+    wrap.appendChild(range);
+
+    var preview = el("p", "q-passage-preview");
+    preview.setAttribute("dir", "rtl");
+    wrap.appendChild(preview);
+
+    function fillRange() {
+      var part = parts[Number(sel.value)];
+      startSel.innerHTML = "";
+      endSel.innerHTML = "";
+      if (!part) {
+        preview.textContent = "";
+        range.hidden = true;
+        return;
+      }
+      range.hidden = part.words.length < 8;
+      part.words.forEach(function (word, i) {
+        var a = document.createElement("option");
+        a.value = String(i);
+        a.textContent = (i + 1) + ". " + word;
+        startSel.appendChild(a);
+        var b = document.createElement("option");
+        b.value = String(i);
+        b.textContent = (i + 1) + ". " + word;
+        endSel.appendChild(b);
+      });
+      var ref = q.sourceRef;
+      if (ref && !ref.parts && ref.row === part.row) {
+        startSel.value = String(ref.start || 0);
+        endSel.value = String(ref.end == null ? part.words.length - 1 : ref.end);
+      } else {
+        startSel.value = "0";
+        endSel.value = String(Math.max(0, part.words.length - 1));
+      }
+      showPreview();
+    }
+    function showPreview() {
+      var part = parts[Number(sel.value)];
+      if (!part) { preview.textContent = ""; return; }
+      var start = Number(startSel.value || 0);
+      var end = Number(endSel.value || 0);
+      if (end < start) end = start;
+      preview.textContent = safeDivine(part.words.slice(start, end + 1).join(" "));
+    }
+    sel.addEventListener("change", fillRange);
+    startSel.addEventListener("change", showPreview);
+    endSel.addEventListener("change", showPreview);
+    fillRange();
+
+    var apply = el("button", "edit-btn primary", "שבצו את הקטע כמקור");
+    apply.type = "button";
+    apply.addEventListener("click", function () {
+      var part = parts[Number(sel.value)];
+      if (!part) return;
+      var start = Number(startSel.value || 0);
+      var end = Number(endSel.value || 0);
+      if (end < start) end = start;
+      var text = safeDivine(part.words.slice(start, end + 1).join(" "));
+      commit(sugya, q.id, function (item) {
+        item.source = text;
+        item.sourceTitle = part.tag || "גמרא";
+        item.sourceRef = { row: part.row, start: start, endRow: part.row, end: end };
+      });
+      rerender();
+    });
+    wrap.appendChild(apply);
+    return wrap;
   }
 
   function mcEditor(sugya, q, rerender) {
@@ -1171,6 +1354,8 @@
     move: move,
     reorder: reorder,
     remove: remove,
-    normalize: normalize
+    normalize: normalize,
+    gemaraParts: gemaraParts,
+    resolveSource: resolveSource
   };
 })(typeof window !== "undefined" ? window : globalThis);
