@@ -3601,7 +3601,7 @@ if (window.AidView) AidView.init({
   <script src="data/lexicon.js?v=20261221b"></script>
   <script src="data/kiddushin-sugyot.js?v=20261223d"></script>
   <script src="data/kiddushin-words.js?v=20261221b"></script>
-  <script src="data/sugya-diagrams.js?v=20261221b"></script>
+  <script src="data/sugya-diagrams.js?v=20261227a"></script>
   <script src="data/kiddushin-lomda.js?v=20261223a"></script>
   <script src="lomda.js?v=20261223c"></script>
   <script>
@@ -4001,6 +4001,10 @@ const GLOSS_EXTRA = [
 ];
 
 const SUGYOT = window.KIDDUSHIN.sugyot;
+const SHIPPED_ROW_COUNT = {};
+Object.keys(SUGYOT).forEach(function (id) {
+  SHIPPED_ROW_COUNT[id] = (SUGYOT[id].rows || []).length;
+});
 window.YH_SITE = "kiddushin";
 window.YH_SUGYA_IDS = SUGYOT;
 
@@ -4558,6 +4562,7 @@ function loadUserContent() {
   if (typeof loadTeacherWordDict === "function") loadTeacherWordDict();
   resetToShippedContent();
   try { applyContentSave(JSON.parse(localStorage.getItem(contentKey()) || "null")); } catch (e) {}
+  if (typeof syncAllDiagramHeadings === "function") syncAllDiagramHeadings();
 }
 Object.keys(SUGYOT).forEach(function (id) { migrateShaklaTags(SUGYOT[id].rows); });
 
@@ -6975,20 +6980,29 @@ let diagramObserver = null;
 let diagramWirePts = [];
 const diagramUndoStack = [];
 const diagramRedoStack = [];
-const DIAGRAM_STORE = "kiddushin-diagram-v3";
+const DIAGRAM_STORE = "kiddushin-diagram-v4";
 const DIAGRAM_CATS = [
+  ["פתיחה – משנה", "pticha"],
+  ["פתיחה – ברייתא", "pticha"],
+  ["פתיחה – מימרא", "pticha"],
   ["פתיחה", "pticha"],
+  ["המשך הברייתא", "pticha"],
   ["שאלה", "sheela"],
   ["הצעה", "hatzaa"],
   ["קושיה", "kushya"],
   ["דחייה", "dchiya"],
   ["תשובה", "teshuvah"],
   ["תירוץ", "terutz"],
+  ["תירוץ – אוקימתא", "terutz"],
   ["סיוע", "siyua"],
+  ["סיוע מברייתא", "siyua"],
+  ["סיוע מפסוק", "siyua"],
   ["הסבר", "hesber"],
+  ["נימוק", "hesber"],
   ["דעות", "deot"],
   ["מעשה", "maase"],
-  ["מסקנה", "maskana"]
+  ["מסקנה", "maskana"],
+  ["הלכה", "maskana"]
 ];
 const DIAGRAM_NS = "http://www.w3.org/2000/svg";
 let diagramUnit = "";
@@ -7043,6 +7057,44 @@ function diagramById(id) {
   if (!model) return null;
   for (let i = 0; i < model.nodes.length; i++) if (model.nodes[i].id === id) return model.nodes[i];
   return null;
+}
+function applyDiagramHeadings(model, rows) {
+  let changed = false;
+  ((model && model.nodes) || []).forEach(function (node) {
+    const row = rows[node.row];
+    if (!row || !row.tag) return;
+    const kind = row.kind || kindForTag(row.tag) || "";
+    if (node.tag !== row.tag || node.kind !== kind) {
+      node.tag = row.tag;
+      node.kind = kind;
+      changed = true;
+    }
+  });
+  return changed;
+}
+function syncDiagramHeadings(id) {
+  if (!id || !SUGYOT[id] || !window.SUGYA_DIAGRAMS || !SUGYA_DIAGRAMS[id]) return false;
+  if ((SUGYOT[id].rows || []).length !== SHIPPED_ROW_COUNT[id]) return false;
+  const rows = SUGYOT[id].rows;
+  let changed = applyDiagramHeadings(SUGYA_DIAGRAMS[id], rows);
+  if (diagramLive && diagramLive[id] && applyDiagramHeadings(diagramLive[id], rows)) {
+    changed = true;
+    diagramPersist();
+  }
+  try {
+    const saved = JSON.parse(localStorage.getItem(DIAGRAM_STORE) || "null");
+    if (saved && saved[id] && saved[id].nodes && applyDiagramHeadings(saved[id], rows)) {
+      localStorage.setItem(DIAGRAM_STORE, JSON.stringify(saved));
+      changed = true;
+    }
+  } catch (e) {}
+  if (changed && quizSugya === id && typeof currentSugyaTab === "function" && currentSugyaTab() === "diagram") {
+    renderDiagram(true);
+  }
+  return changed;
+}
+function syncAllDiagramHeadings() {
+  Object.keys(SHIPPED_ROW_COUNT).forEach(function (id) { syncDiagramHeadings(id); });
 }
 function diagramPersist() {
   const all = diagramEnsure();
@@ -7755,16 +7807,27 @@ function diagramBuildTools(board) {
   kind.setAttribute("aria-label", "קטגוריה");
   DIAGRAM_CATS.forEach(function (pair) {
     const opt = document.createElement("option");
-    opt.value = pair[1];
+    opt.value = pair[0];
     opt.textContent = pair[0];
-    if (pair[1] === node.kind) opt.selected = true;
+    if (pair[0] === node.tag) opt.selected = true;
     kind.appendChild(opt);
   });
+  if (node.tag && !DIAGRAM_CATS.some(function (pair) { return pair[0] === node.tag; })) {
+    const extra = document.createElement("option");
+    extra.value = node.tag;
+    extra.textContent = node.tag;
+    extra.selected = true;
+    kind.appendChild(extra);
+  }
   kind.addEventListener("change", function () {
     const before = diagramSnapshot();
-    const pair = DIAGRAM_CATS.filter(function (item) { return item[1] === kind.value; })[0];
-    node.kind = pair[1];
-    node.tag = pair[0];
+    const pair = DIAGRAM_CATS.filter(function (item) { return item[0] === kind.value; })[0];
+    if (pair) {
+      node.kind = pair[1];
+      node.tag = pair[0];
+    } else {
+      node.tag = kind.value;
+    }
     diagramRemember(before);
     diagramPersist();
     const card = board.querySelector('.d-node[data-id="' + node.id + '"]');
@@ -9802,6 +9865,8 @@ function refreshOpenSugyaView() {
     } else if (keepTab === "aids") {
       if (typeof hideKindPick === "function") hideKindPick();
           if (typeof renderAids === "function") renderAids();
+    } else if (keepTab === "diagram") {
+      renderDiagram(true);
     }
     updateSugyaTeacherTools();
   } finally {
@@ -9870,6 +9935,7 @@ function syncPartsTableFromDom() {
     if (textEl) s.rows[i].html = sanitizeCellHtml(textEl.innerHTML);
   });
   persistAndRefresh();
+  syncDiagramHeadings(editSugyaId);
 }
 function selectEditRow(index, focusText) {
   const s = SUGYOT[editSugyaId];
@@ -10137,6 +10203,7 @@ function renderEditorGemara(host) {
       if (same) row.bg = same.bg;
       tagTd.className = "tag " + (row.kind || "");
       applyTagStyle(tagTd, row);
+      syncDiagramHeadings(editSugyaId);
       const sw = tr.querySelector(".parts-swatch");
       if (sw) {
         const bg = defaultTagBg(row);
