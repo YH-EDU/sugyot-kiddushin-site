@@ -127,13 +127,13 @@
     return out;
   }
   function list(id) {
+    if (window.LomdaBank && typeof LomdaBank.compose === "function") return LomdaBank.compose(id);
     var base = (DATA[id] || []).slice();
     var extra = teacherItems(id);
     if (!extra.length) return base;
     var out = base.slice();
     extra.forEach(function (q) {
       var at = out.length;
-      var placed = false;
       for (var i = 0; i < out.length; i++) {
         var row = out[i].k === "quiz" ? out[i].row : rowOfQuote(id, out[i].quote);
         if (row !== 999 && row > q.row) { at = i; break; }
@@ -141,6 +141,48 @@
       out.splice(at, 0, q);
     });
     return out;
+  }
+  function answerSig(q) {
+    if (window.LomdaBank && typeof LomdaBank.answerSig === "function") return LomdaBank.answerSig(q);
+    return "";
+  }
+  function syncPlace(u, items) {
+    var ids = items.map(function (q) { return q.id; });
+    var key = ids.join("\n");
+    var changed = false;
+    if (u.pendingId && ids.indexOf(u.pendingId) >= 0) {
+      u.phase = "q";
+      u.qi = ids.indexOf(u.pendingId);
+      delete u.pendingId;
+      changed = true;
+    } else if (u.listKey && u.listKey !== key) {
+      var prev = u.listKey.split("\n");
+      if (u.phase === "sum") {
+        var fresh = -1;
+        for (var i = 0; i < ids.length; i++) {
+          if (prev.indexOf(ids[i]) < 0) { fresh = i; break; }
+        }
+        if (fresh >= 0) { u.phase = "q"; u.qi = fresh; changed = true; }
+      } else if (u.curId && ids.indexOf(u.curId) >= 0) {
+        var at = ids.indexOf(u.curId);
+        if (u.qi !== at) { u.qi = at; changed = true; }
+      } else if (u.curId) {
+        if (u.qi > ids.length - 1) { u.qi = Math.max(0, ids.length - 1); changed = true; }
+        if (u.phase === "sum") { u.phase = "q"; changed = true; }
+      }
+    }
+    if (!items.length) {
+      if (u.listKey !== key || u.curId) changed = true;
+      u.listKey = key;
+      u.curId = "";
+      return changed;
+    }
+    if (typeof u.qi !== "number" || u.qi < 0) { u.qi = 0; changed = true; }
+    if (u.qi > items.length - 1) { u.qi = items.length - 1; changed = true; }
+    if (u.listKey !== key) { u.listKey = key; changed = true; }
+    var cur = items[u.qi] ? items[u.qi].id : "";
+    if (u.curId !== cur) { u.curId = cur; changed = true; }
+    return changed;
   }
   function unit(id) {
     id = id || sugyaId();
@@ -160,6 +202,7 @@
   function finish(q, a, sc) {
     a.done = true;
     a.sc = sc;
+    a.sig = answerSig(q);
     save();
   }
   function whyH(q) { return q.why ? "<span class=\"why\">" + esc(q.why) + "</span>" : ""; }
@@ -226,6 +269,12 @@
     var items = list(sugyaId());
     var q = items[u.qi];
     if (!q) { u.phase = "sum"; return renderSum(); }
+    var prev = u.ans[q.id];
+    var sig = answerSig(q);
+    if (prev && prev.sig && prev.sig !== sig) {
+      delete u.ans[q.id];
+      save();
+    }
     var a = rec(q);
     $("sugyaLomda").innerHTML = "<article class=\"lomda-card\">" + crumb(q) + quoteHTML(q) +
       "<p class=\"lomda-q\">" + esc(q.q) + "</p><div id=\"lomdaBody\"></div><div class=\"lomda-nav\" id=\"lomdaAct\"></div>" +
@@ -522,7 +571,7 @@
       });
       return;
     }
-    body.innerHTML = "<p class=\"lomda-sub\">השאלה הזו נמצאת גם בשאלות הנוספות, לפי סוג התרגיל שלה.</p>";
+    body.innerHTML = "<p class=\"lomda-sub\">פתרו את התרגיל, ואז סמנו שסיימתם.</p>";
     if (!a.done) {
       act.innerHTML = "<button type=\"button\" class=\"lomda-check\" id=\"lomdaQuizDone\">סימנתי שסיימתי</button>";
       $("lomdaQuizDone").onclick = function () {
@@ -626,15 +675,42 @@
     if (!root) return;
     load();
     var id = sugyaId();
-    if (!list(id).length) {
-      root.innerHTML = "<article class=\"lomda-card\"><p class=\"lomda-q\">אין עדיין לומדה לסוגיה הזו.</p></article>";
+    var items = list(id);
+    if (!items.length) {
+      root.innerHTML = "<article class=\"lomda-card\"><p class=\"lomda-q\">אין שאלות לסוגיה הזו.</p></article>";
       return;
     }
     var u = unit();
+    if (syncPlace(u, items)) save();
     if (u.phase === "sum") return renderSum();
     u.phase = "q";
-    if (u.qi >= list(id).length) u.qi = 0;
     renderQ();
+  }
+
+  function currentQuestion() {
+    load();
+    var id = sugyaId();
+    var items = list(id);
+    var u = S.units && S.units[id];
+    if (!u || u.phase === "sum" || !items.length) return null;
+    var i = u.qi || 0;
+    if (i < 0 || i >= items.length) return null;
+    return items[i];
+  }
+  function invalidate(sid, qid) {
+    load();
+    var u = S.units && S.units[sid];
+    if (!u || !u.ans || !u.ans[qid]) return;
+    delete u.ans[qid];
+    save();
+  }
+  function noteAdded(sid, qid) {
+    load();
+    var u = S.units && S.units[sid];
+    if (!u || u.phase !== "sum") return;
+    u.pendingId = qid;
+    u.phase = "q";
+    save();
   }
 
   document.addEventListener("keydown", function (e) {
@@ -652,5 +728,5 @@
   });
 
   window.renderLomda = renderLomda;
-  window.LOMDA = { render: renderLomda, load: load, list: list };
+  window.LOMDA = { render: renderLomda, load: load, list: list, current: currentQuestion, invalidate: invalidate, noteAdded: noteAdded };
 })();
