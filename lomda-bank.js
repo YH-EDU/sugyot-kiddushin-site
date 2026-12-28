@@ -14,6 +14,7 @@
     ["order", "סידור"],
     ["match", "התאמה"],
     ["bank", "מחסן מילים"],
+    ["table", "טבלת השלמה"],
     ["sort", "מיון"],
     ["bins", "גרירה לקבוצות"],
     ["fill", "השלמה"]
@@ -52,9 +53,25 @@
     if (typeof SUGYOT !== "undefined" && SUGYOT) return SUGYOT;
     return root.SUGYOT || {};
   }
+  function isBlankCell(cell) {
+    return !!(cell && typeof cell === "object" && !Array.isArray(cell) && Object.prototype.hasOwnProperty.call(cell, "blank"));
+  }
+  function normalize(q, sugya, index) {
+    if (!q || typeof q !== "object") return q;
+    var out = clone(q);
+    if (!out.id) out.id = String(sugya || "") + "-" + ((index || 0) + 1);
+    if (!out.k && out.type) out.k = out.type;
+    if ((out.why == null || out.why === "") && out.exp) out.why = out.exp;
+    if (out.k === "table") {
+      if (!Array.isArray(out.headers)) out.headers = [];
+      if (!Array.isArray(out.rows)) out.rows = [];
+      if (!Array.isArray(out.distractors)) out.distractors = Array.isArray(out.extra) ? out.extra.slice() : [];
+    }
+    return out;
+  }
   function shipped(id) {
     var data = root.KIDDUSHIN_LOMDA || {};
-    return data[id] || [];
+    return (data[id] || []).map(function (q, i) { return normalize(q, id, i); });
   }
   function persist() {
     try { localStorage.setItem(storageKey(), JSON.stringify(STATE)); } catch (e) {}
@@ -128,7 +145,7 @@
     if (!q) return "";
     var quiz = q.quiz || null;
     return JSON.stringify({
-      k: q.k || "",
+      k: q.k || q.type || "",
       q: q.q || "",
       a: q.a === undefined ? null : q.a,
       opts: q.opts || null,
@@ -138,6 +155,9 @@
       cats: q.cats || null,
       text: q.text || "",
       extra: q.extra || null,
+      headers: q.headers || null,
+      rows: q.rows || null,
+      distractors: q.distractors || null,
       model: q.model || "",
       kw: q.kw || null,
       before: q.before || "",
@@ -162,6 +182,16 @@
     if (q.k === "bank") {
       if (typeof q.text !== "string") q.text = "";
       if (!Array.isArray(q.extra)) q.extra = [];
+    }
+    if (q.k === "table") {
+      if (!Array.isArray(q.headers) || !q.headers.length) q.headers = ["עמודה א", "עמודה ב", "עמודה ג"];
+      if (!Array.isArray(q.rows) || !q.rows.length) {
+        q.rows = [
+          ["", { blank: "" }, ""],
+          ["", { blank: "" }, ""]
+        ];
+      }
+      if (!Array.isArray(q.distractors)) q.distractors = Array.isArray(q.extra) ? q.extra.slice() : [];
     }
     if (q.k === "sort" || q.k === "bins") {
       if (!Array.isArray(q.cats) || q.cats.length < 2) q.cats = ["קבוצה א", "קבוצה ב"];
@@ -354,7 +384,7 @@
       });
       addedIds.forEach(push);
     }
-    return ids.map(function (qid) { return byId[qid]; });
+    return ids.map(function (qid, i) { return normalize(byId[qid], id, i); });
   }
   function writable(sugya, id) {
     var e = ensure(sugya);
@@ -534,6 +564,12 @@
     areaRow.appendChild(areaSel);
     box.appendChild(areaRow);
 
+    box.appendChild(field("כותרת המקור (רשות)", q.sourceTitle, function (v) {
+      commit(sugya, q.id, function (item) { item.sourceTitle = v; });
+    }));
+    box.appendChild(field("לשון המקור (רשות)", q.source, function (v) {
+      commit(sugya, q.id, function (item) { item.source = v; });
+    }, true));
     box.appendChild(field("לשון השאלה", q.q, function (v) {
       commit(sugya, q.id, function (item) {
         item.q = v;
@@ -551,6 +587,7 @@
     }));
     else if (q.k === "match") box.appendChild(matchEditor(sugya, q, rerender));
     else if (q.k === "bank") box.appendChild(bankEditor(sugya, q));
+    else if (q.k === "table") box.appendChild(tableEditor(sugya, q, rerender));
     else if (q.k === "sort" || q.k === "bins") box.appendChild(sortEditor(sugya, q, rerender));
     else if (q.k === "open") box.appendChild(openEditor(sugya, q));
     else if (q.k === "fill") box.appendChild(fillEditor(sugya, q));
@@ -719,8 +756,142 @@
     }, true));
     return wrap;
   }
+  function cellValue(cell) {
+    if (isBlankCell(cell)) return String(cell.blank == null ? "" : cell.blank);
+    return cell == null ? "" : String(cell);
+  }
+  function padRow(row, cols) {
+    var next = Array.isArray(row) ? row.slice() : [];
+    while (next.length < cols) next.push("");
+    if (next.length > cols) next = next.slice(0, cols);
+    return next;
+  }
+  function tableEditor(sugya, q, rerender) {
+    var wrap = el("div", "");
+    wrap.appendChild(el("p", "q-help", "תא רגיל מוצג כטקסט. סמנו «חסר» כדי שהתלמיד ישלים את התא מהמחסן."));
+    var headers = (q.headers || []).slice();
+    if (!headers.length) headers = ["עמודה א", "עמודה ב"];
+    wrap.appendChild(el("span", "edit-cap", "כותרות העמודות"));
+    var headRow = el("div", "table-edit-heads");
+    headers.forEach(function (head, i) {
+      var input = document.createElement("input");
+      input.type = "text";
+      input.value = head || "";
+      input.placeholder = "כותרת " + (i + 1);
+      input.addEventListener("input", function () {
+        var value = input.value;
+        commit(sugya, q.id, function (item) {
+          item.headers = (item.headers || []).slice();
+          item.headers[i] = value;
+        });
+      });
+      headRow.appendChild(input);
+    });
+    wrap.appendChild(headRow);
+    var headBtns = el("div", "table-edit-actions");
+    var addCol = el("button", "edit-btn", "הוספת עמודה");
+    addCol.type = "button";
+    addCol.addEventListener("click", function () {
+      commit(sugya, q.id, function (item) {
+        item.headers = (item.headers || []).slice();
+        item.headers.push("");
+        item.rows = (item.rows || []).map(function (row) { return padRow(row, item.headers.length); });
+      });
+      rerender();
+    });
+    var delCol = el("button", "edit-btn danger", "הסרת עמודה");
+    delCol.type = "button";
+    delCol.disabled = headers.length < 2;
+    delCol.addEventListener("click", function () {
+      commit(sugya, q.id, function (item) {
+        item.headers = (item.headers || []).slice();
+        if (item.headers.length < 2) return;
+        item.headers.pop();
+        item.rows = (item.rows || []).map(function (row) { return padRow(row, item.headers.length); });
+      });
+      rerender();
+    });
+    headBtns.appendChild(addCol);
+    headBtns.appendChild(delCol);
+    wrap.appendChild(headBtns);
+
+    wrap.appendChild(el("span", "edit-cap", "שורות הטבלה"));
+    (q.rows || []).forEach(function (row, ri) {
+      var line = el("div", "table-edit-row");
+      line.style.gridTemplateColumns = "repeat(" + headers.length + ", minmax(7rem, 1fr)) auto";
+      padRow(row, headers.length).forEach(function (cell, ci) {
+        var box = el("div", "table-edit-cell");
+        var input = document.createElement("input");
+        input.type = "text";
+        input.value = cellValue(cell);
+        input.placeholder = isBlankCell(cell) ? "התשובה הנכונה" : "טקסט קבוע";
+        input.addEventListener("input", function () {
+          var value = input.value;
+          commit(sugya, q.id, function (item) {
+            item.headers = (item.headers || headers).slice();
+            item.rows = (item.rows || []).map(function (r) { return padRow(r, item.headers.length); });
+            if (!item.rows[ri]) item.rows[ri] = padRow([], item.headers.length);
+            item.rows[ri][ci] = isBlankCell(item.rows[ri][ci]) ? { blank: value } : value;
+          });
+        });
+        var lab = document.createElement("label");
+        lab.className = "table-blank-toggle";
+        var chk = document.createElement("input");
+        chk.type = "checkbox";
+        chk.checked = isBlankCell(cell);
+        chk.addEventListener("change", function () {
+          var on = chk.checked;
+          commit(sugya, q.id, function (item) {
+            item.headers = (item.headers || headers).slice();
+            item.rows = (item.rows || []).map(function (r) { return padRow(r, item.headers.length); });
+            if (!item.rows[ri]) item.rows[ri] = padRow([], item.headers.length);
+            var cur = item.rows[ri][ci];
+            item.rows[ri][ci] = on ? { blank: cellValue(cur) } : cellValue(cur);
+          });
+          rerender();
+        });
+        lab.appendChild(chk);
+        lab.appendChild(document.createTextNode(" חסר"));
+        box.appendChild(input);
+        box.appendChild(lab);
+        line.appendChild(box);
+      });
+      var del = el("button", "edit-btn danger", "הסר");
+      del.type = "button";
+      del.disabled = (q.rows || []).length < 2;
+      del.addEventListener("click", function () {
+        commit(sugya, q.id, function (item) {
+          item.rows = (item.rows || []).slice();
+          item.rows.splice(ri, 1);
+        });
+        rerender();
+      });
+      line.appendChild(del);
+      wrap.appendChild(line);
+    });
+    var addRow = el("button", "edit-btn", "הוספת שורה");
+    addRow.type = "button";
+    addRow.addEventListener("click", function () {
+      commit(sugya, q.id, function (item) {
+        item.headers = (item.headers || headers).slice();
+        item.rows = (item.rows || []).slice();
+        item.rows.push(padRow([], item.headers.length));
+      });
+      rerender();
+    });
+    wrap.appendChild(addRow);
+    wrap.appendChild(field("מסיחים במחסן — שורה לכל מסיח (רשות)", (q.distractors || []).join("\n"), function (v) {
+      commit(sugya, q.id, function (item) { item.distractors = lines(v); });
+    }, true));
+    return wrap;
+  }
   function sortEditor(sugya, q, rerender) {
     var wrap = el("div", "");
+    if (q.k === "bins") {
+      wrap.appendChild(field("הוראת המיון (רשות)", q.binsPrompt, function (v) {
+        commit(sugya, q.id, function (item) { item.binsPrompt = v; });
+      }));
+    }
     var catsField = field("הקבוצות — שורה לכל קבוצה", (q.cats || []).join("\n"), function (v) {
       commit(sugya, q.id, function (item) {
         var cats = lines(v);
@@ -999,6 +1170,7 @@
     change: change,
     move: move,
     reorder: reorder,
-    remove: remove
+    remove: remove,
+    normalize: normalize
   };
 })(typeof window !== "undefined" ? window : globalThis);
