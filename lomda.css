@@ -121,6 +121,22 @@
   font-family: "Assistant", sans-serif; font-weight: 800;
   font-size: 0.78rem; color: var(--gold-deep); margin-bottom: 4px;
 }
+.lomda-source {
+  margin: 0; padding: 12px 14px;
+  border: 1px solid #d8cfc0;
+  border-inline-start: 5px solid var(--navy);
+  background: #f4f7fb; border-radius: 12px;
+  color: #1c140c;
+}
+.lomda-source-title {
+  display: block; font-family: "Assistant", sans-serif;
+  font-weight: 800; font-size: 0.82rem; color: var(--navy); margin-bottom: 6px;
+}
+.lomda-source-text {
+  font-family: "Frank Ruhl Libre", "Times New Roman", serif;
+  font-size: clamp(1.08rem, 1.7vw, 1.4rem);
+  line-height: 1.7; white-space: pre-wrap;
+}
 .lomda-q {
   margin: 0; font-weight: 800; color: var(--navy);
   font-size: clamp(1.15rem, 1.8vw, 1.45rem); line-height: 1.45;
@@ -181,6 +197,48 @@
   font-family: inherit; font-weight: 800; font-size: 1.05rem; padding: 8px 12px; cursor: pointer;
 }
 .lomda-chip.is-used { opacity: 0.35; }
+.lomda-fill-table-wrap {
+  overflow-x: auto; -webkit-overflow-scrolling: touch;
+  border: 2px solid #1c140c; border-radius: 12px; background: #fff;
+}
+.lomda-fill-table {
+  width: 100%; min-width: 28rem; border-collapse: collapse;
+  color: #1c140c; background: #fff;
+}
+.lomda-fill-table th, .lomda-fill-table td {
+  border: 1.5px solid #1c140c; padding: 10px 12px;
+  text-align: right; vertical-align: middle;
+  font-weight: 700; font-size: clamp(1rem, 1.5vw, 1.2rem); line-height: 1.4;
+}
+.lomda-fill-table th {
+  background: #1e3a5f; color: #fff; font-weight: 800;
+}
+.lomda-fill-table td.is-static { background: #fffdf8; }
+.lomda-fill-table td.is-blank { background: #fff; padding: 6px; }
+.lomda-tslot {
+  appearance: none; display: block; width: 100%; min-height: 2.6rem;
+  border: 2px dashed #8a6b14; border-radius: 10px; background: #fffaf0;
+  color: var(--gold-deep); font-family: inherit; font-weight: 800;
+  font-size: inherit; text-align: center; cursor: pointer; padding: 6px 8px;
+}
+.lomda-tslot.is-sel { background: #fff8dc; border-style: solid; border-color: var(--navy); box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.12); }
+.lomda-tslot.is-ok { border-style: solid; border-color: #166534; color: #166534; background: #dcfce7; }
+.lomda-tslot.is-bad { border-style: solid; border-color: #9a3412; color: #9a3412; background: #ffedd5; }
+.table-edit-heads, .table-edit-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.table-edit-heads input {
+  flex: 1 1 8rem; min-width: 7rem;
+  font-family: inherit; font-size: 1rem; font-weight: 600;
+  padding: 9px 11px; border-radius: 10px; border: 1px solid #d8cfc0; background: #fffdf8;
+}
+.table-edit-row {
+  display: grid; gap: 8px; margin-bottom: 8px; align-items: start;
+}
+.table-edit-cell { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.table-edit-cell input[type="text"] {
+  font-family: inherit; font-size: 0.95rem; font-weight: 600;
+  padding: 8px 10px; border-radius: 10px; border: 1px solid #d8cfc0; background: #fff; width: 100%;
+}
+.table-blank-toggle { font-size: 0.78rem; font-weight: 800; color: #6b6460; display: flex; align-items: center; gap: 4px; }
 .lomda-match { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; }
 .lomda-match .head { font-weight: 800; color: #6b6460; font-size: 0.85rem; }
 .lomda-mi {
@@ -285,4 +343,16 @@
   .lomda-fs span, .more-quiz-body { min-width: 0; }
   .lomda-srow, .lomda-oitem { align-items: stretch; }
   .lomda-fill { font-size: 1rem; }
+  .lomda-fill-table { min-width: 22rem; }
+  .lomda-fill-table th, .lomda-fill-table td { padding: 8px; font-size: 0.98rem; }
+}
+@media print {
+  .lomda-fill-table-wrap { overflow: visible; border-color: #111; }
+  .lomda-fill-table th, .lomda-fill-table td {
+    border-color: #111; color: #000; background: #fff;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .lomda-fill-table th { background: #1e3a5f; color: #fff; }
+  .lomda-source { border-color: #111; background: #fff; }
+  .lomda-tslot { border-color: #111; color: #000; background: #fff; }
 }
