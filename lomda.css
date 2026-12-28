@@ -132,6 +132,17 @@
   display: block; font-family: "Assistant", sans-serif;
   font-weight: 800; font-size: 0.82rem; color: var(--navy); margin-bottom: 6px;
 }
+.q-passage { display: grid; gap: 8px; margin: 8px 0 12px; }
+.q-passage select { width: 100%; font: inherit; padding: 6px 8px; }
+.q-passage-range { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.q-passage-range[hidden] { display: none; }
+.q-passage-preview {
+  margin: 0; padding: 10px 12px; border-radius: 10px;
+  background: #f4f7fb; border: 1px solid #d8cfc0;
+  font-family: "Frank Ruhl Libre", "Times New Roman", serif;
+  line-height: 1.6; white-space: pre-wrap;
+}
+.q-passage-flag { margin: 0; color: #9a3412; font-weight: 700; }
 .lomda-source-text {
   font-family: "Frank Ruhl Libre", "Times New Roman", serif;
   font-size: clamp(1.08rem, 1.7vw, 1.4rem);
