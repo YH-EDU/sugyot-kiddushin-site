@@ -436,12 +436,6 @@
     });
     return blanks;
   }
-  function unusedChip(chips, text, used) {
-    for (var i = 0; i < chips.length; i++) {
-      if (!used[i] && chips[i] === text) { used[i] = 1; return i; }
-    }
-    return chips.indexOf(text);
-  }
   function qTable(q, a, body, act) {
     var headers = Array.isArray(q.headers) ? q.headers : [];
     var rows = Array.isArray(q.rows) ? q.rows : [];
@@ -495,19 +489,31 @@
         };
       });
     }
+    function resultText(ok) {
+      var extra = "";
+      if (!ok) extra = "<span class=\"why\">התשובות הנכונות: " + blanks.map(function (b) { return esc(b.ans); }).join(" · ") + "</span>";
+      return (ok ? "נכון." : "לא נכון. כך זה מסתדר.") + extra + whyH(q);
+    }
     draw();
-    twoTry(q, a, act, function () {
-      if (!blanks.length) return true;
-      if (a.v.indexOf(null) >= 0) return null;
-      return a.v.every(function (v, k) { return chips[v] === blanks[k].ans; });
-    }, function () {
+    if (a.done) {
       marks = a.v.map(function (v, k) { return v !== null && chips[v] === blanks[k].ans; });
       draw();
-    }, function () {
-      var used = {};
-      a.v = blanks.map(function (b) { return unusedChip(chips, b.ans, used); });
+      fb(a.sc > 0 ? "ok" : "bad", resultText(a.sc > 0));
+      return;
+    }
+    act.innerHTML = "<button type=\"button\" class=\"lomda-check\" id=\"lomdaChk\">בדיקה</button>";
+    $("lomdaChk").onclick = function () {
+      if (blanks.length && a.v.indexOf(null) >= 0) { fb("info", "השלימו את כל החלקים קודם."); return; }
+      var ok = !blanks.length || a.v.every(function (v, k) { return chips[v] === blanks[k].ans; });
+      finish(q, a, ok ? 1 : 0);
+      marks = a.v.map(function (v, k) { return v !== null && chips[v] === blanks[k].ans; });
       draw();
-    });
+      fb(ok ? "ok" : "bad", resultText(ok));
+      act.innerHTML = "";
+      unlock();
+      var again = $("lomdaRetry");
+      if (again) again.hidden = false;
+    };
   }
 
   function qMatch(q, a, body, act) {
