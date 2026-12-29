@@ -9980,6 +9980,11 @@ function splitHtmlAtTextOffset(html, offset) {
 function syncPartsTableFromDom() {
   const s = SUGYOT[editSugyaId];
   if (!s) return;
+  // הטבלה שנשארה בחלון העריכה אחרי סגירתו שייכת לסוגיא שנערכה קודם.
+  // כשפותחים עריכה לסוגיא אחרת, editSugyaId כבר מצביע על הסוגיא החדשה,
+  // ולכן אסור להעתיק ממנה את השורות של הסוגיא הקודמת.
+  const table = document.getElementById("partsTable");
+  if (table && table.dataset.sugya && table.dataset.sugya !== String(editSugyaId)) return;
   const rows = document.querySelectorAll("#partsTable tbody tr");
   rows.forEach(function (tr, i) {
     if (!s.rows[i]) return;
@@ -10223,6 +10228,7 @@ function renderEditorGemara(host) {
   const table = document.createElement("table");
   table.className = "parts-table";
   table.id = "partsTable";
+  table.dataset.sugya = String(editSugyaId);
   table.innerHTML = "<thead><tr><th class=\"parts-color\">צבע</th><th style=\"width:7.4rem\">קטגוריה</th><th>לשון הגמרא</th></tr></thead>";
   const tbody = document.createElement("tbody");
   s.rows.forEach(function (row, index) {
