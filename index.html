@@ -7121,6 +7121,26 @@ function syncDiagramHeadings(id) {
 function syncAllDiagramHeadings() {
   Object.keys(SHIPPED_ROW_COUNT).forEach(function (id) { syncDiagramHeadings(id); });
 }
+// צבע הכותרת של תיבה בתרשים: אותו צבע שבו מופיעה הקטגוריה של השלב בלשון הגמרא,
+// כולל צבע שהמורה בחר לקטגוריה (row.bg). אם התיבה אינה ממופה לשלב (למשל תיבה שנוספה בעורך),
+// נלקח הצבע של שורה אחרת באותה קטגוריה, ואם אין כזו — צבע ברירת המחדל של הסוג.
+function diagramNodePaint(node) {
+  const s = (typeof SUGYOT !== "undefined" && quizSugya) ? SUGYOT[quizSugya] : null;
+  const rows = (s && s.rows) || [];
+  let row = null;
+  const mapped = (node && node.row != null) ? rows[node.row] : null;
+  if (mapped && (!node.tag || !mapped.tag || mapped.tag === node.tag)) row = mapped;
+  if (!row && node && node.tag) row = rows.find(function (r) { return r && r.tag === node.tag; }) || null;
+  if (row) {
+    const bg = defaultTagBg(row);
+    const custom = !!(row.bg && normHex(row.bg));
+    return { bg: bg, fg: custom ? contrastText(bg) : (KIND_FG[tagKindOf(row)] || contrastText(bg)) };
+  }
+  return {
+    bg: (typeof KIND_BG !== "undefined" && KIND_BG[node && node.kind]) || "#e8eef3",
+    fg: (typeof KIND_FG !== "undefined" && KIND_FG[node && node.kind]) || "#1c140c"
+  };
+}
 function diagramPersist() {
   const all = diagramEnsure();
   const pack = {};
@@ -7397,8 +7417,9 @@ function buildDiagramPrint() {
     card.style.height = (box.h / layout.bottom * 100) + "%";
     const head = document.createElement("div");
     head.className = "dp-head";
-    head.style.background = (typeof KIND_BG !== "undefined" && KIND_BG[node.kind]) || "#9eaab5";
-    head.style.color = (typeof KIND_FG !== "undefined" && KIND_FG[node.kind]) || "#1c140c";
+    const paintP = diagramNodePaint(node);
+    head.style.background = paintP.bg;
+    head.style.color = paintP.fg;
     const num = document.createElement("span");
     num.className = "dp-num";
     num.textContent = String(node.step || "");
@@ -7858,8 +7879,9 @@ function diagramBuildTools(board) {
     const card = board.querySelector('.d-node[data-id="' + node.id + '"]');
     const head = card && card.querySelector(".d-head");
     if (head) {
-      head.style.background = (KIND_BG && KIND_BG[node.kind]) || "#e8eef3";
-      head.style.color = (KIND_FG && KIND_FG[node.kind]) || "#1c140c";
+      const paintE = diagramNodePaint(node);
+      head.style.background = paintE.bg;
+      head.style.color = paintE.fg;
     }
     const cat = card && card.querySelector(".d-cat");
     if (cat) cat.textContent = node.tag;
@@ -7956,8 +7978,9 @@ function diagramCard(node) {
   el.dataset.row = String(node.row || 0);
   const head = document.createElement("div");
   head.className = "d-head";
-  head.style.background = (typeof KIND_BG !== "undefined" && KIND_BG[node.kind]) || "#e8eef3";
-  head.style.color = (typeof KIND_FG !== "undefined" && KIND_FG[node.kind]) || "#1c140c";
+  const paint = diagramNodePaint(node);
+  head.style.background = paint.bg;
+  head.style.color = paint.fg;
   const num = document.createElement("span");
   num.className = "d-num";
   num.textContent = String(node.step);
