@@ -3201,7 +3201,7 @@
     body.is-fs #aidShow.is-open .aid-show-stage, body.fs-fallback #aidShow.is-open .aid-show-stage { padding: 4px 6px 6px; }
     body.is-fs #aidShow.is-open ~ .fs-exit-chip, body.fs-fallback #aidShow.is-open ~ .fs-exit-chip,
     body.is-fs:has(#aidShow.is-open) .fs-exit-chip, body.fs-fallback:has(#aidShow.is-open) .fs-exit-chip { display: inline-flex; z-index: 130; }
-    /* Image pages in fullscreen: fill the viewport, center the picture, and keep a dark/blurred backdrop. */
+    /* Image pages in fullscreen: show the whole picture, centered over a blurred copy. */
     body.aid-fs-pages #aidShow.is-open,
     body.aid-fs-pages.is-fs,
     body.aid-fs-pages.fs-fallback { background: #0c0a08; }
@@ -3213,15 +3213,19 @@
       align-items: center;
       justify-content: center;
       background: #0c0a08;
+      isolation: isolate;
+      overscroll-behavior: contain;
     }
     body.aid-fs-pages #aidShow.is-open .aid-show-stage::before {
       content: "";
-      position: absolute;
+      position: fixed;
       inset: -56px;
-      background-image: var(--aid-fs-bg);
+      background-image: var(--aid-fs-bg, none);
       background-size: cover;
       background-position: center;
-      filter: blur(34px) saturate(1.08) brightness(0.4);
+      background-repeat: no-repeat;
+      -webkit-filter: blur(34px) saturate(1.08) brightness(0.62);
+      filter: blur(34px) saturate(1.08) brightness(0.62);
       transform: scale(1.08);
       z-index: 0;
       pointer-events: none;
@@ -3230,17 +3234,28 @@
       position: relative;
       z-index: 1;
       margin: 0;
+      flex: 0 0 auto;
+      max-width: none;
     }
+    body.aid-fs-pages #aidShow.is-open .aid-page .note-sheet { flex: 0 0 auto; }
     body.aid-fs-pages #aidShow.is-open .aid-page img,
     body.aid-fs-pages #aidShow.is-open .aid-page canvas.pdf-sheet {
-      box-shadow: none;
+      box-shadow: 0 0 32px rgba(0, 0, 0, 0.35);
       background: transparent;
+      object-fit: contain;
     }
     body.aid-fs-scroll #aidShow.is-open .aid-show-stage,
     body.aid-fs-scroll #aidShow.is-open .aid-show-stage.aid-proj-stage {
       overflow: auto;
       align-items: flex-start;
+      justify-content: flex-start;
+      -webkit-overflow-scrolling: touch;
     }
+    body.aid-fs-scroll #aidShow.is-open .aid-page {
+      /* Auto margins center small content while keeping every edge reachable when zoomed. */
+      margin: auto;
+    }
+
   </style>
 </head>
 <body>
@@ -3624,7 +3639,7 @@
     })();
   </script>
   <script src="pdf-sheets.js?v=20261109"></script>
-  <script src="aid-view.js?v=20261231a"></script>
+  <script src="aid-view.js?v=20261231b"></script>
 <script>
 if (window.AidView) AidView.init({
   toast: function (t) { if (window.showToast) showToast(t); },

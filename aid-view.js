@@ -378,6 +378,7 @@
       document.body.classList.contains("fs-fallback") ||
       document.body.classList.contains("is-fs"));
   }
+  var canvasBackdrops = new WeakMap();
   function clearAidFullscreenLayout(stage) {
     document.body.classList.remove("aid-fs-pages", "aid-fs-fill", "aid-fs-contain", "aid-fs-scroll");
     if (!stage) return;
@@ -410,52 +411,51 @@
     }
     var fs = aidViewerFullscreen();
     if (fs) {
+      var pages = host.querySelectorAll("img, canvas");
+      var zoomed = state.zoom !== 1;
+      var single = pages.length === 1 && !host.querySelector("iframe");
+      var mode = single && !zoomed ? "contain" : "scroll";
       document.body.classList.add("aid-fs-pages");
+      document.body.classList.remove("aid-fs-fill");
+      document.body.classList.toggle("aid-fs-contain", mode === "contain");
+      document.body.classList.toggle("aid-fs-scroll", mode === "scroll");
       // Padding drops in fullscreen; measure after that style has applied.
       if (stage) void stage.offsetWidth;
-      var fsW = Math.max(1, stage ? stage.clientWidth : window.innerWidth);
-      var fsH = Math.max(1, stage ? stage.clientHeight : window.innerHeight);
-      var pages = host.querySelectorAll("img, canvas");
-      var singleImg = pages.length === 1 && media && media.tagName === "IMG" && mw && mh;
-      var zoomed = state.zoom !== 1;
-      var mode = "contain";
+      var rect = stage ? stage.getBoundingClientRect() : null;
+      var fsW = Math.max(1, stage ? Math.min(stage.clientWidth || rect.width, rect.width || stage.clientWidth) : window.innerWidth);
+      var fsH = Math.max(1, stage ? Math.min(stage.clientHeight || rect.height, rect.height || stage.clientHeight) : window.innerHeight);
       var base;
-      if (singleImg && !zoomed) {
-        var heightFitW = fsH / ratio;
-        if (heightFitW <= fsW + 0.5) {
-          // Taller or matching image: full height, nothing cropped.
-          base = heightFitW;
-          mode = heightFitW < fsW - 0.5 ? "contain" : "fill";
-        } else {
-          // Wider image: fill the screen when the side crop stays small.
-          var cropEach = (1 - fsW / heightFitW) / 2;
-          if (cropEach <= 0.08) {
-            base = heightFitW;
-            mode = "fill";
-          } else {
-            base = Math.min(fsW, fsH / ratio);
-            mode = "contain";
-          }
-        }
-      } else if (pages.length === 1 && !zoomed) {
-        base = Math.min(fsW, fsH / ratio);
-        mode = "contain";
-      } else {
-        base = state.fit === "page" && pages.length === 1 ? Math.min(fsW, fsH / ratio) : fsW;
-        mode = "scroll";
-      }
+      if (single) base = Math.min(fsW, fsH / ratio);
+      else base = state.fit === "page" ? Math.min(fsW, fsH / ratio) : fsW;
       var sized = base * state.zoom;
-      host.style.setProperty("--aid-w", (mode === "fill" ? Math.ceil(sized) : Math.floor(sized)) + "px");
+      // Whole pixels never extend beyond the visible area; preserve the intrinsic ratio.
+      host.style.setProperty("--aid-w", Math.max(1, Math.floor(sized + 0.001)) + "px");
       host.style.transform = "";
-      document.body.classList.toggle("aid-fs-fill", mode === "fill");
-      document.body.classList.toggle("aid-fs-contain", mode === "contain");
-      document.body.classList.toggle("aid-fs-scroll", mode === "scroll" || zoomed || pages.length > 1);
       if (stage) {
-        stage.classList.toggle("aid-fs-fill", mode === "fill");
-        stage.classList.toggle("aid-fs-contain", mode !== "fill");
-        var bg = media && (media.currentSrc || media.src);
+        stage.classList.remove("aid-fs-fill");
+        stage.classList.add("aid-fs-contain");
+        var bg = "";
+        if (media && media.tagName === "CANVAS") {
+          try {
+            bg = canvasBackdrops.get(media) || "";
+            if (!bg && media.width && media.height) {
+              var thumb = document.createElement("canvas");
+              thumb.width = Math.max(1, Math.round(160 * Math.min(1, media.width / media.height)));
+              thumb.height = Math.max(1, Math.round(160 * Math.min(1, media.height / media.width)));
+              thumb.getContext("2d").drawImage(media, 0, 0, thumb.width, thumb.height);
+              bg = thumb.toDataURL("image/jpeg", 0.8);
+              canvasBackdrops.set(media, bg);
+            }
+          } catch (e) { bg = ""; }
+        } else if (media && media.complete && media.naturalWidth) {
+          bg = media.currentSrc || media.src || "";
+        }
         if (bg) stage.style.setProperty("--aid-fs-bg", "url(\"" + String(bg).replace(/\\/g, "\\\\").replace(/"/g, "\\\"") + "\")");
         else stage.style.removeProperty("--aid-fs-bg");
+        if (mode === "contain") {
+          stage.scrollTop = 0;
+          stage.scrollLeft = 0;
+        }
       }
       return;
     }
@@ -662,6 +662,17 @@
     injectCss();
     ensureToolbar();
     window.addEventListener("resize", function () { if (state.kind === "pages") applyPagesLayout(); });
+    var observedStage = document.getElementById("aidShowStage");
+    if (observedStage && global.ResizeObserver) {
+      var lastStageSize = "";
+      new ResizeObserver(function () {
+        if (state.kind !== "pages" || !aidViewerFullscreen()) { lastStageSize = ""; return; }
+        var size = observedStage.clientWidth + "x" + observedStage.clientHeight;
+        if (size === lastStageSize) return;
+        lastStageSize = size;
+        applyPagesLayout();
+      }).observe(observedStage);
+    }
     function relayoutSoon() { setTimeout(function () { if (state.kind === "pages") applyPagesLayout(); }, 120); }
     document.addEventListener("fullscreenchange", relayoutSoon);
     document.addEventListener("webkitfullscreenchange", relayoutSoon);
