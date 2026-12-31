@@ -3201,6 +3201,46 @@
     body.is-fs #aidShow.is-open .aid-show-stage, body.fs-fallback #aidShow.is-open .aid-show-stage { padding: 4px 6px 6px; }
     body.is-fs #aidShow.is-open ~ .fs-exit-chip, body.fs-fallback #aidShow.is-open ~ .fs-exit-chip,
     body.is-fs:has(#aidShow.is-open) .fs-exit-chip, body.fs-fallback:has(#aidShow.is-open) .fs-exit-chip { display: inline-flex; z-index: 130; }
+    /* Image pages in fullscreen: fill the viewport, center the picture, and keep a dark/blurred backdrop. */
+    body.aid-fs-pages #aidShow.is-open,
+    body.aid-fs-pages.is-fs,
+    body.aid-fs-pages.fs-fallback { background: #0c0a08; }
+    body.aid-fs-pages #aidShow.is-open .aid-show-stage,
+    body.aid-fs-pages #aidShow.is-open .aid-show-stage.aid-proj-stage {
+      position: relative;
+      padding: 0 !important;
+      overflow: hidden;
+      align-items: center;
+      justify-content: center;
+      background: #0c0a08;
+    }
+    body.aid-fs-pages #aidShow.is-open .aid-show-stage::before {
+      content: "";
+      position: absolute;
+      inset: -56px;
+      background-image: var(--aid-fs-bg);
+      background-size: cover;
+      background-position: center;
+      filter: blur(34px) saturate(1.08) brightness(0.4);
+      transform: scale(1.08);
+      z-index: 0;
+      pointer-events: none;
+    }
+    body.aid-fs-pages #aidShow.is-open .aid-page {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+    }
+    body.aid-fs-pages #aidShow.is-open .aid-page img,
+    body.aid-fs-pages #aidShow.is-open .aid-page canvas.pdf-sheet {
+      box-shadow: none;
+      background: transparent;
+    }
+    body.aid-fs-scroll #aidShow.is-open .aid-show-stage,
+    body.aid-fs-scroll #aidShow.is-open .aid-show-stage.aid-proj-stage {
+      overflow: auto;
+      align-items: flex-start;
+    }
   </style>
 </head>
 <body>
@@ -3584,7 +3624,7 @@
     })();
   </script>
   <script src="pdf-sheets.js?v=20261109"></script>
-  <script src="aid-view.js?v=20261221"></script>
+  <script src="aid-view.js?v=20261231a"></script>
 <script>
 if (window.AidView) AidView.init({
   toast: function (t) { if (window.showToast) showToast(t); },
@@ -11950,6 +11990,10 @@ function syncFullscreenUi() {
     if (btn) btn.setAttribute("aria-pressed", String(on));
   });
   fitDafSize();
+  if (window.AidView && typeof AidView.relayout === "function") {
+    AidView.relayout();
+    setTimeout(function () { AidView.relayout(); }, 140);
+  }
 }
 function setFullscreen(on) {
   if (on) {

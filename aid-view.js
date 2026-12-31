@@ -371,15 +371,95 @@
 
   /* ---------- PDF / images layout ---------- */
   function pagesHost() { return hooks.pagesHost ? hooks.pagesHost() : null; }
+  function aidViewerFullscreen() {
+    var show = document.getElementById("aidShow");
+    if (!show || !show.classList.contains("is-open")) return false;
+    return !!(document.fullscreenElement || document.webkitFullscreenElement ||
+      document.body.classList.contains("fs-fallback") ||
+      document.body.classList.contains("is-fs"));
+  }
+  function clearAidFullscreenLayout(stage) {
+    document.body.classList.remove("aid-fs-pages", "aid-fs-fill", "aid-fs-contain", "aid-fs-scroll");
+    if (!stage) return;
+    stage.classList.remove("aid-fs-fill", "aid-fs-contain");
+    stage.style.removeProperty("--aid-fs-bg");
+  }
   function applyPagesLayout() {
     var host = pagesHost();
-    if (!host) return;
+    if (!host) {
+      clearAidFullscreenLayout(document.getElementById("aidShowStage"));
+      return;
+    }
     var stage = host.parentElement;
     var on = state.kind === "pages" && host.isConnected;
     document.body.classList.toggle("aid-fit-width", on && state.fit === "width");
     document.body.classList.toggle("aid-fit-page", on && state.fit === "page");
     if (stage && hooks.stageClass !== false && stage.id) stage.classList.toggle("aid-proj-stage", on);
-    if (!on) { host.style.removeProperty("--aid-w"); return; }
+    if (!on) {
+      host.style.removeProperty("--aid-w");
+      clearAidFullscreenLayout(stage);
+      return;
+    }
+    var media = host.querySelector("img, canvas");
+    var ratio = 1.4142;
+    var mw = 0, mh = 0;
+    if (media) {
+      mw = media.naturalWidth || media.width;
+      mh = media.naturalHeight || media.height;
+      if (mw && mh) ratio = mh / mw;
+    }
+    var fs = aidViewerFullscreen();
+    if (fs) {
+      document.body.classList.add("aid-fs-pages");
+      // Padding drops in fullscreen; measure after that style has applied.
+      if (stage) void stage.offsetWidth;
+      var fsW = Math.max(1, stage ? stage.clientWidth : window.innerWidth);
+      var fsH = Math.max(1, stage ? stage.clientHeight : window.innerHeight);
+      var pages = host.querySelectorAll("img, canvas");
+      var singleImg = pages.length === 1 && media && media.tagName === "IMG" && mw && mh;
+      var zoomed = state.zoom !== 1;
+      var mode = "contain";
+      var base;
+      if (singleImg && !zoomed) {
+        var heightFitW = fsH / ratio;
+        if (heightFitW <= fsW + 0.5) {
+          // Taller or matching image: full height, nothing cropped.
+          base = heightFitW;
+          mode = heightFitW < fsW - 0.5 ? "contain" : "fill";
+        } else {
+          // Wider image: fill the screen when the side crop stays small.
+          var cropEach = (1 - fsW / heightFitW) / 2;
+          if (cropEach <= 0.08) {
+            base = heightFitW;
+            mode = "fill";
+          } else {
+            base = Math.min(fsW, fsH / ratio);
+            mode = "contain";
+          }
+        }
+      } else if (pages.length === 1 && !zoomed) {
+        base = Math.min(fsW, fsH / ratio);
+        mode = "contain";
+      } else {
+        base = state.fit === "page" && pages.length === 1 ? Math.min(fsW, fsH / ratio) : fsW;
+        mode = "scroll";
+      }
+      var sized = base * state.zoom;
+      host.style.setProperty("--aid-w", (mode === "fill" ? Math.ceil(sized) : Math.floor(sized)) + "px");
+      host.style.transform = "";
+      document.body.classList.toggle("aid-fs-fill", mode === "fill");
+      document.body.classList.toggle("aid-fs-contain", mode === "contain");
+      document.body.classList.toggle("aid-fs-scroll", mode === "scroll" || zoomed || pages.length > 1);
+      if (stage) {
+        stage.classList.toggle("aid-fs-fill", mode === "fill");
+        stage.classList.toggle("aid-fs-contain", mode !== "fill");
+        var bg = media && (media.currentSrc || media.src);
+        if (bg) stage.style.setProperty("--aid-fs-bg", "url(\"" + String(bg).replace(/\\/g, "\\\\").replace(/"/g, "\\\"") + "\")");
+        else stage.style.removeProperty("--aid-fs-bg");
+      }
+      return;
+    }
+    clearAidFullscreenLayout(stage);
     var availW = Math.max(200, (stage ? stage.clientWidth : window.innerWidth) - 20);
     var stageH = stage ? stage.clientHeight : window.innerHeight;
     var scroller = stage ? stage.parentElement : null;
@@ -389,12 +469,6 @@
       stageH = Math.min(stageH, window.innerHeight - top);
     }
     var availH = Math.max(200, stageH - 16);
-    var media = host.querySelector("img, canvas");
-    var ratio = 1.4142;
-    if (media) {
-      var mw = media.naturalWidth || media.width, mh = media.naturalHeight || media.height;
-      if (mw && mh) ratio = mh / mw;
-    }
     var base;
     if (state.fit === "width") base = Math.min(availW, 1700);
     else base = Math.min(availW, availH / ratio);
@@ -433,6 +507,7 @@
     state.frame = null;
     state.html = "";
     document.body.classList.remove("aid-fit-width", "aid-fit-page");
+    clearAidFullscreenLayout(document.getElementById("aidShowStage"));
     var dl = document.getElementById("aidDownloadBtn");
     var mode = document.getElementById("aidViewModeBtn");
     if (dl) dl.hidden = true;
@@ -587,7 +662,9 @@
     injectCss();
     ensureToolbar();
     window.addEventListener("resize", function () { if (state.kind === "pages") applyPagesLayout(); });
-    document.addEventListener("fullscreenchange", function () { setTimeout(function () { if (state.kind === "pages") applyPagesLayout(); }, 120); });
+    function relayoutSoon() { setTimeout(function () { if (state.kind === "pages") applyPagesLayout(); }, 120); }
+    document.addEventListener("fullscreenchange", relayoutSoon);
+    document.addEventListener("webkitfullscreenchange", relayoutSoon);
   }
 
   global.AidView = {
